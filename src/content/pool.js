@@ -284,7 +284,9 @@ export function buildPool(manifest, courseId, packsByFile, crops) {
                     reason: [q.hints.length < 2 && 'needs two hints', !q.rationale && 'needs a reason line'].filter(Boolean).join(' and ') })
         continue
       }
-      q.size = sizeOf(q, rules)
+      // A Part I item (the sources lane) is a document by definition and is asked only where the game stops (BK 2026-09-27),
+      // even when its passage is short (Global 10.4: a one-article treaty excerpt). Josh, 2026-11-30. Every other lane is sized by sizeOf.
+      q.size = q.lane === 'sources' ? 'long' : sizeOf(q, rules)
       ;(lanes[q.lane] || (lanes[q.lane] = [])).push(q)
     }
   }

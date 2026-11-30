@@ -1,0 +1,315 @@
+{
+ "course": "global10r",
+ "unit": "10.4",
+ "casefile": null,
+ "station_id": "gs10r-10.4-partI-mc",
+ "label": "Unit 10.4 · Part I Stimulus MC (\"Imperialism\")",
+ "content_shape": "multiple_choice",
+ "_shape_note": "Same shape as station-gs10r-10.1-partI-mc.json.",
+ "framing": "Part I stimulus-based multiple choice, in the Regents' own format: read the source, then answer. Stimuli are Casefile A's documents and the witnesses from the 10.4 slides.",
+ "_hint_model": "2 escalating hints per item, regular season only. Playoffs run cold (BK 2026-09-22).",
+ "_licence": "Flagged per item. BK/CJ adjudicate sellability; this flag is the record at intake, not a decision.",
+ "_filled": "Will, 2026-11-30, on BK 09:51 ('yes on review bowl'). Keep these 15 out of the 10.4 Part I test forms.",
+ "items": [
+  {
+   "id": "u104-1",
+   "document": "General Act of the Berlin Conference, 1885",
+   "source": "General Act of the Conference at Berlin, February 26, 1885, Articles 34 and 35 (adapted)",
+   "stimulus": "ARTICLE 35. The Signatory Powers of the present Act recognize the obligation to insure the establishment of authority in the regions occupied by them on the coasts of the African Continent sufficient to protect existing rights, and, as the case may be, freedom of trade and of transit under the conditions agreed upon.",
+   "prompt": "Under Article 35, a power that occupies land on the African coast must",
+   "options": [
+    "leave the land after ten years",
+    "set up enough authority there to protect existing rights and free trade",
+    "let the African rulers there approve its claim",
+    "keep all other countries' traders out"
+   ],
+   "correct_index": 1,
+   "licence": "public domain text (1885)",
+   "hints": [
+    "Read Article 35 to the end.",
+    "It names two things to protect: existing rights, and trade."
+   ],
+   "rationale": "Article 35 says the powers must set up enough authority in the coastal lands they occupy to protect existing rights and freedom of trade."
+  },
+  {
+   "id": "u104-2",
+   "document": "Hobson, Imperialism: A Study, 1902",
+   "source": "J. A. Hobson, Imperialism: A Study, 1902, Part I, Chapter VI (adapted)",
+   "stimulus": "It is open to Imperialists to argue thus: “We must have markets for our growing manufactures, we must have new outlets for the investment of our surplus capital [extra money to invest] . . . . These new markets must lie in hitherto undeveloped countries, chiefly in the tropics . . . .”\nThus we reach the conclusion that Imperialism is the endeavour [effort] of the great controllers of industry to broaden the channel for the flow of their surplus wealth by seeking foreign markets and foreign investments to take off the goods and capital they cannot sell or use at home.",
+   "prompt": "Hobson begins this passage by",
+   "options": [
+    "describing daily life in the tropics",
+    "listing the colonies Britain already held",
+    "praising the work of missionaries",
+    "quoting the arguments the imperialists make"
+   ],
+   "correct_index": 3,
+   "licence": "public domain text (1902)",
+   "hints": [
+    "Look at the quotation marks in the first paragraph.",
+    "Who does Hobson say is speaking inside them?"
+   ],
+   "rationale": "Hobson opens with “It is open to Imperialists to argue thus” and then quotes their case before he gives his own answer."
+  },
+  {
+   "id": "u104-3",
+   "document": "Menelik II to the rulers of Europe, 1891",
+   "source": "Emperor Menelik II of Ethiopia, circular letter to the heads of European states, April 10, 1891, English translation (adapted)",
+   "stimulus": "Ethiopia has been for fourteen centuries a Christian island in a sea of pagans. If powers at a distance come forward to partition Africa between them, I do not intend to be an indifferent spectator.",
+   "prompt": "Menelik describes Ethiopia's place in Africa as",
+   "options": [
+    "a Christian kingdom surrounded by peoples of other faiths",
+    "a colony of Italy",
+    "a country founded only a few years before",
+    "a Muslim empire on the Red Sea"
+   ],
+   "correct_index": 0,
+   "licence": "public domain text (1891; English translation, 1897)",
+   "hints": [
+    "Read his first sentence.",
+    "An island is surrounded by something else. What is Ethiopia surrounded by?"
+   ],
+   "rationale": "Menelik calls Ethiopia “a Christian island in a sea of pagans” for fourteen centuries: an old Christian kingdom surrounded by peoples of other faiths."
+  },
+  {
+   "id": "u104-4",
+   "document": "Menelik II to the rulers of Europe, 1891",
+   "source": "Emperor Menelik II of Ethiopia, circular letter to the heads of European states, April 10, 1891, English translation (adapted)",
+   "stimulus": "Ethiopia has been for fourteen centuries a Christian island in a sea of pagans. If powers at a distance come forward to partition Africa between them, I do not intend to be an indifferent spectator.",
+   "prompt": "Menelik's statement shows that",
+   "options": [
+    "Ethiopia asked a European power for protection",
+    "Ethiopia sent a delegate to the Berlin Conference",
+    "some African rulers resisted the European division of Africa",
+    "Ethiopia gave up its Christian faith"
+   ],
+   "correct_index": 2,
+   "licence": "public domain text (1891; English translation, 1897)",
+   "hints": [
+    "What does he say he will not be if Europe divides Africa?",
+    "An indifferent spectator is someone who watches and does nothing. Read the word right before it."
+   ],
+   "rationale": "Menelik says that if distant powers try to divide Africa, he will not be “an indifferent spectator.” He is saying he will resist."
+  },
+  {
+   "id": "u104-5",
+   "document": "Hobson, Imperialism: A Study, 1902",
+   "source": "J. A. Hobson, Imperialism: A Study, 1902, Part I, Chapter VI (adapted)",
+   "stimulus": "It is open to Imperialists to argue thus: “We must have markets for our growing manufactures, we must have new outlets for the investment of our surplus capital [extra money to invest] . . . . These new markets must lie in hitherto undeveloped countries, chiefly in the tropics . . . .”",
+   "prompt": "According to the imperialists Hobson quotes, the new markets must lie in",
+   "options": [
+    "the largest cities of Europe",
+    "the United States and Canada",
+    "countries not yet built up, mostly in the tropics",
+    "the colonies Britain had already lost"
+   ],
+   "correct_index": 2,
+   "licence": "public domain text (1902)",
+   "hints": [
+    "Read the end of the quotation.",
+    "Where are “the tropics”?"
+   ],
+   "rationale": "The imperialists Hobson quotes say the new markets must lie in “hitherto undeveloped countries, chiefly in the tropics.”"
+  },
+  {
+   "id": "u104-6",
+   "document": "Jules Ferry to the French Chamber of Deputies, 1885",
+   "source": "Jules Ferry, speech to the French Chamber of Deputies, July 28, 1885, trans. Ruth Kleinman, Internet Modern History Sourcebook (adapted)",
+   "stimulus": "The policy of colonial expansion is a political and economic system . . . that can be connected to three sets of ideas: economic ideas; the most far-reaching ideas of civilization; and ideas of a political and patriotic sort.",
+   "prompt": "Ferry's three sets of ideas show that imperialism was supported for",
+   "options": [
+    "economic, “civilizing” and patriotic reasons",
+    "economic reasons only",
+    "religious reasons only",
+    "reasons that had nothing to do with Europe"
+   ],
+   "correct_index": 0,
+   "licence": "teach-only (Kleinman translation, Internet Modern History Sourcebook)",
+   "hints": [
+    "Count the sets of ideas he names.",
+    "Only one of the three is about money."
+   ],
+   "rationale": "Ferry names three kinds of ideas: economic ideas, ideas of civilization, and political and patriotic ideas. Money was only one of them."
+  },
+  {
+   "id": "u104-7",
+   "document": "Queen Victoria's Proclamation to the people of India, 1858",
+   "source": "Queen Victoria, Proclamation to the Princes, Chiefs, and People of India, November 1, 1858 (adapted)",
+   "stimulus": "We shall respect the rights, dignity and honour of native Princes as our own . . . . We declare it to be our royal will and pleasure that none be in anywise favoured, none molested or disquieted [harmed or disturbed], by reason of their religious faith or observances . . . .",
+   "prompt": "This proclamation was most likely issued in response to",
+   "options": [
+    "the Opium War",
+    "the Berlin Conference",
+    "the Boxer Rebellion",
+    "the Sepoy Rebellion"
+   ],
+   "correct_index": 3,
+   "licence": "public domain text (1858)",
+   "hints": [
+    "Look at the year and the place: India, 1858.",
+    "What happened in India the year before?"
+   ],
+   "rationale": "Queen Victoria issued the proclamation in 1858, right after Britain crushed the 1857 Sepoy Rebellion and took India over from the East India Company."
+  },
+  {
+   "id": "u104-8",
+   "document": "Queen Victoria's Proclamation to the people of India, 1858",
+   "source": "Queen Victoria, Proclamation to the Princes, Chiefs, and People of India, November 1, 1858 (adapted)",
+   "stimulus": "We shall respect the rights, dignity and honour of native Princes as our own . . . . We declare it to be our royal will and pleasure that none be in anywise favoured, none molested or disquieted [harmed or disturbed], by reason of their religious faith or observances . . . .",
+   "prompt": "Britain's promise to respect the rights of “native Princes” is an example of",
+   "options": [
+    "direct rule",
+    "indirect rule",
+    "extraterritoriality",
+    "the Open Door Policy"
+   ],
+   "correct_index": 1,
+   "licence": "public domain text (1858)",
+   "hints": [
+    "Are the princes pushed aside, or kept in place?",
+    "Ruling through local rulers who keep their titles has a name."
+   ],
+   "rationale": "Keeping the princes on their thrones and ruling through them is indirect rule. More than a third of India's land was ruled this way."
+  },
+  {
+   "id": "u104-9",
+   "document": "Naoroji, Poverty and Un-British Rule in India, 1901",
+   "source": "Dadabhai Naoroji, Poverty and Un-British Rule in India, 1901, Introduction (adapted)",
+   "stimulus": "The title of the book is “POVERTY AND UN-BRITISH RULE IN INDIA,” i.e., the present system of government is destructive and despotic to the Indians and un-British and suicidal to Britain. . . .\n. . . the evil of the ‘bleeding’ and impoverishing drain by the foreign dominion [rule] nearly or above £30,000,000 [thirty million pounds] a year in a variety of subtle ways and shapes . . . .",
+   "prompt": "Naoroji's main complaint about British rule in India was that it",
+   "options": [
+    "drained wealth out of India",
+    "built too few railroads",
+    "gave Indians too much power in government",
+    "ended India's trade with China"
+   ],
+   "correct_index": 0,
+   "licence": "public domain text (1901)",
+   "hints": [
+    "Find the words he uses for what is happening to India's wealth.",
+    "“Bleeding” and “drain” both mean something is flowing out."
+   ],
+   "rationale": "Naoroji calls it a “bleeding and impoverishing drain” of about £30,000,000 a year. His complaint is that British rule took India's wealth out of India."
+  },
+  {
+   "id": "u104-10",
+   "document": "Lugard, The Dual Mandate, 1922",
+   "source": "Frederick Lugard, The Dual Mandate in British Tropical Africa, 1922, as printed on the NYS Global History and Geography Regents Exam, June 2004 (adapted)",
+   "stimulus": "It was the task of civilisation to put an end to slavery, to establish Courts of Law, to inculcate [teach] in the natives a sense of individual responsibility, of liberty, and of justice, and to teach their rulers how to apply these principles; above all, to see to it that the system of education should be such as to produce happiness and progress. I am confident that the verdict of history will award high praise to the efforts and achievements of Great Britain in the discharge of these great responsibilities. For, in my belief, under no other rule—be it of his own uncontrolled potentates [rulers] or of aliens [foreigners]—does the African enjoy such a measure of freedom and of impartial justice, or a more sympathetic treatment, and for that reason I am a profound believer in the British Empire and its mission in Africa. . . .",
+   "prompt": "Lugard's point of view on British rule in Africa is best described as",
+   "options": [
+    "critical of the British officials he worked with",
+    "in favor of independence for Africa",
+    "unconcerned with courts and schools",
+    "proud of what he calls Britain's mission to civilize"
+   ],
+   "correct_index": 3,
+   "licence": "teach-only (adapted as printed on the NYS Regents)",
+   "hints": [
+    "How does he expect history to judge Britain?",
+    "He says he is “a profound believer” in something."
+   ],
+   "rationale": "Lugard expects history to “award high praise” to Britain and calls himself a profound believer in the empire and its mission in Africa."
+  },
+  {
+   "id": "u104-11",
+   "document": "Naoroji, Poverty and Un-British Rule in India, 1901",
+   "source": "Dadabhai Naoroji, Poverty and Un-British Rule in India, 1901, Introduction (adapted)",
+   "stimulus": "The title of the book is “POVERTY AND UN-BRITISH RULE IN INDIA,” i.e., the present system of government is destructive and despotic to the Indians and un-British and suicidal to Britain. . . .",
+   "prompt": "Naoroji calls British rule in India “un-British” because it",
+   "options": [
+    "was run by Indian princes",
+    "goes against Britain's own values and harms Britain itself",
+    "used French officials instead of British ones",
+    "brought no trade to Britain at all"
+   ],
+   "correct_index": 1,
+   "licence": "public domain text (1901)",
+   "hints": [
+    "Read the line right after the title.",
+    "He says the system is destructive to Indians, and something else to Britain."
+   ],
+   "rationale": "Naoroji says the system is “destructive and despotic to the Indians and un-British and suicidal to Britain.” It betrays Britain's own ideals and hurts Britain too."
+  },
+  {
+   "id": "u104-12",
+   "document": "Lin Zexu to Queen Victoria, 1839",
+   "source": "Lin Zexu, letter to Queen Victoria, 1839, as translated in The Chinese Repository, February 1840 (adapted)",
+   "stimulus": "[Among the foreign merchants] are some, who, by means of introducing opium by stealth, have seduced our Chinese people, and caused every province of the land to overflow with that poison. . . .",
+   "prompt": "Lin Zexu's letter objects to",
+   "options": [
+    "the tea trade with Britain",
+    "Christian missionaries in China",
+    "foreign merchants bringing opium into China",
+    "the building of railroads in China"
+   ],
+   "correct_index": 2,
+   "licence": "public domain text (1839; translation printed 1840)",
+   "hints": [
+    "What does he say the merchants brought in “by stealth”?",
+    "He calls it “that poison.”"
+   ],
+   "rationale": "Lin says some foreign merchants smuggled opium into China and spread “that poison” through every province."
+  },
+  {
+   "id": "u104-13",
+   "document": "Treaty of Nanjing, 1842",
+   "source": "“Treaty of Nanjing (Nanking), 1842,” USC-UCLA Joint East Asian Studies Center, as printed on the NYS Global History and Geography Regents Exam, June 2014",
+   "stimulus": "ARTICLE III. It being obviously necessary and desirable, that British Subjects should have some Port whereat they may careen and refit their Ships, when required, and keep Stores for that purpose, His Majesty the Emperor of China cedes [gives] to Her Majesty the Queen of Great Britain, etc., the Island of Hongkong, to be possessed in perpetuity [forever] by Her Britannic Majesty, Her Heirs and Successors, and to be governed by such Laws and Regulations as Her Majesty the Queen of Great Britain, etc., shall see fit to direct.",
+   "prompt": "According to Article III, British subjects needed a port in order to",
+   "options": [
+    "spread Christianity in China",
+    "stop the opium trade",
+    "build railroads into China",
+    "repair their ships and keep supplies"
+   ],
+   "correct_index": 3,
+   "licence": "teach-only (as printed on the NYS Regents)",
+   "hints": [
+    "Read the first sentence of the article, before the word “cedes.”",
+    "What does it say they need to do to their ships?"
+   ],
+   "rationale": "Article III says British subjects needed a port where they could “careen and refit their Ships” and keep stores. That is the reason the article gives."
+  },
+  {
+   "id": "u104-14",
+   "document": "Spheres of influence in China",
+   "source": "Written for this course",
+   "stimulus": "More unequal treaties followed. By 1900, Britain, France, Germany, Russia and Japan each claimed a sphere of influence in China. Japan beat China in 1894–1895 and took Taiwan.",
+   "prompt": "In 1899, the United States responded to the situation described above by calling for",
+   "options": [
+    "the Monroe Doctrine",
+    "the Open Door Policy",
+    "the Berlin Conference",
+    "the Meiji Restoration"
+   ],
+   "correct_index": 1,
+   "licence": "original (course text)",
+   "hints": [
+    "The United States wanted to trade in China too.",
+    "It asked for every country to trade in China on equal terms."
+   ],
+   "rationale": "With five powers holding spheres of influence, the United States called in 1899 for an Open Door: equal trade in China for every country."
+  },
+  {
+   "id": "u104-15",
+   "document": "Hilaire Belloc, The Modern Traveller, 1898",
+   "source": "Hilaire Belloc, The Modern Traveller, 1898",
+   "stimulus": "Whatever happens, we have got\nThe Maxim gun, and they have not.",
+   "prompt": "These two lines point to which reason Europeans could take control of so much of Africa?",
+   "options": [
+    "factory-made weapons that Africans did not have",
+    "much larger armies than African states",
+    "invitations from African rulers",
+    "better maps of Africa than Africans had"
+   ],
+   "correct_index": 0,
+   "licence": "public domain text (1898)",
+   "hints": [
+    "What does one side have that the other does not?",
+    "Think about what it would take to build thousands of machine guns."
+   ],
+   "rationale": "Belloc's lines point to the Maxim gun: an industrial weapon one side had and the other did not. That is the HOW of empire."
+  }
+ ]
+}

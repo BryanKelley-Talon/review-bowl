@@ -51,7 +51,7 @@ for (const course of Object.keys(manifest.courses)) {
   }
 }
 const us = pools.us11r, gl = pools.global10r
-eq(gl.lanes.sources.length, 25, 'Global: all 25 of Will\'s Part I items are in the pool')
+eq(gl.lanes.sources.length, 40, 'Global: all 40 of Will\'s Part I items are in the pool (10.1 15, 10.2 10, 10.4 15 added 2026-11-30)')
 eq(us.lanes.sources.length, 21, 'US: all 21 Part I items — the Lancaster pair is in on BK\'s override')
 eq(us.held.length, 0, 'US: nothing held back any more')
 eq(us.lanes.context.length, 3, 'US: 3 context statements')
