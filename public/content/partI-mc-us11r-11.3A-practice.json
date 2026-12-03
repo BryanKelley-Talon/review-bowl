@@ -1,0 +1,116 @@
+{
+  "_course": "US History & Government 11R",
+  "_unit": "11.3A - Building a Nation, 1801-1850",
+  "unit": "11.3A",
+  "_activity": "Part I Stimulus-Based MC, safe set for Skills Review Bowl",
+  "_built": "2026-12-03 by Sam (us11r-curriculum)",
+  "_licence": "Released NYSED items word for word, the ones printed as TEST PRACTICE in Casefile A; none is on the 11.3A Part I test. Hints and reasons by Sam, BK yes 2026-12-03.",
+  "_note": "0625-09 (Jackson, Document 5): crop unit03-0625-mc09-jackson-annual-1830.png blessed by BK in chat 2026-12-03 12:48. The 28 Part I test items wait until make-ups are done (Mon 12/7, P38).",
+  "item_count": 4,
+  "items": [
+    {
+      "item_id": "0125-07",
+      "administration": "January 2025",
+      "unit": "11.3",
+      "course_unit": "11.3A",
+      "type": "MC",
+      "stem": "Which claim about the Constitution is best supported by this letter?",
+      "options": {
+        "1": "It does not specifically state how to incorporate foreign territory.",
+        "2": "The Senate must provide the money for this purchase.",
+        "3": "Adding articles to the Constitution requires presidential approval.",
+        "4": "The Supreme Court must review treaties."
+      },
+      "correct": "1",
+      "answer_source": "ushg-12025-sk.pdf",
+      "answer_verified": true,
+      "hints": [
+        "Find what Jefferson says about the Constitution and land outside the country.",
+        "He is worried the Constitution is silent about this. Which choice says that?"
+      ],
+      "rationale": "Jefferson worries the Constitution 'made no provision' for incorporating foreign territory. The other choices say things the letter never says.",
+      "stimulus_refs": [
+        "unit03-0125-mc07.png"
+      ],
+      "citation": "Source: Thomas Jefferson, letter to John Breckinridge, August 12, 1803 (adapted)"
+    },
+    {
+      "item_id": "0124-06",
+      "administration": "January 2024",
+      "unit": "11.3",
+      "course_unit": "11.3A",
+      "type": "MC",
+      "stem": "Why was New England concerned about President Thomas Jefferson’s embargo?",
+      "options": {
+        "1": "It supplied a labor force to the rest of the nation.",
+        "2": "It depended on foreign trade for its economic prosperity.",
+        "3": "It formed the northern border with British Canada.",
+        "4": "It produced more agricultural goods than any other section of the nation."
+      },
+      "correct": "2",
+      "answer_source": "ushg-12024-sk.pdf",
+      "answer_verified": true,
+      "hints": [
+        "The embargo stopped American ships from trading overseas. Whose ships would that hurt most?",
+        "The song mourns ships left to decay. What did New England's money come from?"
+      ],
+      "rationale": "New England's economy ran on foreign trade, so an embargo on trade hit it hard. The other choices misstate the region's economy.",
+      "stimulus_refs": [
+        "unit03-0124-mc05.png"
+      ],
+      "citation": "Source: Henry Mellen, 1808, Massachusetts Historical Society Broadsides"
+    },
+    {
+      "item_id": "0625-09",
+      "administration": "June 2025",
+      "unit": "11.3",
+      "course_unit": "11.3A",
+      "type": "MC",
+      "stem": "What was the primary reason President Andrew Jackson supported the removal of Native Americans from their tribal lands?",
+      "options": {
+        "1": "it provided fertile farmland to Native Americans",
+        "2": "it gave political support to Native Americans",
+        "3": "it opened Native American land to white settlement",
+        "4": "it granted citizenship to Native Americans"
+      },
+      "correct": "3",
+      "answer_source": "ushg-62025-sk.pdf",
+      "answer_verified": true,
+      "hints": [
+        "Read what Jackson says about the land after removal.",
+        "Ask who ends up living on that land: Native Americans or white settlers?"
+      ],
+      "rationale": "Jackson's message frames removal as opening the land to white settlement. The other choices are the message's kind words, not its main reason.",
+      "stimulus_refs": [
+        "unit03-0625-mc09-jackson-annual-1830.png"
+      ],
+      "citation": "Source: President Andrew Jackson, Second Annual Message to Congress, December 6, 1830"
+    },
+    {
+      "item_id": "0124-07",
+      "administration": "January 2024",
+      "unit": "11.3",
+      "course_unit": "11.3A",
+      "type": "MC",
+      "stem": "This map could best be used to study the concept of",
+      "options": {
+        "1": "the War of 1812",
+        "2": "the Monroe Doctrine",
+        "3": "Manifest Destiny",
+        "4": "Social Darwinism"
+      },
+      "correct": "3",
+      "answer_source": "ushg-12024-sk.pdf",
+      "answer_verified": true,
+      "hints": [
+        "Read the map's title first. What are Texas and Mexico both claiming?",
+        "A fight over land as the country grows west matches one concept on the list."
+      ],
+      "rationale": "The map shows land both Texas and Mexico claimed, an expansion fight, so it fits Manifest Destiny. The others are a war, a warning to Europe and a late-1800s theory.",
+      "stimulus_refs": [
+        "unit03-0124-mc07.png"
+      ],
+      "citation": "Source: maps.com (adapted)"
+    }
+  ]
+}

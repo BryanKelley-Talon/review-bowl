@@ -56,6 +56,11 @@
         "id": "ctx-104-12",
         "file": "content/context-gs10r-10.4.json",
         "reason": "names a map of Africa, which the game doesn't show (Danny 12/3 12:48)"
+      },
+      {
+        "id": "0625-09",
+        "file": "content/partI-mc-us11r-11.3A-practice.json",
+        "reason": "BK 12/3 12:53: \"leave out jackson\" (Danny 12:57)"
       }
     ]
   },
@@ -312,6 +317,34 @@
           "unit": "11.1–11.2",
           "enabled": true,
           "from": "Sam, 2026-09-27: 21 short CLE and civic-principle items, 11 of them 11.2 (BK 10:13: \"infuse 10.2 and 11.2\")"
+        },
+        {
+          "file": "content/partI-mc-us11r-11.3A-practice.json",
+          "lane": "sources",
+          "unit": "11.3A",
+          "enabled": true,
+          "from": "Sam, 2026-12-03; BK blessed 12:53; Danny CLEARED 12:57 (32-31-1-0, one cold reader), md5 d5aca58c. P38: push held until BK says the 11.3A make-ups are done (Mon 12/7)."
+        },
+        {
+          "file": "content/context-statements-us11r-11.3A.json",
+          "lane": "context",
+          "unit": "11.3A",
+          "enabled": true,
+          "from": "Sam, 2026-12-03; BK blessed 12:53; Danny CLEARED 12:57 (32-31-1-0, one cold reader), md5 376f3ce9. P38: push held until BK says the 11.3A make-ups are done (Mon 12/7)."
+        },
+        {
+          "file": "content/vocab-us11r-11.3A-content.json",
+          "lane": "vocab",
+          "unit": "11.3A",
+          "enabled": true,
+          "from": "Sam, 2026-12-03; BK blessed 12:53; Danny CLEARED 12:57 (32-31-1-0, one cold reader), md5 1f3d188b. P38: push held until BK says the 11.3A make-ups are done (Mon 12/7)."
+        },
+        {
+          "file": "content/matching-us11r-11.3A-situations-civic-principles.json",
+          "lane": "skills",
+          "unit": "11.3A",
+          "enabled": true,
+          "from": "Sam, 2026-12-03; BK blessed 12:53; Danny CLEARED 12:57 (32-31-1-0, one cold reader), md5 0abc911c. P38: push held until BK says the 11.3A make-ups are done (Mon 12/7)."
         }
       ],
       "camp": [

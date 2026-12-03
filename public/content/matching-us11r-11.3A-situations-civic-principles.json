@@ -1,0 +1,74 @@
+{
+  "_course": "US History & Government 11R",
+  "_unit": "11.3A - Building a Nation, 1801-1850",
+  "unit": "11.3A",
+  "_activity": "Match, 11.3A situations to Civic Principles",
+  "_built": "2026-12-03 by Sam (us11r-curriculum)",
+  "_ruling": "BK yes 2026-12-03, four pairs. Principle names and definitions word for word from the Civic Principles card (BK 2026-09-26). Left is the situation, right is the principle with the card's definition: the reverse of 11.1's label-to-definition shape, same file structure.",
+  "scope_note": "Four situations from 11.3A. Equal Protection waits for 11.4.",
+  "intro": "Match each situation to the principle it shows.",
+  "left": [
+    {
+      "key": "a",
+      "label": "Jefferson buys Louisiana, though he worries the Constitution says nothing about buying land (1803)",
+      "hints": [
+        "Think about who set the limits Jefferson was worried about.",
+        "Look for 'only do what the Constitution allows.'"
+      ]
+    },
+    {
+      "key": "b",
+      "label": "Jackson vetoes the bill to renew the Second Bank (1832)",
+      "hints": [
+        "A veto is one branch stopping another.",
+        "Look for 'block or limit the others.'"
+      ]
+    },
+    {
+      "key": "c",
+      "label": "The Supreme Court strikes down part of a law of Congress in Marbury v. Madison (1803)",
+      "hints": [
+        "Which branch is acting here?",
+        "Look for a court striking something down."
+      ]
+    },
+    {
+      "key": "d",
+      "label": "Women at Seneca Falls demand the right to vote (1848)",
+      "hints": [
+        "Voting is how people choose who speaks for them.",
+        "Look for the word 'elect.'"
+      ]
+    }
+  ],
+  "right": [
+    {
+      "key": "1",
+      "label": "Limited Government: Government can only do what the Constitution allows."
+    },
+    {
+      "key": "2",
+      "label": "Checks and Balances: Each branch can block or limit the others."
+    },
+    {
+      "key": "3",
+      "label": "Judicial Review: Courts can strike down a law or action that breaks the Constitution."
+    },
+    {
+      "key": "4",
+      "label": "Representative Government: The people elect officials to make decisions for them."
+    }
+  ],
+  "correct": {
+    "a": "1",
+    "b": "2",
+    "c": "3",
+    "d": "4"
+  },
+  "rationale": {
+    "a": "Jefferson worried the Constitution did not allow the purchase: government can only do what the Constitution allows.",
+    "b": "A veto is the President blocking a bill Congress passed: one branch limiting another.",
+    "c": "In Marbury v. Madison the Court struck down part of a law that broke the Constitution.",
+    "d": "Voting is how people choose the officials who decide for them."
+  }
+}

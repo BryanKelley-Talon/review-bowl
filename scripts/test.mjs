@@ -53,11 +53,11 @@ for (const course of Object.keys(manifest.courses)) {
 const us = pools.us11r, gl = pools.global10r
 eq(gl.lanes.sources.length, 40, 'Global: all 40 of Will\'s Part I items are in the pool (10.1 15, 10.2 10, 10.4 15 added 2026-11-30)')
 eq(us.lanes.sources.length, 21, 'US: all 21 Part I items — the Lancaster pair is in on BK\'s override')
-eq(us.held.map(h => h.id), ['ctx-03'], 'US: only ctx-03 held back (names a document it does not show, BK 2026-12-03)')
-eq(us.lanes.context.length, 2, 'US: 2 context statements (ctx-03 held, 2026-12-03)')
-eq(us.lanes.vocab.length, 8, 'US: 8 content vocab')
+eq(us.held.map(h => h.id), ['ctx-03', '0125-07', '0124-06', '0625-09', '0124-07'], 'US: ctx-03 held (unseen document); the 11.3A Part I items wait on their crop blessings (Jackson left out by BK)')
+eq(us.lanes.context.length, 10, 'US: 2 context statements for 11.1 (ctx-03 held) + 8 for 11.3A (Danny 12/3 12:57)')
+eq(us.lanes.vocab.length, 24, 'US: 8 content vocab for 11.1 + 16 for 11.3A')
 eq(us.lanes.reading.length, 9, 'US: 9 task words')
-eq(us.lanes.skills.length, 50, 'US: 6 skill lines + 4 principles + 19 foundation pairs + 21 short CLE and civic items (Sam, 09-27)')
+eq(us.lanes.skills.length, 54, 'US: 6 skill lines + 4 principles + 19 foundation pairs + 21 short CLE and civic items + 4 11.3A situation pairs')
 // v3 §6: Global had no vocabulary or skills content of its own until Will's scenario set was wired.
 eq(gl.lanes.vocab.length, 69, 'Global: 8 region pairs + 7 Enlightenment terms + 54 unit terms (10.3, 10.4; Danny 12/3)')
 eq(gl.lanes.skills.length, 51, 'Global: 4 skill moves + 20 short Enduring Issue items + 27 for 10.3 and 10.4 (sq-purpose-audience held)')
@@ -73,7 +73,7 @@ ok(us.lanes.sources.every(q => q.stimulus.images.length > 0), 'US: every Part I 
 // ── BK's 10:13 launch: everything short of the rule is filled (Sam and Will, 09-27) ──
 for (const course of Object.keys(manifest.courses)) {
   const on = buildPool(manifest, course, packsOf(course), crops)
-  eq(on.held.filter(h => !(manifest.rules.hold_ids || []).some(x => x.id === h.id)).length, 0, `${course}: with the rule on, nothing is held back but the by-id holds`)
+  eq(on.held.filter(h => !(manifest.rules.hold_ids || []).some(x => x.id === h.id) && !/^stimulus not cleared/.test(h.reason)).length, 0, `${course}: with the rule on, nothing is held back but the by-id holds and uncleared crops`)
   ok(on.lanes.sources.every(q => q.size === 'long'), `${course}: every Part I document question is still long`)
 }
 ok(buildPool(manifest, 'us11r', packsOf('us11r'), crops).lanes.skills.some(q => q.id === 'cp-07' && q.size === 'short' && q.stimulus?.citation), 'cp-07: a one-line quote keeps its source line and stays short')
@@ -789,7 +789,7 @@ eq(+readChance(lv(1), ['deep', 'deep', 'deep'], 'deep').toFixed(2), 0.7, 'capped
   eq(U.unitsOfPack({ unit: '10.1–10.2' }), [1, 2], 'a range pack belongs to both units')
   eq(U.unitsOfPack({ unit: 'year-round' }), [], 'a year-round pack belongs to no unit')
   eq(U.courseUnits(manifest, 'global10r').map(u => u.label), ['10.1', '10.2', '10.3', '10.4'], 'Global offers the units it has content for')
-  eq(U.courseUnits(manifest, 'us11r').map(u => u.label), ['11.1', '11.2'], 'US offers the units it has content for')
+  eq(U.courseUnits(manifest, 'us11r').map(u => u.label), ['11.1', '11.2', '11.3'], 'US offers the units it has content for (11.3A shows as 11.3)')
   ok(U.manifestForUnits(manifest, 'us11r', U.UNITS_ALL) === manifest, 'all units: the manifest is untouched')
   const culturePacks = Object.fromEntries([...(manifest.culture.packs || []), ...(manifest.culture.podium ? [manifest.culture.podium] : [])]
     .filter(p => p.file).map(p => [p.file, pub(p.file)]))

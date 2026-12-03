@@ -1,0 +1,139 @@
+{
+  "_course": "US History & Government 11R",
+  "_unit": "11.3A - Building a Nation, 1801-1850",
+  "unit": "11.3A",
+  "_activity": "Best Context Statement, 4-option pick-the-best-fit",
+  "_built": "2026-12-03 by Sam (us11r-curriculum)",
+  "_licence": "ORIGINAL. Facts from the blessed 11.3A review sheet v2. Wording approved by BK in chat 2026-12-03.",
+  "_hint_model": "2 escalating hints per item, regular season only. Playoffs run cold.",
+  "items": [
+    {
+      "id": "ctx-113A-01",
+      "stem": "Which statement best gives the historical context for the Louisiana Purchase, 1803?",
+      "options": {
+        "1": "Western farmers shipped their crops down the Mississippi, so control of New Orleans mattered to the whole country.",
+        "2": "Napoleon wanted to build a French empire in North America, so he refused to sell the United States any land.",
+        "3": "American settlers had already filled the land west of the Mississippi, so the country needed more room.",
+        "4": "The Constitution gave Congress a clear power to buy land, so Jefferson made the deal without any doubts."
+      },
+      "correct": "1",
+      "hints": [
+        "Think about where Western farmers sent their crops to market.",
+        "The Mississippi River ended at one port. Who controlled that port mattered."
+      ],
+      "rationale": "Western farmers depended on the river and New Orleans. In 1802 Americans lost the right to store goods there, and Jefferson tried to buy the port."
+    },
+    {
+      "id": "ctx-113A-02",
+      "stem": "Which statement best gives the historical context for the Embargo Act, 1807?",
+      "options": {
+        "1": "Britain and France were at war and both seized American ships, so Jefferson tried to stop trade instead of fighting.",
+        "2": "Britain and France were both friends of the United States, so Jefferson wanted trade with them to grow.",
+        "3": "Pirates had captured American sailors off the coast of Africa, so Jefferson closed American ports until they all came home.",
+        "4": "Congress had just declared war on Britain, so Jefferson stopped trade to help the war effort."
+      },
+      "correct": "1",
+      "hints": [
+        "Think about who was seizing American ships, and why.",
+        "Jefferson wanted a way to push back without going to war."
+      ],
+      "rationale": "Britain and France were fighting each other and both seized American ships. Jefferson chose an embargo over war. It hurt New England's shippers more than Britain or France."
+    },
+    {
+      "id": "ctx-113A-03",
+      "stem": "Which statement best gives the historical context for the Erie Canal, 1825?",
+      "options": {
+        "1": "Railroads already carried most farm goods across the country, so New York wanted a canal for passengers.",
+        "2": "Western farmers needed a cheaper way to send goods east, so New York joined the Great Lakes to the Hudson.",
+        "3": "Spain still controlled the Mississippi, so Western farmers needed another way to reach the Atlantic.",
+        "4": "Britain had closed American ports during the War of 1812, so New York built a canal to reopen trade there."
+      },
+      "correct": "2",
+      "hints": [
+        "The canal joined the Great Lakes to the Hudson River. Who needed that link?",
+        "Think about how farm goods got from the West to New York City by water."
+      ],
+      "rationale": "The Erie Canal let farm goods from the West reach New York City by water. Canals, roads and steamboats tied farms to markets: the market revolution."
+    },
+    {
+      "id": "ctx-113A-04",
+      "stem": "Which statement best gives the historical context for the Indian Removal Act, 1830?",
+      "options": {
+        "1": "The Cherokee had agreed to sell their land, so Congress passed a law to carry out the sale.",
+        "2": "The Supreme Court had ordered the Cherokee to leave Georgia, so Congress passed a law to enforce the order.",
+        "3": "Georgia wanted Cherokee land, even more after gold was found there, and President Jackson backed removal.",
+        "4": "Most Cherokee wanted to move west, so Jackson planned the journey to help them get there safely."
+      },
+      "correct": "3",
+      "hints": [
+        "Ask who wanted the land, and what had just been found on it.",
+        "Think about whose side Jackson took, the state's or the Cherokee's."
+      ],
+      "rationale": "Georgia wanted the land, and gold made it want it more. Jackson told Congress removal would be good for everyone, and Congress passed the law. The Cherokee fought it in court."
+    },
+    {
+      "id": "ctx-113A-05",
+      "stem": "Which statement best gives the historical context for Jackson's veto of the Second Bank of the United States, 1832?",
+      "options": {
+        "1": "The Supreme Court had just ruled the Bank unconstitutional, so Jackson had to end it.",
+        "2": "Jackson had won as the common man's champion and said the Bank helped the rich and powerful.",
+        "3": "Jackson wanted a strong national bank to help the country grow, but Congress voted it down.",
+        "4": "Jackson was in his first week as President and wanted to show Congress who was in charge."
+      },
+      "correct": "2",
+      "hints": [
+        "Think about who Jackson said he spoke for, and who he said the Bank helped.",
+        "The Supreme Court had upheld the Bank in McCulloch v. Maryland, so the Court was not the reason."
+      ],
+      "rationale": "Jackson ran as the champion of the common man. He said the Bank helped the rich and powerful, and in 1832 he vetoed the bill to renew it."
+    },
+    {
+      "id": "ctx-113A-06",
+      "stem": "Which statement best gives the historical context for the war with Mexico, 1846?",
+      "options": {
+        "1": "Texas and Mexico disagreed about the border, and President Polk sent troops into the land between them.",
+        "2": "Mexico had attacked American settlers in California, so Congress declared war to protect them.",
+        "3": "Texas and Mexico both said the border was the Rio Grande, so the war began over something else.",
+        "4": "Congress had voted to add Texas as a free state, so Mexico declared war on the United States."
+      },
+      "correct": "1",
+      "hints": [
+        "Think about the land between two rivers that both sides claimed.",
+        "Polk sent troops into that land. Fighting broke out, and Congress declared war."
+      ],
+      "rationale": "Texas said its border was the Rio Grande and Mexico said it was the Nueces, farther east. Polk sent troops into the land between, and fighting began."
+    },
+    {
+      "id": "ctx-113A-07",
+      "stem": "Which statement best gives the historical context for the Seneca Falls Convention, 1848?",
+      "options": {
+        "1": "Women already had the vote in most states, so they met to ask for equal pay in the new mills.",
+        "2": "Women were denied the vote and other rights, so they modeled their demands on the Declaration of Independence.",
+        "3": "Women's rights were already guaranteed by the Constitution, but the states refused to follow it.",
+        "4": "Congress had just passed a law banning women from working in the mills of New England."
+      },
+      "correct": "2",
+      "hints": [
+        "Think about which rights women were denied in 1848.",
+        "The Declaration of Sentiments copied the shape of an older, famous declaration."
+      ],
+      "rationale": "About 300 women and men met at Seneca Falls. Their Declaration of Sentiments, modeled on the Declaration of Independence, listed the rights women were denied, including the vote."
+    },
+    {
+      "id": "ctx-113A-08",
+      "stem": "Which statement best gives the historical context for manifest destiny, 1845?",
+      "options": {
+        "1": "Americans wanted the country to stop growing so that it could hold together as one republic for good.",
+        "2": "Congress had passed a law that kept Americans from settling west of the Mississippi.",
+        "3": "Mexico had just sold California to the United States for $15 million in a peaceful deal.",
+        "4": "Texas had just been annexed, and Americans believed the nation was meant to spread across the continent."
+      },
+      "correct": "4",
+      "hints": [
+        "Think about what Congress did about Texas in 1845.",
+        "The phrase names a belief about where the country was meant to go."
+      ],
+      "rationale": "Congress annexed Texas in 1845. That same year the magazine editor John L. O'Sullivan gave the idea of spreading across the continent its name."
+    }
+  ]
+}
