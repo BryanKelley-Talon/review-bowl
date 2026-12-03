@@ -46,7 +46,7 @@ export function explainVolley(stat, v) {
   }
 }
 
-// Basketball's plain-English stat lines. PROPOSED (2026-12-03).
+// Basketball's plain-English stat lines. APPROVED by BK 2026-12-03 12:56 ("Yes to all" on the word list in josh-proof-2026-12-03-basketball-live-play-room-check.pdf).
 export function explainHoops(stat, v) {
   switch (stat) {
     case 'throwing': return `A better entry pass opens more plays: ${v >= 7 ? 'all three' : v >= 4 ? 'two of three' : 'one'} most trips.`
@@ -58,7 +58,7 @@ export function explainHoops(stat, v) {
     default: return ''
   }
 }
-// The boys'/girls' pick and the How it works page, basketball. PROPOSED (2026-12-03).
+// The boys'/girls' pick and the How it works page, basketball. APPROVED by BK 2026-12-03 12:56 ("Yes to all" on the word list in josh-proof-2026-12-03-basketball-live-play-room-check.pdf).
 export const BB_SHARED = {
   genderHead: "Boys' or girls' basketball?",
   genderSub: 'Same league, same questions. Your career stays with the team you pick.',
@@ -112,7 +112,7 @@ export const TERMS = {
     gameNight: 'game night',
     defenseUnit: 'defense',
     gameWord: 'game',
-    // PROPOSED, every line below (BK 2026-12-03 word list).
+    // APPROVED by BK 2026-12-03 12:56 ("Yes to all" on the word list in josh-proof-2026-12-03-basketball-live-play-room-check.pdf), every line below.
     takeTheField: 'Take the floor',
     skipTakeField: 'Skip for now — take the floor',
     practiceIntro: 'Bumps and bruises heal, the film goes on, and somebody gets better. None of this is required — you can walk out to the floor right now and nothing you already have is lost.',
@@ -224,7 +224,7 @@ export const SHARED_VB = {
   sportHead: 'Which sport?',
   sportSub: 'Same league, same questions, same save code. Your career stays with the sport you pick.',
   sportBlurb: { football: 'Eight-week season. Throw, run, and win the content.', volleyball: "Girls' season. Best of 3 sets, to 15.",
-    basketball: "Boys' or girls' season. Four quarters, home and away." },   // basketball: PROPOSED (2026-12-03)
+    basketball: "Boys' or girls' season. Four quarters, home and away." },   // basketball: APPROVED by BK 2026-12-03 12:56 ("Yes to all" on the word list in josh-proof-2026-12-03-basketball-live-play-room-check.pdf)
   tagline: "You won't win the game unless you win the content.",
   continueLabel: (team, sport, season) => `Continue · ${team} ${sport.toLowerCase()}, season ${season}`,
   aboutPlaying: [
@@ -253,7 +253,7 @@ export const SHARED_VB = {
 // ============================================================
 // BASKETBALL (BK 2026-10-31 18:25–18:38): the third sport. Built engine-first on branch
 // basketball-engine, reachable only from the dev lab (#hoops) until BK says yes to the words and
-// the save code learns a third sport. EVERY LINE BELOW IS PROPOSED. None of it is approved.
+// the save code learns a third sport. EVERY LINE BELOW IS APPROVED: BK 2026-12-03 12:56, "Yes to all".
 // It goes to BK as one list for one yes, the way volleyball's did.
 // Stat names sit on the football keys (hoopsRules.js BB_KEY).
 // ============================================================
@@ -264,7 +264,7 @@ export const BB_POSITION_NAME = { PG: 'Point guard', SG: 'Shooting guard', SF: '
 const ORD = ['first', 'second', 'third', 'fourth']
 export const BB = {
   howtoTitle: 'How to play',
-  // Live play (BK 2026-12-03: "three buttons...A, S, D, plus space bar (jump), arrows to move"). PROPOSED.
+  // Live play (BK 2026-12-03: "three buttons...A, S, D, plus space bar (jump), arrows to move"). APPROVED 12:56.
   howto: [
     ['Arrows:', 'Move. With the ball, you move the ball handler. On defense, you move the player with the gold marker.'],
     ['A:', 'Pass. Point the arrows at a teammate first. On defense, A switches you to the player nearest the ball.'],

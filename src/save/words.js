@@ -5,10 +5,10 @@ export const SAVE_WORDS = {
   tipButton: 'Saving your seasons',
   tipHead: 'Your save code is your seasons',
   tipLines: [
-    'There are no accounts. Your football season and your volleyball season live in one code.',
+    'There are no accounts. Your football, volleyball and basketball seasons live in one code.',   // BK 2026-12-03 12:56
     'Keep it in a Google Doc on your Drive. Tap Copy, paste it into your doc, and paste it back here next time. No writing it out.',
     'You get a new code after every game. Copy it into your doc again. A cleared browser or a different Chromebook forgets your seasons. Your doc doesn’t.',
-    'Enter your code, and you’ll see both seasons. Pick the one you want to play.',
+    'Enter your code, and you’ll see every season. Pick the one you want to play.',
     'Your code holds your teams. Nothing about you.',
   ],
   gotIt: 'Got it',
@@ -18,7 +18,7 @@ export const SAVE_WORDS = {
   copied: 'Copied. Now paste it into your doc.',
   copyFailed: 'Your browser blocked Copy. Select the code and copy it yourself.',
   done: 'Done',
-  codeBoxSub: 'Copy it into your Google Doc. On any computer, Enter a save code picks up both seasons right here. It holds nothing about you.',
+  codeBoxSub: 'Copy it into your Google Doc. On any computer, Enter a save code picks up all your seasons right here. It holds nothing about you.',
   continueAfter: 'I saved it — continue',
   notStarted: 'Not started yet',
   progress: (season, rec, team) => `Season ${season} · ${rec} · ${team}`,

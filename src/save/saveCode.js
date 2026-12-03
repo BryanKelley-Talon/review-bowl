@@ -115,7 +115,7 @@ function checksum(dataChars) {
   return ALPHABET[check >> 5] + ALPHABET[check & 31];
 }
 
-// PROPOSED wording (BK 2026-12-03): codes no longer have one length, so the message no longer names one.
+// APPROVED by BK 2026-12-03 12:56 ("Yes to all" on the word list in josh-proof-2026-12-03-basketball-live-play-room-check.pdf): codes no longer have one length, so the message no longer names one.
 export const CODE_SHAPE_ERROR = 'That doesn’t look like a Review Bowl code. Check it against the code in your Google Doc.';
 
 const clampInt = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(Number(v) || 0)));

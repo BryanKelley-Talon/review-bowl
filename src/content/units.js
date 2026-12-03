@@ -41,7 +41,7 @@ export function manifestForUnits(manifest, courseId, units) {
   })
   return { ...manifest, courses: { ...manifest.courses, [courseId]: { ...course, packs } } }
 }
-// The picker's words. PROPOSED (BK 2026-12-03 word list).
+// The picker's words. APPROVED by BK 2026-12-03 12:56 ("Yes to all" on the word list in josh-proof-2026-12-03-basketball-live-play-room-check.pdf).
 export const UNIT_WORDS = {
   head: 'Units in play',
   sub: 'Pick the units you want questions from. School culture questions are always on.',

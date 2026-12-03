@@ -735,12 +735,12 @@ eq(+readChance(lv(1), ['deep', 'deep', 'deep'], 'deep').toFixed(2), 0.7, 'capped
   for (const t of TEAMS) ok(baselineFit(t.name.toUpperCase()) >= 1, `${t.name}: the name fits along the baseline`)
   eq(baselineFit('X'.repeat(40)), 0, 'a name too long for the baseline is cut')
   for (const t of TEAMS) { const cp = courtPaint(t); ok(contrast(cp.ink, cp.paint) >= 4.5, `${t.name}: baseline lettering reads (${contrast(cp.ink, cp.paint).toFixed(1)}:1)`) }
-  // the words: present, and labelled PROPOSED in the source until BK says yes
+  // the words: present, and approved by BK 2026-12-03 12:56
   for (const [k, w] of Object.entries(BB)) ok(w !== '' && w != null, `basketball word ${k} is there`)
   for (const k of ['move', 'pass', 'shoot', 'defend', 'steal', 'rebound', 'ft', 'wrap']) ok(BB.coach[k]?.[1]?.length > 10, `basketball coach card ${k}`)
   eq(Object.keys(BB_STAT), ['throwing', 'hands', 'speed', 'blocking', 'toughness', 'defense'], 'basketball stat names on every key')
   const sportSrc = fs.readFileSync(path.join(ROOT, 'src/game/sport.js'), 'utf8')
-  ok(sportSrc.includes('EVERY LINE BELOW IS PROPOSED'), 'basketball words are marked PROPOSED')
+  ok(sportSrc.includes('EVERY LINE BELOW IS APPROVED'), 'basketball words are marked APPROVED (BK 12/3 12:56)')
   // on the sport pick now that save code version 4 carries it (2026-12-03); its words are still PROPOSED
   eq(PICK, ['football', 'volleyball', 'basketball'], 'basketball is on the sport pick, after football and volleyball')
   const mainSrc = fs.readFileSync(path.join(ROOT, 'src/main.jsx'), 'utf8')
