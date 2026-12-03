@@ -1,0 +1,219 @@
+{
+  "_course": "Global History and Geography 10R",
+  "_unit": "10.3 - Causes and Effects of the Industrial Revolution",
+  "unit": "10.3",
+  "course": "global10r",
+  "_activity": "Best Context Statement, pick the best fit",
+  "_built": "Will (global10r-curriculum), skills/reviewbowl/build_reviewbowl_103_104.py, 2026-12-03, on Josh's 12/3 11:56 memo; BK 12:01 \"go on the build and get them ready for danny to send to josh\"",
+  "_licence": "ORIGINAL. Written by Will (global10r-curriculum) from the unit's own casefiles and ruled vocabulary. No third-party text, no image. Sellable, no ShareAlike.",
+  "_hint_model": "2 escalating hints per item, regular season only. Playoffs run cold (BK 2026-09-22).",
+  "_shape_note": "Sam's context shape (stem, options 1-4, correct, hints, rationale), the shape of context-statements-us11r-11.1.json.",
+  "station_id": "gs10r-10.3-context",
+  "label": "Unit 10.3 · Best Context Statement",
+  "items": [
+    {
+      "id": "ctx-103-01",
+      "stem": "Which statement best gives the historical context for the enclosure of common land in Britain in the 1700s?",
+      "options": {
+        "1": "Farmers were moving to cities, so Parliament ordered owners to give land back to villages",
+        "2": "Landowners wanted larger farms using new methods, and Parliament let them fence off shared land",
+        "3": "The king had taken all farmland, so owners had to share every field with the villagers",
+        "4": "Factory owners needed room for mills, so they bought up every farm in Britain"
+      },
+      "correct": "2",
+      "hints": [
+        "Think about who owned the land and who only shared it.",
+        "Parliament passed laws that let owners turn shared fields into private farms."
+      ],
+      "rationale": "Wealthy landowners wanted bigger farms that used new methods. Parliament passed laws that let them fence off the common land villagers had shared.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-103-02",
+      "stem": "Which statement best gives the historical context for people moving from farms to factory towns in the late 1700s?",
+      "options": {
+        "1": "Britain had run out of farmland, so the government sent whole families into the towns",
+        "2": "Farmers had grown so rich that they hired everyone from the villages to work in cities",
+        "3": "The towns offered free houses, so farm families chose to leave their villages behind",
+        "4": "New farming methods grew more food with fewer workers, so many people needed other jobs"
+      },
+      "correct": "4",
+      "hints": [
+        "Ask what happened on the farms before people left them.",
+        "Better farming meant fewer farm workers were needed to feed the country."
+      ],
+      "rationale": "The Agricultural Revolution let fewer farmers grow more food. People who no longer needed to work the land looked for work in towns.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-103-03",
+      "stem": "Which statement best gives the historical context for why the Industrial Revolution began in Britain?",
+      "options": {
+        "1": "Britain had coal and iron ore, many rivers and ports, and an island's safety from invasion",
+        "2": "Britain had far more people than any other country, so it had the most workers for machines",
+        "3": "Britain was the only country in Europe that had ever built a machine, so it led the way",
+        "4": "Britain's mild climate let crops grow all year, which freed every worker to go to a factory"
+      },
+      "correct": "1",
+      "hints": [
+        "Think about resources and geography, not about people.",
+        "Coal, iron ore, ports and being an island all helped Britain."
+      ],
+      "rationale": "Britain had coal and iron ore for machines, rivers and ports for moving goods, and the sea around it kept invaders away.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-103-04",
+      "stem": "Which statement best gives the historical context for Adam Smith writing The Wealth of Nations in 1776?",
+      "options": {
+        "1": "Britain had just ended all trade with other countries, and Smith wanted to start it again",
+        "2": "Factories were banned across Europe, and Smith argued for bringing machines back to Britain",
+        "3": "Trade and manufacturing were growing, and thinkers began to ask if government should control business",
+        "4": "Workers had just won the right to vote, and Smith wrote to guide the new voters wisely"
+      },
+      "correct": "3",
+      "hints": [
+        "Smith was writing about business, so look for a statement about business growing.",
+        "He asked whether governments should keep controlling trade."
+      ],
+      "rationale": "Trade and manufacturing were growing fast in the 1700s. Smith argued that governments should stop controlling business so much.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-103-05",
+      "stem": "Which statement best gives the historical context for Edmund Cartwright's power loom in the 1780s?",
+      "options": {
+        "1": "People had stopped buying cloth, so weavers wanted a way to make much less of it",
+        "2": "New spinning machines made thread faster than hand weavers could use it",
+        "3": "Railroads had just opened, so mills needed looms small enough to fit on a train car",
+        "4": "Parliament had banned weaving by hand, so mills needed a machine to take over the work"
+      },
+      "correct": "2",
+      "hints": [
+        "A new machine in one step of cloth-making created a problem for the next step.",
+        "Spinning had sped up, but weaving was still slow."
+      ],
+      "rationale": "Spinning machines made thread faster than weavers working by hand could use it. A faster loom was the next problem to solve.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-103-06",
+      "stem": "Which statement best gives the historical context for factory owners adopting steam engines in the late 1700s?",
+      "options": {
+        "1": "Rivers across Britain had dried up, so mills had to shut down their water wheels for good",
+        "2": "Britain had run out of coal, so owners went looking for a cheaper fuel to burn instead",
+        "3": "Mill workers had demanded engines so they could stop working beside noisy rivers any longer",
+        "4": "Water wheels only worked beside fast rivers, and Britain had plenty of coal to burn instead"
+      },
+      "correct": "4",
+      "hints": [
+        "What did a water wheel need that a steam engine did not?",
+        "A steam engine burns coal, and Britain had a lot of it."
+      ],
+      "rationale": "Water wheels needed a fast river nearby. Steam engines could run anywhere there was coal, and Britain had plenty.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-103-07",
+      "stem": "Which statement best gives the historical context for the building of the Bridgewater Canal in 1761?",
+      "options": {
+        "1": "Manchester needed cheaper coal, and carts on bumpy roads were slow and costly",
+        "2": "Railroads had failed, so builders tried digging a waterway to carry the coal instead",
+        "3": "Manchester had banned coal to stop the smoke, so the canal was built to carry water",
+        "4": "Coal mines near the city had closed, so coal had to come by ship from far away"
+      },
+      "correct": "1",
+      "hints": [
+        "How was coal moving to Manchester before the canal?",
+        "Roads were bad, and carts were slow and expensive."
+      ],
+      "rationale": "Carts on rough roads made coal costly in Manchester. A canal let boats carry far more coal, far more cheaply.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-103-08",
+      "stem": "Which statement best gives the historical context for the opening of the Liverpool and Manchester Railway in 1830?",
+      "options": {
+        "1": "Liverpool's harbor had closed, so cotton had to come from other cities by land instead",
+        "2": "Canals had frozen over for good, so owners tried laying tracks to move the cotton",
+        "3": "Mills needed raw cotton from Liverpool's port quickly, and canals were slow and crowded",
+        "4": "Manchester's mills had stopped using cotton and wanted to carry passengers instead"
+      },
+      "correct": "3",
+      "hints": [
+        "Liverpool was a port and Manchester was full of mills. What had to travel between them?",
+        "Raw cotton came off ships at Liverpool and had to reach the mills."
+      ],
+      "rationale": "Cotton arrived at the port of Liverpool and had to reach the mills in Manchester. Canals were slow and crowded, so a railway sped it up.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-103-09",
+      "stem": "Which statement best gives the historical context for the 1858 cartoon of Father Thames and the filthy river?",
+      "options": {
+        "1": "London had shrunk as people left the city, so its sewers had stopped working altogether",
+        "2": "London had grown faster than its sewers, and dirty water was spreading disease",
+        "3": "A new law had made every factory dump its waste into the river on purpose that year",
+        "4": "The river had finally been cleaned, and the cartoonist was thanking the city for it"
+      },
+      "correct": "2",
+      "hints": [
+        "Think about what happens when a city gets much bigger very fast.",
+        "Sewers and clean water did not keep up, and cholera spread."
+      ],
+      "rationale": "London's population exploded, but its sewers and water supply did not keep up. Dirty water spread diseases like cholera.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-103-10",
+      "stem": "Which statement best gives the historical context for Parliament passing the Factory Act of 1833?",
+      "options": {
+        "1": "Mill owners had asked Parliament to give children higher pay and longer hours",
+        "2": "Children had just won the right to vote on the rules for their own workplaces",
+        "3": "Britain had run short of adults, so Parliament sent children to work in the mills",
+        "4": "Reformers were shocked by children working very long hours in the mills"
+      },
+      "correct": "4",
+      "hints": [
+        "Who was Parliament trying to protect with this law?",
+        "People like Richard Oastler spoke out about children's hours in the mills."
+      ],
+      "rationale": "Reformers and Short Time Committees showed Parliament how many hours children worked in mills. The Factory Act limited those hours.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-103-11",
+      "stem": "Which statement best gives the historical context for Marx and Engels writing The Communist Manifesto in 1848?",
+      "options": {
+        "1": "A few owners had grown rich while many poor workers crowded into factory cities",
+        "2": "Workers had become richer than the owners, and Marx wanted to warn them about it",
+        "3": "Industry had not yet reached Europe, and Marx was imagining what it might become",
+        "4": "Governments had given the factories to the workers, and Marx wanted to praise them"
+      },
+      "correct": "1",
+      "hints": [
+        "Look for the statement that describes owners and workers in the 1840s.",
+        "Marx called the owners the bourgeoisie and the workers the proletariat."
+      ],
+      "rationale": "Industry had made some owners rich while workers lived in crowded cities with low pay. Marx and Engels wrote about that divide.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-103-12",
+      "stem": "Which statement best gives the historical context for factory workers forming labor unions in the early 1800s?",
+      "options": {
+        "1": "Owners had offered workers a share of every factory, and unions arranged how to split it",
+        "2": "Parliament had required every worker to join a union and pay dues to the government",
+        "3": "Pay was low and hours were long, so workers bargained better as a group",
+        "4": "Machines had ended the need for factory workers, so unions gave them new jobs to do"
+      },
+      "correct": "3",
+      "hints": [
+        "Why would workers want to act together instead of one by one?",
+        "One worker alone had little power to ask for better pay."
+      ],
+      "rationale": "Wages were low and days were long. A single worker had little power, but workers who joined together could bargain with owners.",
+      "licence": "original"
+    }
+  ]
+}

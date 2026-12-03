@@ -1,0 +1,219 @@
+{
+  "_course": "Global History and Geography 10R",
+  "_unit": "10.4 - Africa and Asia (imperialism)",
+  "unit": "10.4",
+  "course": "global10r",
+  "_activity": "Best Context Statement, pick the best fit",
+  "_built": "Will (global10r-curriculum), skills/reviewbowl/build_reviewbowl_103_104.py, 2026-12-03, on Josh's 12/3 11:56 memo; BK 12:01 \"go on the build and get them ready for danny to send to josh\"",
+  "_licence": "ORIGINAL. Written by Will (global10r-curriculum) from the unit's own casefiles and ruled vocabulary. No third-party text, no image. Sellable, no ShareAlike.",
+  "_hint_model": "2 escalating hints per item, regular season only. Playoffs run cold (BK 2026-09-22).",
+  "_shape_note": "Sam's context shape (stem, options 1-4, correct, hints, rationale), the shape of context-statements-us11r-11.1.json.",
+  "station_id": "gs10r-10.4-context",
+  "label": "Unit 10.4 · Best Context Statement",
+  "items": [
+    {
+      "id": "ctx-104-01",
+      "stem": "Which statement best gives the historical context for industrial countries building empires between about 1870 and 1900?",
+      "options": {
+        "1": "Europe had run short of people, so countries sent whole families overseas to settle",
+        "2": "Factories were shutting down, so countries looked abroad for ways to hire more workers",
+        "3": "Factories needed raw materials and new places to sell what they made",
+        "4": "African and Asian leaders had asked European countries to send officials to run their trade"
+      },
+      "correct": "3",
+      "hints": [
+        "Think about what a factory needs coming in and going out.",
+        "Cotton, rubber and copper came in; finished goods had to be sold somewhere."
+      ],
+      "rationale": "Factories needed raw materials like rubber and cotton, and markets to sell their goods. Controlling other lands promised both.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-104-02",
+      "stem": "Which statement best gives the historical context for many Europeans believing they had a right to rule other peoples in the late 1800s?",
+      "options": {
+        "1": "Some people twisted ideas about nature to claim certain nations were fitter to rule others",
+        "2": "Scientists had proved that all peoples were equal, so Europeans felt they should help them",
+        "3": "Churches had banned empires, so rulers needed a new reason to keep taking land overseas",
+        "4": "African and Asian leaders had asked European rulers to guide them in running their lands"
+      },
+      "correct": "1",
+      "hints": [
+        "The belief was false, and it borrowed from science.",
+        "It is called Social Darwinism."
+      ],
+      "rationale": "Social Darwinism twisted a scientist's ideas about nature and applied them to nations. It gave empire-builders a false excuse to rule others.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-104-03",
+      "stem": "Which statement best gives the historical context for the Opium War that began in 1839?",
+      "options": {
+        "1": "Chinese ships had attacked British ports, so Britain sent an army to punish China",
+        "2": "Britain and China had signed a treaty, but China refused to pay a debt it owed",
+        "3": "Japan had just forced China to open its ports, so Britain wanted its own share",
+        "4": "British merchants sold opium in China, and Chinese officials tried to stop the trade"
+      },
+      "correct": "4",
+      "hints": [
+        "What was the trade that China wanted to stop?",
+        "British merchants were selling a harmful drug to Chinese buyers."
+      ],
+      "rationale": "British merchants sold opium in China. Chinese officials tried to stop it, and Britain went to war to keep the trade open.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-104-04",
+      "stem": "Which statement best gives the historical context for the Berlin Conference of 1884 to 1885?",
+      "options": {
+        "1": "African kings had asked Europe to help them divide their lands in a fair way",
+        "2": "European countries were racing for African land and wanted rules to avoid fighting each other",
+        "3": "Europe had already finished dividing Africa and met to celebrate the finished map",
+        "4": "African rulers had just beaten Europe in war and asked for a peace conference"
+      },
+      "correct": "2",
+      "hints": [
+        "Who was at the table, and who was not?",
+        "European powers wanted to claim Africa without going to war over it."
+      ],
+      "rationale": "European countries were competing for land in Africa. They met in Berlin to set rules for claiming it, with no African ruler invited.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-104-05",
+      "stem": "Which statement best gives the historical context for King Leopold II's rule over the Congo after 1885?",
+      "options": {
+        "1": "Belgium's people had voted to take over Africa, and Leopold had led the effort",
+        "2": "Congo's chiefs had sold their land to Leopold so they could buy factory goods",
+        "3": "The Berlin Conference let him claim the Congo, and the world wanted more rubber",
+        "4": "Britain had given Leopold the Congo as a reward for helping end the slave trade"
+      },
+      "correct": "3",
+      "hints": [
+        "Leopold ruled the Congo as his own, and the goods it produced were in demand.",
+        "Rubber was in high demand, and the powers at Berlin let him claim the land."
+      ],
+      "rationale": "After the Berlin Conference, Leopold ran the Congo as his own property. Rising demand for rubber made it very profitable for him.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-104-06",
+      "stem": "Which statement best gives the historical context for Britain taking over rule of India from the East India Company in 1858?",
+      "options": {
+        "1": "Indian soldiers in the Company's army had risen up in 1857, and Britain wanted firmer control",
+        "2": "India had asked Britain to take over after the Company ran out of money to pay its soldiers",
+        "3": "The Company had won a war against Britain and then sold India to the Queen for a price",
+        "4": "Indian princes had voted to make Queen Victoria their ruler after a long period of peace"
+      },
+      "correct": "1",
+      "hints": [
+        "Something happened in 1857 that shook the Company's rule.",
+        "The soldiers were called sepoys."
+      ],
+      "rationale": "Sepoys in the Company's army rose up in 1857. Afterward, Britain ended Company rule and governed India directly through the Crown.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-104-07",
+      "stem": "Which statement best gives the historical context for the Battle of Adwa in 1896?",
+      "options": {
+        "1": "Ethiopia had asked Italy to protect it from Britain, but the two sides later quarreled",
+        "2": "Britain had asked Italy to attack Ethiopia, and had sent its own army to help the Italians",
+        "3": "Ethiopia was already an Italian colony, and its people were rising up against Italian rule",
+        "4": "Italy wanted Ethiopia for its empire, and Emperor Menelik II had raised a large, well-armed army"
+      },
+      "correct": "4",
+      "hints": [
+        "Who wanted what, and who was ready for a fight?",
+        "Italy wanted to add Ethiopia to its empire, and Ethiopia had been arming itself."
+      ],
+      "rationale": "Italy wanted Ethiopia as a colony. Menelik II had gathered a large army with modern rifles, and he beat the Italians at Adwa.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-104-08",
+      "stem": "Which statement best gives the historical context for the Boxer Rebellion in China, 1899 to 1901?",
+      "options": {
+        "1": "China had just defeated Japan, and the Boxers wanted to keep the victory going",
+        "2": "Foreign powers held trading zones across China, and many Chinese blamed outsiders and missionaries",
+        "3": "The Qing had ended all contact with foreigners, and the Boxers wanted to reopen trade",
+        "4": "China had become a republic, and the Boxers wanted to bring back the old emperor"
+      },
+      "correct": "2",
+      "hints": [
+        "By 1899, foreign powers already had a strong hold on China.",
+        "Spheres of influence and missionaries were spreading across the country."
+      ],
+      "rationale": "After wars and unequal treaties, foreign powers held spheres of influence in China and missionaries worked across the country. Many Chinese blamed outsiders.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-104-09",
+      "stem": "Which statement best gives the historical context for the United States calling for an Open Door Policy in China in 1899?",
+      "options": {
+        "1": "The United States had just claimed its own zone in China and wanted it kept safe",
+        "2": "China had asked the United States to run its trade for it starting in 1899",
+        "3": "Other powers had claimed special zones in China, and the United States feared losing trade",
+        "4": "Britain had asked the United States to leave China so Britain could take its share"
+      },
+      "correct": "3",
+      "hints": [
+        "Which countries already had special zones, and which did not?",
+        "The United States wanted to keep trading in China on equal terms."
+      ],
+      "rationale": "Other powers had carved out spheres of influence in China. The United States had none and feared being shut out of trade there.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-104-10",
+      "stem": "Which statement best gives the historical context for the Meiji Restoration in Japan in 1868?",
+      "options": {
+        "1": "Foreign ships had forced Japan open, and leaders feared ending up like China",
+        "2": "Japan had just won a war against China, and wanted to copy the Chinese government",
+        "3": "Japan had always traded freely with the West and wanted its old ways to stay the same",
+        "4": "The shogun had invited Western armies to rule Japan, and leaders wanted them to leave"
+      },
+      "correct": "1",
+      "hints": [
+        "Japan's leaders were watching what had happened to China.",
+        "Foreign ships had pushed Japan to open its ports."
+      ],
+      "rationale": "Foreign ships had forced Japan to open its ports. Leaders saw China's fate and decided to modernize quickly to protect Japan.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-104-11",
+      "stem": "Which statement best gives the historical context for China signing unequal treaties in the 1800s?",
+      "options": {
+        "1": "China had won its wars, and asked its trading partners to sign treaties on fair terms",
+        "2": "Britain and France had been China's allies, and treaties were signed to seal the friendship",
+        "3": "China had asked foreign countries to take over its courts and ports to save money",
+        "4": "China had lost wars to Britain and France, and the winners set the terms"
+      },
+      "correct": "4",
+      "hints": [
+        "A treaty like this comes at the end of something.",
+        "Which side lost the wars, and who wrote the terms?"
+      ],
+      "rationale": "China lost wars to Britain and France. The winners forced treaties on China that gave them rights China did not get in return.",
+      "licence": "original"
+    },
+    {
+      "id": "ctx-104-12",
+      "stem": "Which statement best gives the historical context for the change shown on a map of Africa between 1878 and 1914?",
+      "options": {
+        "1": "African kingdoms united and pushed European countries out of the whole continent",
+        "2": "European countries took almost all of Africa, leaving only Ethiopia and Liberia free",
+        "3": "European countries kept only trading posts on the coast and left the rest alone",
+        "4": "Europe and Africa agreed to share rule, with equal numbers of leaders in each colony"
+      },
+      "correct": "2",
+      "hints": [
+        "Compare how much of the map was claimed in 1878 and in 1914.",
+        "Only two African countries were not claimed by Europeans."
+      ],
+      "rationale": "In 1878 Europeans held little beyond the coast. By 1914 they had claimed nearly everything except Ethiopia and Liberia.",
+      "licence": "original"
+    }
+  ]
+}

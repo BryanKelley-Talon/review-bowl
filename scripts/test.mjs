@@ -59,8 +59,8 @@ eq(us.lanes.vocab.length, 8, 'US: 8 content vocab')
 eq(us.lanes.reading.length, 9, 'US: 9 task words')
 eq(us.lanes.skills.length, 50, 'US: 6 skill lines + 4 principles + 19 foundation pairs + 21 short CLE and civic items (Sam, 09-27)')
 // v3 §6: Global had no vocabulary or skills content of its own until Will's scenario set was wired.
-eq(gl.lanes.vocab.length, 15, 'Global: 8 region pairs + 7 Enlightenment terms')
-eq(gl.lanes.skills.length, 24, 'Global: 4 skill moves + 20 short Enduring Issue items (sq-purpose-audience held, 2026-12-03)')
+eq(gl.lanes.vocab.length, 69, 'Global: 8 region pairs + 7 Enlightenment terms + 54 unit terms (10.3, 10.4; Danny 12/3)')
+eq(gl.lanes.skills.length, 51, 'Global: 4 skill moves + 20 short Enduring Issue items + 27 for 10.3 and 10.4 (sq-purpose-audience held)')
 ok(gl.lanes.vocab.filter(q => q.id.startsWith('sq-')).every(q => q.hints.length === 2), 'Global: the scenario terms carry their hints')
 ok(gl.lanes.skills.every(q => q.options.length === 4), 'Global: skill moves render as four-option questions')
 eq(us.lanes.sources.filter(q => q.answerVerified === false).map(q => q.id).sort(),
@@ -174,7 +174,7 @@ eq(seen.size, nSources, `a lane deals every item before it repeats (${nSources} 
 const mixed = makeDealer(us, manifest.courses.us11r, manifest.rules)
 const mixSeen = new Set(); for (let i = 0; i < nSources; i++) mixSeen.add(mixed.draw(i % 2 ? 'training' : 'agency', { lane: 'sources' }).id)
 eq(mixSeen.size, nSources, 'training and free agency share one deck: no repeats across gate types')
-eq(makeDealer(gl, manifest.courses.global10r, manifest.rules).emptyLanes, ['context', 'reading'], 'Global: only context and task words are still empty')
+eq(makeDealer(gl, manifest.courses.global10r, manifest.rules).emptyLanes, ['reading'], 'Global: only task words are still empty (context arrived with 10.3 and 10.4)')
 ok(makeDealer(us, manifest.courses.us11r, manifest.rules).draw('practice'), 'the film-study gate can draw')
 ok(makeDealer(us, manifest.courses.us11r, manifest.rules).draw('training', { lane: 'reading' }).lane === 'reading', 'training draws from the player\'s own lane')
 
@@ -788,7 +788,7 @@ eq(+readChance(lv(1), ['deep', 'deep', 'deep'], 'deep').toFixed(2), 0.7, 'capped
   const U = await import('../src/content/units.js')
   eq(U.unitsOfPack({ unit: '10.1–10.2' }), [1, 2], 'a range pack belongs to both units')
   eq(U.unitsOfPack({ unit: 'year-round' }), [], 'a year-round pack belongs to no unit')
-  eq(U.courseUnits(manifest, 'global10r').map(u => u.label), ['10.1', '10.2', '10.4'], 'Global offers the units it has content for')
+  eq(U.courseUnits(manifest, 'global10r').map(u => u.label), ['10.1', '10.2', '10.3', '10.4'], 'Global offers the units it has content for')
   eq(U.courseUnits(manifest, 'us11r').map(u => u.label), ['11.1', '11.2'], 'US offers the units it has content for')
   ok(U.manifestForUnits(manifest, 'us11r', U.UNITS_ALL) === manifest, 'all units: the manifest is untouched')
   const culturePacks = Object.fromEntries([...(manifest.culture.packs || []), ...(manifest.culture.podium ? [manifest.culture.podium] : [])]
@@ -819,9 +819,10 @@ eq(+readChance(lv(1), ['deep', 'deep', 'deep'], 'deep').toFixed(2), 0.7, 'capped
   for (const course of Object.keys(manifest.courses)) {
     const pool = buildPool(manifest, course, packsOf(course), crops)
     const shown = q => !!(q.stimulus && ((q.stimulus.text && String(q.stimulus.text).trim()) || (q.stimulus.images || []).length))
-    const bad = Object.values(pool.lanes).flat().filter(q => NAMES.test(q.prompt) && !shown(q) && !/Civic Literacy Essay|enduring issues? for the same document|show it in the documents/i.test(q.prompt))
+    const bad = Object.values(pool.lanes).flat().filter(q => NAMES.test(q.prompt) && !shown(q) && !/Civic Literacy Essay|enduring issues? for the same document|show it in the documents|^A document says|uses a document well/i.test(q.prompt))   // the document's words are in the question itself (Danny 12/3)
     eq(bad.map(q => q.id), [], `${course}: no question points at a document it doesn't show`)
-    ok(['ctx-03', 'sq-purpose-audience'].every(id => !Object.values(pool.lanes).flat().some(q => q.id === id)), `${course}: the two held items stay out`)
+    eq(pool.held.filter(h => ['ctx-103-09', 'ctx-104-12'].includes(h.id)).length, course === 'global10r' ? 2 : 0, `${course}: Danny's two excluded 10.3/10.4 items are held`)
+    ok(['ctx-03', 'sq-purpose-audience', 'ctx-103-09', 'ctx-104-12'].every(id => !Object.values(pool.lanes).flat().some(q => q.id === id)), `${course}: the two held items stay out`)
     const D = makeDealer(pool, manifest.courses[course], manifest.rules)
     let long = 0
     for (let i = 0; i < 400; i++) for (const g of ['coin', 'xp', 'timeout', 'halftime', 'tipoff', 'qbreak', 'setbreak', 'live', 'press', 'penalty', 'fumble', 'practice']) { const q = D.draw(g); if (q && q.size === 'long') long++ }

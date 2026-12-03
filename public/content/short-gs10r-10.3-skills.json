@@ -1,0 +1,236 @@
+{
+  "_README": "Short in-game questions for Review Bowl, Global 10R, unit 10.3. Enduring Issues on the unit's content, and the six skill lines (Historical Context, Document Use, Explanation, Outside Information, Thesis, Enduring Issue; calling the witness). No document; each answerable in about 20 seconds.",
+  "_built": "Will (global10r-curriculum), skills/reviewbowl/build_reviewbowl_103_104.py, 2026-12-03, on Josh's 12/3 11:56 memo; BK 12:01 \"go on the build and get them ready for danny to send to josh\"",
+  "_course": "Global History and Geography 10R",
+  "course": "global10r",
+  "unit": "10.3",
+  "station_id": "gs10r-short-10.3-skills",
+  "label": "Unit 10.3 · Skills and Enduring Issues",
+  "content_shape": "multiple_choice",
+  "_shape_note": "Will's MC shape (options list, correct_index, hints, rationale), the shape of short-gs10r-enduring-issues-set1.json, with no stimulus.",
+  "_licence": "ORIGINAL. Written by Will (global10r-curriculum) from the unit's own casefiles and ruled vocabulary. No third-party text, no image. Sellable, no ShareAlike.",
+  "_hint_model": "2 escalating hints per item, regular season only. Playoffs run cold (BK 2026-09-22).",
+  "items": [
+    {
+      "id": "sk-103-01",
+      "prompt": "Smoke from coal-burning mills turns the sky over Manchester black. Which enduring issue?",
+      "options": [
+        "Nationalism",
+        "Environmental Crisis",
+        "Cooperation",
+        "Imperialism"
+      ],
+      "correct_index": 1,
+      "hints": [
+        "Look at what the smoke is doing to the place people live.",
+        "It is about damage to the air, land or water."
+      ],
+      "rationale": "Coal smoke fouling the air is Environmental Crisis: human activity damaging the natural world.",
+      "licence": "original"
+    },
+    {
+      "id": "sk-103-02",
+      "prompt": "Cartwright's power loom and Watt's steam engine let one factory make more cloth with fewer workers. Which enduring issue?",
+      "options": [
+        "Abuse of Power",
+        "Cultural Diffusion",
+        "Conflict",
+        "Scientific and Technological Change"
+      ],
+      "correct_index": 3,
+      "hints": [
+        "The change here comes from inventions.",
+        "New machines are changing how work gets done."
+      ],
+      "rationale": "New machines changing how goods are made is Scientific and Technological Change.",
+      "licence": "original"
+    },
+    {
+      "id": "sk-103-03",
+      "prompt": "Whole families leave their farms to take jobs in the mills of Manchester. Which enduring issue?",
+      "options": [
+        "Population and Migration",
+        "Imperialism",
+        "Nationalism",
+        "Scarcity"
+      ],
+      "correct_index": 0,
+      "hints": [
+        "Ask what people are doing, and where they are going.",
+        "People are moving from one place to another."
+      ],
+      "rationale": "Families moving from the countryside to the city for work is Population and Migration.",
+      "licence": "original"
+    },
+    {
+      "id": "sk-103-04",
+      "prompt": "Children work twelve-hour days in the mills, and later Parliament limits their hours. Which enduring issue?",
+      "options": [
+        "Scarcity",
+        "Nationalism",
+        "Human Rights Violations",
+        "Cultural Diffusion"
+      ],
+      "correct_index": 2,
+      "hints": [
+        "Think about how the children were being treated.",
+        "The law was passed to stop a harm being done to people."
+      ],
+      "rationale": "Children forced into long, dangerous work were denied basic protections. That is Human Rights Violations.",
+      "licence": "original"
+    },
+    {
+      "id": "sk-103-05",
+      "prompt": "Factory owners grow rich while mill workers crowd into slums. Which enduring issue?",
+      "options": [
+        "Cultural Diffusion",
+        "Inequality",
+        "Cooperation",
+        "Imperialism"
+      ],
+      "correct_index": 1,
+      "hints": [
+        "Compare how the owners live with how the workers live.",
+        "One group has far more than another."
+      ],
+      "rationale": "A big gap between wealthy owners and poor workers is Inequality.",
+      "licence": "original"
+    },
+    {
+      "id": "sk-103-06",
+      "prompt": "Canals and railways carry coal and cotton quickly, and British factories and cities grow. Which enduring issue?",
+      "options": [
+        "Human Rights Violations",
+        "Nationalism",
+        "Conflict",
+        "Economic Development"
+      ],
+      "correct_index": 3,
+      "hints": [
+        "Look at what grows when transportation improves.",
+        "Industry, trade and wealth are growing."
+      ],
+      "rationale": "Better transportation helped Britain's industry, trade and wealth grow. That is Economic Development.",
+      "licence": "original"
+    },
+    {
+      "id": "sk-103-07",
+      "prompt": "Marx and Engels call on workers to overthrow the owners. Which enduring issue?",
+      "options": [
+        "Conflict",
+        "Environmental Crisis",
+        "Cultural Diffusion",
+        "Scientific and Technological Change"
+      ],
+      "correct_index": 0,
+      "hints": [
+        "They are calling for one group to rise against another.",
+        "It is a struggle between groups."
+      ],
+      "rationale": "Marx and Engels described a struggle between classes and urged workers to overthrow the owners. That is Conflict.",
+      "licence": "original"
+    },
+    {
+      "id": "sk-103-08",
+      "prompt": "Which sentence sets the historical context for the Industrial Revolution?",
+      "options": [
+        "The Industrial Revolution was one of the most important events in the whole history of Britain and of the world",
+        "Coal, iron ore and rivers are useful resources, and almost every country in the world has some of them today",
+        "Before 1760, most British families farmed and made goods by hand, until machines began to move work into factories",
+        "Factories made cloth faster than people could, and that is why historians study this period so closely today"
+      ],
+      "correct_index": 2,
+      "hints": [
+        "Context tells when and where, and what came before.",
+        "Look for the sentence that names a time and what was happening then."
+      ],
+      "rationale": "Historical context places events in their time and place and says what led up to them. Only one sentence does that.",
+      "licence": "original"
+    },
+    {
+      "id": "sk-103-09",
+      "prompt": "Which sentence calls the witness before using the evidence?",
+      "options": [
+        "In 1801, Arthur Young, an English farm writer who backed enclosure, admitted it hurt the poor.",
+        "Enclosure hurt the poor, and that is why it matters so much to the whole story of this unit and its time.",
+        "The document says that enclosure hurt the poor, and the document is mostly about farming in Britain long ago.",
+        "Many people at the time said that enclosure hurt the poor, so we can be sure that it really did hurt them."
+      ],
+      "correct_index": 0,
+      "hints": [
+        "Calling the witness means saying who made the document and when.",
+        "Look for the sentence that names a person and a year before the evidence."
+      ],
+      "rationale": "Calling your witness means naming who made the document and when. Only one sentence does that before the evidence.",
+      "licence": "original"
+    },
+    {
+      "id": "sk-103-10",
+      "prompt": "Which sentence uses a document well, instead of only quoting it?",
+      "options": [
+        "Baines says the island location “secures our territory from invasion,” and then the paragraph moves on.",
+        "Document 4 was written by Baines, and it is mostly about the island of Great Britain.",
+        "Britain was safe from invasion because it was an island, as the writer Baines explains it.",
+        "Baines says the island location “secures our territory from invasion,” which shows peace helped factories grow."
+      ],
+      "correct_index": 3,
+      "hints": [
+        "Good document use names the source, pulls a detail, and puts it to work.",
+        "Look for the sentence that says what the detail shows."
+      ],
+      "rationale": "Document Use means naming the source, using a specific detail, and then saying what it shows. Only one sentence finishes that job.",
+      "licence": "original"
+    },
+    {
+      "id": "sk-103-11",
+      "prompt": "Which sentence explains, instead of only retelling?",
+      "options": [
+        "Many mills hired children in the 1830s, and the children stood beside the big machines for long hours each day.",
+        "Owners paid children less than adults, which matters because it shows why mills hired so many of them.",
+        "The mills had many workers, including children, and the children tended the machines from early morning until night.",
+        "Children worked in the mills in the 1830s, and owners hired them to watch over the machines for long days."
+      ],
+      "correct_index": 1,
+      "hints": [
+        "Explanation is the “so what.”",
+        "Look for the sentence that says why something matters."
+      ],
+      "rationale": "Explanation goes past what happened to why it matters. The correct sentence uses “which matters because.” The others only retell.",
+      "licence": "original"
+    },
+    {
+      "id": "sk-103-12",
+      "prompt": "A document says the price of coal in Manchester fell after the canal opened. Which fact is outside information, something the document does not tell you?",
+      "options": [
+        "The document says the price of coal in Manchester fell after the canal opened up for boats.",
+        "Coal became cheaper in Manchester because of the canal, which is what the document tells you.",
+        "The Duke of Bridgewater built the canal to carry coal from his own mines.",
+        "The canal was an important part of the story in Manchester, as the document makes clear."
+      ],
+      "correct_index": 2,
+      "hints": [
+        "Outside information is a fact from your notes that the document leaves out.",
+        "Three choices only repeat what the document already says."
+      ],
+      "rationale": "Outside information is a named fact that is not in the document. Who built the canal and why is not in it, so that is outside information.",
+      "licence": "original"
+    },
+    {
+      "id": "sk-103-13",
+      "prompt": "Which sentence is a thesis that argues both sides?",
+      "options": [
+        "The Industrial Revolution made Britain richer, but it left workers poor, and some of those problems still shape work today.",
+        "The Industrial Revolution was a very important period in history that changed life in Britain in many different ways.",
+        "The Industrial Revolution began in Britain in the 1700s, and then it spread to other countries in Europe and beyond.",
+        "Factories were built in Britain, and they made cloth, iron and other goods that many people bought and used every day."
+      ],
+      "correct_index": 0,
+      "hints": [
+        "A strong thesis argues how people were affected and how things changed over time.",
+        "Look for the sentence that makes a claim, with a “but.”"
+      ],
+      "rationale": "A strong thesis argues both sides: how people were affected, and how the issue continued or changed over time. Only one sentence does both.",
+      "licence": "original"
+    }
+  ]
+}

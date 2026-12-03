@@ -1,0 +1,250 @@
+{
+  "_course": "Global History and Geography 10R",
+  "_unit": "10.4 - Africa and Asia (imperialism)",
+  "unit": "10.4",
+  "course": "global10r",
+  "_activity": "Content Vocabulary, unit terms",
+  "_built": "Will (global10r-curriculum), skills/reviewbowl/build_reviewbowl_103_104.py, 2026-12-03, on Josh's 12/3 11:56 memo; BK 12:01 \"go on the build and get them ready for danny to send to josh\"",
+  "_licence": "ORIGINAL. Written by Will (global10r-curriculum) from the unit's own casefiles and ruled vocabulary. No third-party text, no image. Sellable, no ShareAlike.",
+  "_hint_model": "2 escalating hints per item, regular season only. Playoffs run cold (BK 2026-09-22).",
+  "_shape_note": "Sam's vocab shape (term, definition, hints). One question per term; the game draws the other options from this file.",
+  "_wording": "Definitions are the casefiles' ruled words (words_103A/B.VOCAB, words_104A/B.VOCAB). Five were lightly adjusted so a definition never contains its own term: capitalism; steam engine; Social Darwinism; the Raj; Opium War.",
+  "station_id": "gs10r-10.4-vocab",
+  "label": "Unit 10.4 · Content Vocabulary",
+  "items": [
+    {
+      "id": "voc-104-01",
+      "term": "imperialism",
+      "definition": "a strong country taking control of other lands and their people, by force, by money or by politics",
+      "hints": [
+        "It is about one country gaining power over others.",
+        "A strong country taking control of other lands and their people."
+      ]
+    },
+    {
+      "id": "voc-104-02",
+      "term": "Social Darwinism",
+      "definition": "the false idea that some races or nations are “fitter” than others and so have a right to rule them; it twisted a scientist's ideas about nature and applied them to people",
+      "hints": [
+        "It twisted a scientist's ideas about nature.",
+        "The false idea that some nations are fitter to rule others."
+      ]
+    },
+    {
+      "id": "voc-104-03",
+      "term": "raw materials",
+      "definition": "things from nature that factories turn into goods, like cotton, rubber, copper and palm oil",
+      "hints": [
+        "They come first, before the finished product.",
+        "Cotton, rubber and copper that factories turn into goods."
+      ]
+    },
+    {
+      "id": "voc-104-04",
+      "term": "markets",
+      "definition": "places to sell goods, and the people who buy them",
+      "hints": [
+        "Factories needed somewhere to send what they made.",
+        "Places to sell goods, and the people who buy them."
+      ]
+    },
+    {
+      "id": "voc-104-05",
+      "term": "nationalism",
+      "definition": "strong pride in your nation, and the wish to see it grow stronger than its rivals",
+      "hints": [
+        "It is a kind of pride, and it can push countries to compete.",
+        "Strong pride in your own country and the wish to see it grow stronger."
+      ]
+    },
+    {
+      "id": "voc-104-06",
+      "term": "Berlin Conference",
+      "definition": "the 1884–1885 meeting where fourteen countries set rules for claiming land in Africa; no African ruler was invited",
+      "hints": [
+        "It was a meeting in a European capital.",
+        "Fourteen countries set rules for claiming Africa, and no African ruler was invited."
+      ]
+    },
+    {
+      "id": "voc-104-07",
+      "term": "partition",
+      "definition": "dividing a land into parts, each under a different ruler",
+      "hints": [
+        "Think of a map being cut into pieces.",
+        "Dividing a land into parts, each under a different ruler."
+      ]
+    },
+    {
+      "id": "voc-104-08",
+      "term": "colony",
+      "definition": "a land ruled by a country far away",
+      "hints": [
+        "It is about who rules a place, and from where.",
+        "A land ruled by a country far away."
+      ]
+    },
+    {
+      "id": "voc-104-09",
+      "term": "ethnic group",
+      "definition": "a people who share a language, customs and a sense of their own history",
+      "hints": [
+        "It is about who people say they are.",
+        "A people who share a language, customs and a sense of their own history."
+      ]
+    },
+    {
+      "id": "voc-104-10",
+      "term": "direct rule",
+      "definition": "the ruling country sends its own officials to govern and pushes the local rulers aside",
+      "hints": [
+        "The officials come from the ruling country.",
+        "The ruling country sends its own officials and pushes local rulers aside."
+      ]
+    },
+    {
+      "id": "voc-104-11",
+      "term": "indirect rule",
+      "definition": "the ruling country governs through local rulers, who keep their titles but follow its orders",
+      "hints": [
+        "Local rulers stay in place, but they answer to someone else.",
+        "The ruling country governs through local rulers who follow its orders."
+      ]
+    },
+    {
+      "id": "voc-104-12",
+      "term": "the Raj",
+      "definition": "British rule over India, 1858–1947; the Hindi word for it means “rule”",
+      "hints": [
+        "It lasted almost a century.",
+        "British rule over India, from 1858 to 1947."
+      ]
+    },
+    {
+      "id": "voc-104-13",
+      "term": "sepoy",
+      "definition": "an Indian soldier in the army of the British East India Company",
+      "hints": [
+        "The 1857 uprising started with these soldiers.",
+        "An Indian soldier serving the British East India Company."
+      ]
+    },
+    {
+      "id": "voc-104-14",
+      "term": "Opium War",
+      "definition": "the war China fought from 1839 to 1842 when it tried to stop British merchants selling a harmful drug; China lost it, and lost a second war (1856–1860) to Britain and France",
+      "hints": [
+        "China fought it to stop a trade.",
+        "China tried to stop British merchants selling a drug, lost, and lost again later."
+      ]
+    },
+    {
+      "id": "voc-104-15",
+      "term": "unequal treaty",
+      "definition": "a treaty forced on a country that lost a war, giving the winner rights it did not give back",
+      "hints": [
+        "The terms favored only one side.",
+        "A treaty forced on the loser that gave the winner rights it did not return."
+      ]
+    },
+    {
+      "id": "voc-104-16",
+      "term": "extraterritoriality",
+      "definition": "the right of foreigners to be tried in their own country's courts, not under the laws of the country they are in",
+      "hints": [
+        "It is about which courts apply to whom.",
+        "Foreigners are tried in their own country's courts, not local ones."
+      ]
+    },
+    {
+      "id": "voc-104-17",
+      "term": "sphere of influence",
+      "definition": "a zone of another country where one foreign power claims special rights to trade, invest and build railroads",
+      "hints": [
+        "It is a zone, and one outside power claims it.",
+        "One foreign power claims special trading and building rights in part of another country."
+      ]
+    },
+    {
+      "id": "voc-104-18",
+      "term": "Open Door Policy",
+      "definition": "the United States' call in 1899 for every country to trade in China on equal terms",
+      "hints": [
+        "The United States wanted equal access to trade.",
+        "The United States asked every country to trade in China on equal terms."
+      ]
+    },
+    {
+      "id": "voc-104-19",
+      "term": "resistance",
+      "definition": "fighting back against outside control, with armies, protests or refusal",
+      "hints": [
+        "It is how people answered being controlled.",
+        "Fighting back against outside control, with armies, protests or refusal."
+      ]
+    },
+    {
+      "id": "voc-104-20",
+      "term": "adaptation",
+      "definition": "changing on purpose to survive a threat, by taking what works from others",
+      "hints": [
+        "It means changing on purpose.",
+        "Taking what works from others to survive a threat."
+      ]
+    },
+    {
+      "id": "voc-104-21",
+      "term": "protectorate",
+      "definition": "a country that keeps its own ruler but lets a stronger power run its dealings with the world",
+      "hints": [
+        "The ruler stays, but a stronger power handles foreign affairs.",
+        "A country keeps its ruler but a stronger power runs its dealings abroad."
+      ]
+    },
+    {
+      "id": "voc-104-22",
+      "term": "Battle of Adwa",
+      "definition": "Ethiopia's victory over Italy, March 1, 1896",
+      "hints": [
+        "It was an African victory over a European army.",
+        "Ethiopia beat Italy in March 1896."
+      ]
+    },
+    {
+      "id": "voc-104-23",
+      "term": "Boxer Rebellion",
+      "definition": "an uprising in northern China, 1899–1901, against foreigners and Chinese Christians",
+      "hints": [
+        "It was an uprising inside China around 1900.",
+        "An uprising against foreigners and Chinese Christians, 1899 to 1901."
+      ]
+    },
+    {
+      "id": "voc-104-24",
+      "term": "Empress Dowager",
+      "definition": "the mother or widow of an emperor who rules in his place; in China, CiXi",
+      "hints": [
+        "It is a title for a powerful woman at court.",
+        "The mother or widow of an emperor who rules in his place."
+      ]
+    },
+    {
+      "id": "voc-104-25",
+      "term": "Meiji Restoration",
+      "definition": "the 1868 change that put Japan's emperor back at the head of the government and began fast modernization",
+      "hints": [
+        "It was a change in Japan's government in 1868.",
+        "The emperor returned to the head of Japan's government, and fast modernization began."
+      ]
+    },
+    {
+      "id": "voc-104-26",
+      "term": "modernization",
+      "definition": "rebuilding a country's industry, army, schools and government on new models",
+      "hints": [
+        "Japan did a lot of this after 1868.",
+        "Rebuilding industry, army, schools and government on new models."
+      ]
+    }
+  ]
+}

@@ -46,6 +46,16 @@
         "id": "sq-purpose-audience",
         "file": "content/scenario-questions-gs10r-founding-set1.json",
         "reason": "points at the Town Crier's announcement and the Minister's report from Nation Builder, which Review Bowl never shows"
+      },
+      {
+        "id": "ctx-103-09",
+        "file": "content/context-gs10r-10.3.json",
+        "reason": "names the 1858 Father Thames cartoon, which the game doesn't show (Danny 12/3 12:48)"
+      },
+      {
+        "id": "ctx-104-12",
+        "file": "content/context-gs10r-10.4.json",
+        "reason": "names a map of Africa, which the game doesn't show (Danny 12/3 12:48)"
       }
     ]
   },
@@ -154,6 +164,48 @@
           "unit": "10.1–10.2",
           "enabled": true,
           "from": "Will, 2026-09-27: 20 short Enduring Issue items (10.1, 10.2 Casefile A)"
+        },
+        {
+          "file": "content/context-gs10r-10.3.json",
+          "lane": "context",
+          "unit": "10.3",
+          "enabled": true,
+          "from": "Will, 2026-12-03; Danny CLEARED 12:48 (105-103-2-0, one cold reader), md5 046bf398; BK 12:47 'remove the two flagged items and send on'."
+        },
+        {
+          "file": "content/vocab-gs10r-10.3-content.json",
+          "lane": "vocab",
+          "unit": "10.3",
+          "enabled": true,
+          "from": "Will, 2026-12-03; Danny CLEARED 12:48 (105-103-2-0, one cold reader), md5 95d0c4af; BK 12:47 'remove the two flagged items and send on'."
+        },
+        {
+          "file": "content/short-gs10r-10.3-skills.json",
+          "lane": "skills",
+          "unit": "10.3",
+          "enabled": true,
+          "from": "Will, 2026-12-03; Danny CLEARED 12:48 (105-103-2-0, one cold reader), md5 89def732; BK 12:47 'remove the two flagged items and send on'."
+        },
+        {
+          "file": "content/context-gs10r-10.4.json",
+          "lane": "context",
+          "unit": "10.4",
+          "enabled": true,
+          "from": "Will, 2026-12-03; Danny CLEARED 12:48 (105-103-2-0, one cold reader), md5 bfcddcd8; BK 12:47 'remove the two flagged items and send on'."
+        },
+        {
+          "file": "content/vocab-gs10r-10.4-content.json",
+          "lane": "vocab",
+          "unit": "10.4",
+          "enabled": true,
+          "from": "Will, 2026-12-03; Danny CLEARED 12:48 (105-103-2-0, one cold reader), md5 3e46c183; BK 12:47 'remove the two flagged items and send on'."
+        },
+        {
+          "file": "content/short-gs10r-10.4-skills.json",
+          "lane": "skills",
+          "unit": "10.4",
+          "enabled": true,
+          "from": "Will, 2026-12-03; Danny CLEARED 12:48 (105-103-2-0, one cold reader), md5 9ceb69d8; BK 12:47 'remove the two flagged items and send on'."
         }
       ],
       "camp": [

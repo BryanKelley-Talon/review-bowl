@@ -1,0 +1,268 @@
+{
+  "_course": "Global History and Geography 10R",
+  "_unit": "10.3 - Causes and Effects of the Industrial Revolution",
+  "unit": "10.3",
+  "course": "global10r",
+  "_activity": "Content Vocabulary, unit terms",
+  "_built": "Will (global10r-curriculum), skills/reviewbowl/build_reviewbowl_103_104.py, 2026-12-03, on Josh's 12/3 11:56 memo; BK 12:01 \"go on the build and get them ready for danny to send to josh\"",
+  "_licence": "ORIGINAL. Written by Will (global10r-curriculum) from the unit's own casefiles and ruled vocabulary. No third-party text, no image. Sellable, no ShareAlike.",
+  "_hint_model": "2 escalating hints per item, regular season only. Playoffs run cold (BK 2026-09-22).",
+  "_shape_note": "Sam's vocab shape (term, definition, hints). One question per term; the game draws the other options from this file.",
+  "_wording": "Definitions are the casefiles' ruled words (words_103A/B.VOCAB, words_104A/B.VOCAB). Five were lightly adjusted so a definition never contains its own term: capitalism; steam engine; Social Darwinism; the Raj; Opium War.",
+  "station_id": "gs10r-10.3-vocab",
+  "label": "Unit 10.3 · Content Vocabulary",
+  "items": [
+    {
+      "id": "voc-103-01",
+      "term": "Agricultural Revolution",
+      "definition": "big changes in farming in the 1700s that let fewer farmers grow more food",
+      "hints": [
+        "It happened on farms, before the factories.",
+        "Better farming meant fewer farmers could feed more people."
+      ]
+    },
+    {
+      "id": "voc-103-02",
+      "term": "enclosure",
+      "definition": "fencing off open fields and shared land into private farms",
+      "hints": [
+        "Picture fences going up across open land.",
+        "Owners turned shared fields into private farms."
+      ]
+    },
+    {
+      "id": "voc-103-03",
+      "term": "common land",
+      "definition": "land a whole village shared for grazing its animals",
+      "hints": [
+        "It belonged to the whole village, not to one owner.",
+        "Villagers let their animals graze there."
+      ]
+    },
+    {
+      "id": "voc-103-04",
+      "term": "crop rotation",
+      "definition": "planting different crops in a field from year to year so the soil stays rich",
+      "hints": [
+        "Farmers changed what they planted in a field.",
+        "Switching crops from year to year kept the soil rich."
+      ]
+    },
+    {
+      "id": "voc-103-05",
+      "term": "Industrial Revolution",
+      "definition": "the change from making goods by hand at home to making them by machine in factories, starting in Britain around 1760",
+      "hints": [
+        "Hand work at home gave way to something new.",
+        "It began in Britain around 1760, with machines and factories."
+      ]
+    },
+    {
+      "id": "voc-103-06",
+      "term": "natural resources",
+      "definition": "things in nature people can use, like coal, iron ore and water",
+      "hints": [
+        "They come from the earth, not from a factory.",
+        "Coal, iron ore and water are examples."
+      ]
+    },
+    {
+      "id": "voc-103-07",
+      "term": "geographic context",
+      "definition": "where something happened, and why it happened there",
+      "hints": [
+        "This one is about place, not time.",
+        "It answers where something happened, and why there."
+      ]
+    },
+    {
+      "id": "voc-103-08",
+      "term": "port",
+      "definition": "a town with a harbor where ships load and unload goods",
+      "hints": [
+        "Think of ships coming and going.",
+        "A harbor town where goods are loaded and unloaded."
+      ]
+    },
+    {
+      "id": "voc-103-09",
+      "term": "division of labor",
+      "definition": "splitting a job into small steps, each done by a different worker",
+      "hints": [
+        "One job gets cut into pieces.",
+        "Each worker does just one step, like the pin makers in Adam Smith's example."
+      ]
+    },
+    {
+      "id": "voc-103-10",
+      "term": "capital",
+      "definition": "money invested to start or grow a business",
+      "hints": [
+        "It is money, but money with a purpose.",
+        "It is money put into a business so the business can start or grow."
+      ]
+    },
+    {
+      "id": "voc-103-11",
+      "term": "laissez-faire",
+      "definition": "French for “allow to do”: the idea that government should stay out of business",
+      "hints": [
+        "It is a French phrase about how much government should do.",
+        "The idea that government should stay out of business."
+      ]
+    },
+    {
+      "id": "voc-103-12",
+      "term": "capitalism",
+      "definition": "an economic system in which private owners invest money to make a profit",
+      "hints": [
+        "It is a whole economic system, not a single thing.",
+        "Private owners put money into businesses to earn a profit."
+      ]
+    },
+    {
+      "id": "voc-103-13",
+      "term": "domestic system",
+      "definition": "making goods by hand at home, often the whole family together",
+      "hints": [
+        "Think home, not factory.",
+        "Families made goods by hand under their own roof."
+      ]
+    },
+    {
+      "id": "voc-103-14",
+      "term": "factory system",
+      "definition": "workers and machines brought together in one building",
+      "hints": [
+        "Workers and machines are all in one place.",
+        "Many workers run machines together in one building."
+      ]
+    },
+    {
+      "id": "voc-103-15",
+      "term": "steam engine",
+      "definition": "a machine that burns coal to boil water; the hot gas it makes drives the machine",
+      "hints": [
+        "It runs on coal and water.",
+        "Boiling water makes a gas that pushes the machine's parts."
+      ]
+    },
+    {
+      "id": "voc-103-16",
+      "term": "power loom",
+      "definition": "a weaving machine driven by water or steam instead of by hand",
+      "hints": [
+        "It is a weaving machine.",
+        "Water or steam drives it, not a person's hands."
+      ]
+    },
+    {
+      "id": "voc-103-17",
+      "term": "canal",
+      "definition": "a waterway people dig so boats can carry goods",
+      "hints": [
+        "People dug it by hand, and boats use it.",
+        "A man-made waterway for carrying goods."
+      ]
+    },
+    {
+      "id": "voc-103-18",
+      "term": "locomotive",
+      "definition": "a steam engine on wheels that pulls a train",
+      "hints": [
+        "It moves along rails.",
+        "A steam engine on wheels that pulls a train."
+      ]
+    },
+    {
+      "id": "voc-103-19",
+      "term": "raw materials",
+      "definition": "things like cotton, coal and iron ore that are made into goods",
+      "hints": [
+        "They come first, before the finished product.",
+        "Cotton, coal and iron ore that get made into goods."
+      ]
+    },
+    {
+      "id": "voc-103-20",
+      "term": "urbanization",
+      "definition": "people moving from the countryside into cities",
+      "hints": [
+        "This one is about where people live.",
+        "People moving from the countryside into cities."
+      ]
+    },
+    {
+      "id": "voc-103-21",
+      "term": "sanitation",
+      "definition": "keeping water and streets clean: sewers, clean water, trash taken away",
+      "hints": [
+        "It is about keeping a city clean and healthy.",
+        "Sewers, clean water and trash pickup."
+      ]
+    },
+    {
+      "id": "voc-103-22",
+      "term": "cholera",
+      "definition": "a deadly disease spread by dirty water",
+      "hints": [
+        "It is a disease.",
+        "Dirty water spreads it, and it can kill quickly."
+      ]
+    },
+    {
+      "id": "voc-103-23",
+      "term": "child labor",
+      "definition": "children working for pay, often long hours in dangerous places",
+      "hints": [
+        "It is about who was doing the work.",
+        "Children working for pay, often for long hours."
+      ]
+    },
+    {
+      "id": "voc-103-24",
+      "term": "reform",
+      "definition": "a change meant to fix a problem",
+      "hints": [
+        "It means making something better.",
+        "A change meant to fix a problem."
+      ]
+    },
+    {
+      "id": "voc-103-25",
+      "term": "Factory Act",
+      "definition": "a law passed by Parliament to limit work in factories, especially for children",
+      "hints": [
+        "Parliament wrote it.",
+        "A law limiting factory work, especially for children."
+      ]
+    },
+    {
+      "id": "voc-103-26",
+      "term": "labor union",
+      "definition": "workers who join together to bargain for better pay and hours",
+      "hints": [
+        "There is strength in numbers.",
+        "Workers who join together to bargain with owners."
+      ]
+    },
+    {
+      "id": "voc-103-27",
+      "term": "bourgeoisie",
+      "definition": "Marx's word for the owners: the class that owns the factories",
+      "hints": [
+        "Marx used this word for one of the two classes.",
+        "It means the owners, the people who own the factories."
+      ]
+    },
+    {
+      "id": "voc-103-28",
+      "term": "proletariat",
+      "definition": "Marx's word for the workers: the class that works in them",
+      "hints": [
+        "Marx used this word for the other class.",
+        "It means the workers who run the factories."
+      ]
+    }
+  ]
+}
