@@ -95,14 +95,13 @@ const rand = (a = 0, b = 1) => a + Math.random() * (b - a)
 const clamp = RU.clamp
 const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches
 const AUTO = !!opts.auto
-const CALLWIN = 2.4                                        // game seconds to make a call (the shot clock)
 
 // ───────────────────────── state ─────────────────────────
 const S = { phase: 'idle', ts: 1, paused: false, g: null, trip: 0, you: opts.you ?? 0, opp: opts.opp ?? 1,
   homeYou: opts.home !== 'them', girls: !!opts.girls, stats: {}, ostats: {}, oppStrength: 5, steady: !!opts.steady, readBoost: false,
   players: [], ball: { x: 0, y: 25, z: 0, f: null, held: null, dribble: false, trail: [] }, pops: [], cele: null, band: null, film: null,
   q: 3, play: null, guess: null, aiCall: null, readAt: Infinity, callEnd: 0, contactAt: 0, win: null, grade: null, contest: null, box: null,
-  shooter: null, chances: 0, bench: null, netSnap: 0, boardShake: 0, rimBend: 0, ref: null, meter: null, ft: null, tutorial: null, bigAsked: -1, cheerUntil: 0, kits: null, shake: 0 }
+  shooter: null, chances: 0, ctrl: null, shot: null, shotClock: 35, passing: false, cuts: {}, aiNext: 0, stealCd: 0, jumpAt: -9, land: null, turbo: { m: 1, on: false }, bench: null, netSnap: 0, boardShake: 0, rimBend: 0, ref: null, meter: null, ft: null, tutorial: null, bigAsked: -1, cheerUntil: 0, kits: null, shake: 0 }
 let gt = 0, rt = 0, timers = []
 const after = (t, fn) => timers.push({ at: gt + t, fn })
 // A possession's own timers: anything left over from a trip that has ended does nothing.
@@ -131,16 +130,6 @@ const OFF = { PG: [24, 25], SG: [17, 8], SF: [15, 42], PF: [6, 18], C: [6, 32] }
 function spot(ro, d) { return { x: d * (RIM - OFF[ro][0]), y: OFF[ro][1] } }
 function pose(p, ps, dur = 0.5) { p.pose = ps; p.poseUntil = gt + dur }
 function jump(p, h, dur) { p.jump = { t0: gt, h, dur } }
-// Defenders sit between their player and the rim they protect.
-function guardSpots(offSide) {
-  const d = dirOf(offSide), rx = d * RIM
-  for (const p of side(1 - offSide)) {
-    const m = roleOf(offSide, p.role)
-    if (!m || p.jump || p.locked) continue
-    p.tx = m.tx + (rx - m.tx) * 0.28; p.ty = m.ty + (25 - m.ty) * 0.28; p.face = -d
-  }
-}
-
 // ───────────────────────── ball ─────────────────────────
 function fly(from, to, dur, apex, onEnd) { const b = S.ball; b.held = null; b.dribble = false; b.f = { from: { ...from }, to: { ...to }, t0: gt, dur, apex, onEnd }; b.x = from.x; b.y = from.y; b.z = from.z }
 function ballStep() {
@@ -165,7 +154,7 @@ let callFns = [], lastUI = { text: '', buttons: [] }
 function ui(text, buttons = []) { callFns = buttons.map(b => (b.disabled ? null : b.fn)); lastUI = { text, buttons }; opts.onUI && opts.onUI(lastUI) }
 function timeoutBtn() { const n = S.g ? S.g.timeouts : 0; return { label: W8.timeout(n), key: 'T', timeout: true, disabled: n <= 0, why: W8.noTimeouts, fn: askTimeout } }
 function pop(text, x, y, z = 1) { const n = S.pops.filter(q => rt - q.t0 < 0.9).length; S.pops.push({ text, x, y, z, t0: rt, lift: n * 9 }) }
-const CORE = ['call', 'shoot', 'guard', 'contest']
+const CORE = ['move', 'pass', 'shoot', 'defend', 'steal']
 function coach(key) { const T = S.tutorial; if (!T || T.seen[key]) return; T.seen[key] = true; T.queue.push(key)
   if (!S.paused) { S.paused = true; opts.onCoach && opts.onCoach(T.queue[0]) } }
 function coachDone(skip) { const T = S.tutorial; if (!T) return
@@ -183,196 +172,350 @@ function startGame(tipWinner, tutorial) {
   S.bigAsked = -1; S.paused = false
   startPossession()
 }
-function report() { const g = S.g; opts.onScore && opts.onScore({ score: [...g.score], period: g.period, periodName: RU.periodName(g), clock: RU.clockText(g), timeouts: g.timeouts }) }
-function startPossession() {
-  const g = S.g; S.trip++
-  if (RU.isBigMoment(g) && S.bigAsked !== g.period && opts.beforePossession) {
+function report() { const g = S.g; S.lastRep = rt; opts.onScore && opts.onScore({ score: [...g.score], period: g.period, periodName: RU.periodName(g), clock: RU.clockText(g), timeouts: g.timeouts, offense: g.offense }) }
+function startPossession() { liveBringUp(S.g.offense) }
+// ═════════════════════════ LIVE PLAY (BK 2026-12-03) ═════════════════════════
+// BK 12:04: "we should be able to move players and play like arrows". Bulls vs Blazers style: on offense you
+// move the ball handler, A passes (and you take the player who catches it), S shoots (hold, let go at the top of
+// the jump), D is turbo, Space jumps (a layup or dunk near the rim). On defense you move the defender nearest the
+// ball; A switches to him, S reaches for a steal, Space jumps to block or rebound. Teammates play themselves.
+// Every stat still decides something (hoopsRules.js BB_KEY): Shooting widens the shot window, Passing beats the
+// passing lanes, Ball handling holds onto the ball and stretches turbo, Rebounding wins the misses, Free throws
+// is the meter, Defense makes defenders stick and steals land. Questions stay at the stops (HoopsMatch).
+if (import.meta.env && import.meta.env.DEV) S.dbg = { dec: 0, steal: 0, shots: [0, 0], makes: [0, 0], pick: 0, clock: 0 }
+const APEX = 0.495                                    // seconds from S to the top of the jump shot
+const THREE = 19.75
+const keys = { l: 0, r: 0, u: 0, d: 0 }
+const stickV = { x: 0, y: 0 }
+const held = { d: false }
+function clearKeys() { keys.l = keys.r = keys.u = keys.d = 0; stickV.x = stickV.y = 0; held.d = false }
+const human = () => !AUTO
+const dist2 = (a, b) => Math.hypot(a.x - b.x, a.y - b.y)
+const nearest = (list, pt) => list.reduce((m, q) => (dist2(q, pt) < dist2(m, pt) ? q : m), list[0])
+const rimDist = (p, off) => Math.hypot(dirOf(off) * RIM - p.x, 25 - p.y)
+const statsOf = sd => (sd === 0 ? S.stats : S.ostats)
+function shotWindow() {
+  const v = S.stats.Shooting, k = (S.steady ? 1.8 : 1) * (S.readBoost ? 1.3 : 1)
+  return { perfect: (0.03 + v * 0.004) * k, good: (0.08 + v * 0.009) * k }
+}
+function liveUI() {
+  const off = S.g.offense
+  ui(off === 0 ? W8.liveYou : W8.liveThem, [timeoutBtn()])
+}
+function liveBringUp(off) {
+  const g = S.g; g.offense = off; S.trip++
+  if (RU.liveBigMoment(g) && S.bigAsked !== g.period && opts.beforePossession) {
     S.bigAsked = g.period; S.paused = true
-    opts.beforePossession({ who: g.offense === 0 ? 'you' : 'them', ot: RU.isOT(g) }, () => { S.paused = false; bringUp() })
+    opts.beforePossession({ who: off === 0 ? 'you' : 'them', ot: RU.isOT(g) }, () => { S.paused = false; liveBringUp(off) })
     return
   }
-  bringUp()
-}
-function bringUp() {
-  const g = S.g, off = g.offense, d = dirOf(off)
-  S.chances = 0; S.play = null; S.guess = null; S.readAt = Infinity; S.grade = null; S.contest = null; S.box = null; S.meter = null; S.ft = null
-  S.ts = 1; S.ball.f = null
-  for (const p of S.players) { p.jump = null; p.z = 0; p.pose = 'ready'; p.locked = false }
-  // the offense comes up from its own end, the defense is already back
-  for (const p of side(off)) { const s = spot(p.role, d); p.x = -d * rand(4, 16); p.y = clamp(s.y + rand(-4, 4), 4, 46); p.tx = s.x; p.ty = s.y; p.face = d }
-  const pg = roleOf(off, 'PG'); pg.x = -d * 18; pg.y = 25
-  for (const p of side(1 - off)) { const s = spot(p.role, d); p.x = s.x + d * 4; p.y = s.y; p.face = -d }
-  guardSpots(off)
+  const d = dirOf(off)
+  S.shot = null; S.ft = null; S.meter = null; S.ball.f = null; S.ts = 1; S.passing = false; S.stealCd = 0; S.jumpAt = -9
+  for (const p of S.players) { p.jump = null; p.z = 0; p.pose = 'ready'; p.locked = false; p.spd = 11 }
+  for (const p of side(off)) { const s = spot(p.role, d); p.x = -d * rand(2, 14); p.y = clamp(s.y + rand(-4, 4), 4, 46); p.tx = s.x; p.ty = s.y; p.face = d }
+  const pg = roleOf(off, 'PG'); pg.x = pg.tx = -d * 16; pg.y = pg.ty = 25
+  for (const p of side(1 - off)) { const s = spot(p.role, d); p.x = p.tx = s.x * 0.7 + d * 6; p.y = p.ty = s.y; p.face = -d }
   S.ball.held = pg; S.ball.dribble = true
-  S.phase = 'bringUp'
-  ui(off === 0 ? W8.bringUp : W8.theyBringUp, [timeoutBtn()])
-  report()
-  later(1.6, () => (off === 0 ? callPlay(false) : guardPlay(false)))
+  S.shotClock = RU.HOOPS.shotClock
+  S.cuts = {}; S.aiNext = gt + rand(0.9, 1.6)
+  S.ctrl = off === 0 ? pg : roleOf(0, 'PG')
+  S.phase = 'live'
+  liveUI(); report()
+  if (off === 0) { coach('move'); coach('pass'); coach('shoot') } else { coach('defend'); coach('steal') }
 }
-
-// Your ball: call the play before the shot clock runs out.
-function callPlay(second) {
-  S.q = second ? Math.min(S.q, 2) : RU.entryQuality(S.stats.Passing, S.ostats.Defense, Math.random())
-  const open = RU.openPlays(S.q)
-  S.phase = 'callPlay'; S.ts = AUTO ? 1 : 0.45; S.callEnd = gt + CALLWIN
-  const lbl = W8.playLabels
-  ui(S.q === 3 ? W8.callPlay : S.q === 2 ? W8.callPlayPost : W8.pressure,
-    [...RU.PLAYS.map((pl, i) => ({ label: lbl[pl], key: String(i + 1), disabled: !open.includes(pl), why: W8.needsEntry, fn: () => choosePlay(pl) })), timeoutBtn()])
-  coach('call')
-  later(CALLWIN, () => { if (S.phase !== 'callPlay') return; const pg = roleOf(0, 'PG'); pop(W8.pop.shotClock, pg.x, pg.y, 6); ui(W8.shotClock, []); runPlay(0, 'shooter', true) })
-  if (AUTO) later(0.5, () => { if (S.phase === 'callPlay') choosePlay(open[Math.floor(Math.random() * open.length)]) })
+// The ball changes hands in live play (a steal, a rebound, a pick-off): no reset, play on.
+function changePoss(newOff, holder, word) {
+  const g = S.g, was = g.offense
+  g.offense = newOff; S.shotClock = RU.HOOPS.shotClock; S.shot = null; S.passing = false
+  S.ball.f = null; S.ball.held = holder; S.ball.dribble = true
+  for (const p of S.players) p.locked = false
+  if (word) pop(word, holder.x, holder.y, 8)
+  S.ctrl = newOff === 0 ? holder : nearest(side(0), holder)
+  S.cuts = {}; S.aiNext = gt + rand(0.6, 1.2)
+  S.phase = 'live'
+  if (was !== newOff) { liveUI(); report() }
 }
-function choosePlay(pl) { if (S.phase !== 'callPlay' || S.paused) return; ui(W8.playTo(pl), []); runPlay(0, pl, false) }
-
-// Their ball: guess the play. The read shows above their point guard, earlier with more Defense.
-function guardPlay(second) {
-  S.q = second ? Math.min(S.q, 2) : RU.entryQuality(S.ostats.Passing, S.stats.Defense, Math.random())
-  S.aiCall = RU.aiPlay(S.q, Math.random()); S.guess = null
-  S.phase = 'guard'; S.ts = AUTO ? 1 : 0.45; S.callEnd = gt + CALLWIN
-  const lead = Math.min(CALLWIN - 0.2, RU.readLead(S.stats.Defense, S.readBoost))
-  S.readAt = S.callEnd - lead
-  const lbl = W8.guardLabels
-  ui(W8.guardCall, [...RU.PLAYS.map((pl, i) => ({ label: lbl[pl], key: String(i + 1), fn: () => { if (S.phase !== 'guard') return; S.guess = pl; ui(W8.guarding(pl), []) } })), timeoutBtn()])
-  coach('guard')
-  if (AUTO) later(CALLWIN - lead + 0.1, () => { if (!S.guess) S.guess = Math.random() < 0.6 ? S.aiCall : 'drive' })
-  later(CALLWIN, () => { if (S.phase === 'guard') { S.readAt = Infinity; runPlay(1, S.aiCall, false) } })
-}
-
-// The play runs: the entry pass, the turnover check, then the shot.
-function runPlay(off, play, forced) {
-  const d = dirOf(off), O = off === 0 ? S.stats : S.ostats, D = off === 0 ? S.ostats : S.stats
-  S.phase = 'play'; S.ts = 1; S.play = play; S.forced = forced
-  S.guessed = off === 0 ? (!forced && RU.aiGuessRight(S.oppStrength, Math.random())) : S.guess === play
-  const sh = roleOf(off, forced ? 'PG' : SHOOTER[play]), pg = roleOf(off, 'PG')
-  S.shooter = sh
-  const tov = !forced && Math.random() < RU.turnoverChance({ handling: O.Handling, def: D.Defense, guessed: S.guessed, play })
-  // the defender who read it jumps the lane
-  const mark = roleOf(1 - off, sh.role)
-  if (S.guessed && mark) { mark.tx = sh.x + (d * RIM - sh.x) * 0.15; mark.ty = sh.y }
-  if (sh === pg) { tov ? steal(off, mark) : shotSetup(off, play, d, O, D); return }
-  pose(pg, 'bump', 0.4)
-  const from = handOf(pg), to = { x: sh.x, y: sh.y, z: 3.4 }
-  if (tov) { const mid = { x: (from.x + to.x) / 2, y: (from.y + to.y) / 2, z: 3 }; if (mark) { mark.tx = mid.x; mark.ty = mid.y }
-    fly(from, mid, 0.35, 0.4, () => steal(off, mark)); return }
-  fly(from, to, 0.4, 0.5, () => { S.ball.held = sh; shotSetup(off, play, d, O, D) })
-}
-function steal(off, by) {
-  const p = by || side(1 - off)[0]
-  pop(W8.pop.steal, S.ball.x, S.ball.y, 4); S.ball.f = null; S.ball.held = p; S.ball.dribble = true; pose(p, 'bump', 0.4)
-  endTrip(off, 0)
-}
-// Each play goes to its spot; the ring closes on the release (a drive: on the takeoff).
-function shotSetup(off, play, d, O, D) {
-  const sh = S.shooter
-  const windup = play === 'drive' ? 0.95 : play === 'post' ? 0.85 : 0.7
-  if (play === 'drive') { sh.tx = d * (RIM - 4.8); sh.ty = 25 + (sh.y < 25 ? -2.5 : 2.5); S.ball.dribble = true }
-  else if (play === 'post') { sh.tx = d * (RIM - 4.5); sh.ty = sh.y; S.ball.dribble = true; later(windup - 0.3, () => { S.ball.dribble = false; pose(sh, 'shootLoad', 0.4) }) }
-  else { S.ball.dribble = false; later(windup - 0.6, () => pose(sh, 'shootLoad', 0.3)); later(windup - 0.3, () => { jump(sh, 0.75, 0.75); pose(sh, 'set', 0.8) }) }
-  const mark = roleOf(1 - off, sh.role)
-  if (mark) { mark.locked = true; later(windup - 0.2, () => { jump(mark, 1.0, 0.7); pose(mark, 'block', 0.75) }) }
-  S.contactAt = gt + windup
+function press(b, down) {
+  if (S.cele) { if (down) S.cele.dur = 0; return }
+  if (S.phase === 'ftMeter') { if (down && (b === 's' || b === 'j' || b === 'a')) ftTap(); return }
+  if (b === 'd') { held.d = down; return }
+  if (!S.g || !human()) return
+  const off = S.g.offense, me = S.ctrl
+  if (b === 's' && !down) { if (S.shot && S.shot.human) humanRelease(); return }
+  if (!down) return
+  if (S.phase === 'rebound' && b === 'j') { if (me && !me.jump) { jump(me, 1.0, 0.6); pose(me, 'block', 0.6); S.jumpAt = gt } return }
+  if (S.phase !== 'live') return
+  const h = S.ball.held
   if (off === 0) {
-    if (S.forced) { S.phase = 'play'; later(windup, () => release(off, 'off')); return }
-    S.win = RU.shotWindow(play, S.stats, { steady: S.steady, boost: S.readBoost })
-    S.phase = 'shoot'; S.ts = AUTO ? 1 : 0.6; S.grade = null
-    ui(W8.shootCall, []); coach('shoot')
-    later(windup + S.win.ok, () => { if (S.phase === 'shoot') { pop(W8.pop.late, sh.x, sh.y, 8); release(off, 'off') } })
-    if (AUTO) later(windup + rand(-0.06, 0.06), shootTap)
+    if (!h || h !== me || S.shot || S.passing) return
+    if (b === 'a') { passTo(h, pickReceiver(h)); return }
+    if (b === 's') { humanShot(h); return }
+    if (b === 'j') { goUp(h); return }
   } else {
-    S.win = RU.contestWindow(S.stats.Defense, { steady: S.steady, boost: S.readBoost })
-    S.phase = 'contest'; S.ts = AUTO ? 1 : 0.6; S.contest = null
-    ui(W8.contestCall, []); coach('contest')
-    later(windup, () => { if (S.phase === 'contest') S.phase = 'contestLate' })
-    later(windup + S.win.ok, () => release(off, RU.aiGrade(S.ostats[RU.FINISH_STAT[play]], Math.random())))
-    if (AUTO) later(windup + rand(-0.08, 0.08), contestTap)
+    if (b === 'a') { S.ctrl = nearest(side(0), S.ball); return }
+    if (b === 's') { reach(me); return }
+    if (b === 'j') { if (me && !me.jump) { jump(me, 1.05, 0.7); pose(me, 'block', 0.7); S.jumpAt = gt } return }
   }
 }
-function shootTap() {
-  if (S.phase !== 'shoot') return
-  const err = gt - S.contactAt; if (err < -0.5) return
-  const g = RU.gradeOf(err, S.win)
-  pop(g === 'perfect' ? W8.pop.perfect : g === 'good' ? W8.pop.good : err < 0 ? W8.pop.early : W8.pop.late, S.ball.x, S.ball.y, S.ball.z + 1.5)
-  release(0, g)
+// The pass goes to the teammate the stick points at; with no direction, the most open one in front.
+function pickReceiver(h) {
+  const [vx, vy] = inputVec(), mates = side(h.side).filter(p => p !== h), d = dirOf(h.side)
+  const opp = side(1 - h.side)
+  return mates.map(p => {
+    const dx = p.x - h.x, dy = p.y - h.y, L = Math.hypot(dx, dy) || 1
+    const open = Math.min(...opp.map(q => dist2(q, p)))
+    const aim = vx || vy ? (dx * vx + dy * vy) / (L * Math.hypot(vx, vy)) : (dx * d) / L * 0.5
+    return { p, sc: aim * 3 + Math.min(open, 10) * 0.25 - L * 0.03 }
+  }).sort((a, b) => b.sc - a.sc)[0].p
 }
-function contestTap() {
-  if (S.phase !== 'contest' && S.phase !== 'contestLate') return
-  if (S.contest) return
-  const err = gt - S.contactAt, sh = S.shooter
-  if (err < -0.45) { S.contest = 'early'; pop(W8.pop.reach, sh.x, sh.y, 7) }
-  else { S.contest = RU.gradeOf(err, S.win); pop(S.contest === 'perfect' ? W8.pop.perfect : S.contest === 'good' ? W8.pop.good : err < 0 ? W8.pop.early : W8.pop.late, sh.x, sh.y, 7) }
-}
-// The ball leaves the shooter's hands: foul, make or miss, all from hoopsRules. A perfect drive that
-// goes in is a dunk (the computer's perfect drives dunk most of the time too).
-function release(off, grade) {
-  if (!['shoot', 'play', 'contest', 'contestLate'].includes(S.phase)) return
-  const d = dirOf(off), O = off === 0 ? S.stats : S.ostats, D = off === 0 ? S.ostats : S.stats, play = S.play
-  const contest = off === 0 ? (S.guessed ? RU.aiGrade(S.oppStrength, Math.random()) : 'none') : (S.contest || 'none')
-  S.phase = 'flight'; S.ts = 1; ui(off === 0 ? '' : W8.theyShoot, [])
-  const foul = Math.random() < RU.foulChance({ play, contest })
-  const made = Math.random() < RU.makeChance({ play, grade, off: O, def: D, guessed: S.guessed, contest })
-  const sh = S.shooter, rim = rimPt(d)
-  const dunk = play === 'drive' && made && grade === 'perfect' && (off === 0 || Math.random() < 0.6)
-  if (foul) { pop(W8.pop.foul, sh.x, sh.y, 9); refSignal('foul') }
-  const finish = isDunk => {
-    S.netSnap = Math.max(S.netSnap, 0.7)
-    const pts = RU.POINTS[play]
-    pop(play === 'shooter' ? W8.pop.swish : W8.pop.bucket, rim.x, 25, 13)
-    if (!foul) refSignal(play === 'shooter' ? 'three' : 'two')
-    const word = foul ? W8.cele.andOne : isDunk ? W8.cele.dunk : play === 'shooter' ? W8.cele.three : null
-    const then = () => (foul ? freeThrows(off, RU.ftCount(play, true), pts) : endTrip(off, pts))
-    const go = () => { if (off === 0 && word) { S.cheerUntil = rt + 1.8; celebrate(word, play === 'shooter' ? 'release' : 'layup', then, isDunk) } else later(0.5, then) }
-    if (isDunk) later(0.6, go); else go()
+function passTo(from, to) {
+  if (!to) return
+  const off = from.side, O = statsOf(off), D = statsOf(1 - off)
+  const src = handOf(from), dst = { x: to.x, y: to.y, z: 3.2 }, L = Math.hypot(dst.x - src.x, dst.y - src.y)
+  // the defender closest to the passing lane gets one try at it; Passing against their Defense decides it
+  let thief = null, best = null
+  for (const q of side(1 - off)) {
+    const t = clamp(((q.x - src.x) * (dst.x - src.x) + (q.y - src.y) * (dst.y - src.y)) / (L * L || 1), 0.15, 0.9)
+    const lx = src.x + (dst.x - src.x) * t, ly = src.y + (dst.y - src.y) * t, gap = Math.hypot(q.x - lx, q.y - ly)
+    if (!best || gap < best.gap) best = { q, lx, ly, gap }
   }
-  const shoot = () => {
-    const from = handOf(sh), dist = Math.hypot(d * RIM - sh.x, 25 - sh.y)
-    fly(from, made ? rim : { x: rim.x - d * rand(0.3, 0.9), y: rim.y + rand(-0.8, 0.8), z: rim.z + 0.4 }, clamp(0.4 + dist * 0.025, 0.42, 0.95), clamp(dist * 0.12, 0.8, 3.2), () => {
-      if (made) { fly({ ...S.ball }, { x: rim.x, y: 25, z: 0.4 }, 0.35, 0, null); finish(false); return }
-      pop(W8.pop.miss, rim.x, 25, 14)
-      if (foul) { later(0.4, () => freeThrows(off, RU.ftCount(play, false), 0)); return }
-      rebound(off)
-    })
+  if (best && best.gap < 1.9 && Math.random() < clamp(0.12 + (D.Defense - O.Passing) * 0.025, 0.03, 0.3)) thief = best
+  pose(from, 'bump', 0.3); S.passing = true; to.locked = true
+  const dur = clamp(0.2 + L * 0.011, 0.24, 0.55)
+  if (thief) {
+    thief.q.tx = thief.lx; thief.q.ty = thief.ly
+    S.dbg && S.dbg.pick++
+    fly(src, { x: thief.lx, y: thief.ly, z: 3 }, dur * 0.6, 0.3, () => { to.locked = false; changePoss(1 - off, thief.q, W8.pop.steal) })
+    return
   }
-  if (dunk) { dunkSeq(sh, d, () => finish(true)); return }
-  if (play === 'drive') { S.ball.dribble = false; sh.tx = d * (RIM - 3); jump(sh, 1.15, 0.75); pose(sh, 'layup', 0.8); later(0.3, shoot); return }
-  if (play === 'post') { jump(sh, 0.7, 0.6); pose(sh, 'layup', 0.7); later(0.22, shoot); return }
-  pose(sh, 'release', 0.5); shoot()
-}
-// ── the rebound: both sides box out, and the student taps for the student's team either way ──
-function rebound(off) {
-  const d = dirOf(off), rim = rimPt(d)
-  const land = { x: d * (RIM - rand(2, 9)), y: 25 + rand(-9, 9), z: 0 }
-  S.phase = 'rebound'; S.ts = AUTO ? 1 : 0.6; S.box = null
-  const v = S.stats.Rebounding, k = (S.steady ? 1.9 : 1) * (S.readBoost ? 1.3 : 1)
-  S.win = { perfect: (0.06 + v * 0.006) * k, ok: (0.14 + v * 0.012) * k }
-  S.land = land; S.contactAt = gt + 0.75
-  for (const s of [0, 1]) { const big = roleOf(s, s === off ? 'PF' : 'C'); big.tx = land.x + rand(-1, 1); big.ty = land.y + (s === off ? -1.2 : 1.2); big.face = Math.sign(d * RIM - big.x) || d; pose(big, 'boxout', 0.8) }
-  ui(W8.reboundCall, []); coach('rebound')
-  fly({ ...S.ball }, { ...land, z: 4.5 }, 0.75, 1.6, null)
-  later(0.75 + S.win.ok, () => { if (S.phase === 'rebound') resolveBoard(off) })
-  if (AUTO) later(0.75 + rand(-0.08, 0.08), boxTap)
-}
-function boxTap() { if (S.phase !== 'rebound' || S.box) return; const err = gt - S.contactAt; if (err < -0.5) return
-  S.box = RU.gradeOf(err, S.win); pop(S.box === 'perfect' ? W8.pop.perfect : S.box === 'good' ? W8.pop.good : err < 0 ? W8.pop.early : W8.pop.late, S.land.x, S.land.y, 7) }
-function resolveBoard(off) {
-  const O = off === 0 ? S.stats : S.ostats, D = off === 0 ? S.ostats : S.stats
-  const p = RU.offRebChance({ offReb: O.Rebounding, defReb: D.Rebounding, box: S.box || 'none', studentOnOffense: off === 0 })
-  const keep = S.chances < RU.HOOPS.maxSecondChances && Math.random() < p
-  const who = keep ? roleOf(off, 'PF') : roleOf(1 - off, 'C')
-  who.x = S.land.x; who.y = S.land.y; jump(who, 0.8, 0.55); pose(who, 'block', 0.6)
-  S.ball.f = null; S.ball.held = who; S.ball.dribble = false
-  if (!keep) { pop(W8.pop.board, S.land.x, S.land.y, 8); endTrip(off, 0); return }
-  S.chances++
-  pop(W8.pop.second, S.land.x, S.land.y, 8)
-  S.phase = 'play'
-  later(0.7, () => {
-    // the ball goes back out to the point; the floor resets
-    const d = dirOf(off), pg = roleOf(off, 'PG')
-    for (const p of side(off)) { const s = spot(p.role, d); p.tx = s.x; p.ty = s.y }
-    guardSpots(off)
-    fly(handOf(who), handOf(pg), 0.4, 0.4, () => { S.ball.held = pg; S.ball.dribble = true; for (const p of S.players) p.locked = false; later(0.5, () => (off === 0 ? callPlay(true) : guardPlay(true))) })
+  fly(src, dst, dur, 0.35, () => {
+    to.locked = false; S.passing = false
+    if (S.phase !== 'live') return
+    S.ball.held = to; S.ball.dribble = true
+    if (off === 0) S.ctrl = to
   })
 }
-
+// S: the jump shot. Inside 7 feet it's a layup instead.
+function humanShot(h) {
+  if (rimDist(h, 0) < 7) { layup(h, 'good'); return }
+  startJumper(h, true)
+}
+function startJumper(h, isHuman) {
+  S.shot = { p: h, t0: gt, human: isHuman }; h.locked = true; h.tx = h.x; h.ty = h.y; h.face = dirOf(h.side)
+  S.ball.dribble = false; pose(h, 'shootLoad', 0.2)
+  later(0.12, () => { if (S.shot && S.shot.p === h) { jump(h, 0.75, 0.75); pose(h, 'set', 0.8) } })
+  if (isHuman) later(APEX * 2, () => { if (S.shot && S.shot.p === h && S.shot.human) humanRelease() })
+  else later(APEX + rand(-0.07, 0.07), () => { if (S.shot && S.shot.p === h) shotRelease(h, RU.aiGrade(S.ostats.Shooting, Math.random()), 'jumper') })
+}
+function humanRelease() {
+  const sh = S.shot; if (!sh) return
+  const err = gt - sh.t0 - APEX, w = shotWindow(), a = Math.abs(err)
+  const grade = a <= w.perfect ? 'perfect' : a <= w.good ? 'good' : 'off'
+  pop(grade === 'perfect' ? W8.pop.perfect : grade === 'good' ? W8.pop.good : err < 0 ? W8.pop.early : W8.pop.late, sh.p.x, sh.p.y, 9)
+  shotRelease(sh.p, grade, 'jumper')
+}
+// Space with the ball: near the rim, go up for a layup or a dunk; farther out, a pump fake.
+function goUp(h) {
+  const dd = rimDist(h, h.side)
+  if (dd < 10.5) {
+    const O = statsOf(h.side)
+    if (dd < 7 && (S.turbo.on || Math.random() < 0.3 + O.Handling * 0.035)) { dunk(h); return }
+    layup(h, dd < 6 ? 'perfect' : 'good'); return
+  }
+  pose(h, 'shootLoad', 0.35)
+  const q = nearest(side(1 - h.side), h)
+  if (q && dist2(q, h) < 5 && !q.jump && Math.random() < 0.45) { jump(q, 1.0, 0.7); pose(q, 'block', 0.7); q.locked = true; later(0.8, () => { q.locked = false }) }
+}
+function layup(h, grade) {
+  const d = dirOf(h.side)
+  S.shot = { p: h, t0: gt, human: false }; S.ball.dribble = false
+  h.locked = true; h.tx = d * (RIM - 3); h.ty = 25 + (h.y < 25 ? -1.5 : 1.5); h.spd = 14
+  jump(h, 1.15, 0.75); pose(h, 'layup', 0.8)
+  later(0.32, () => { if (S.shot && S.shot.p === h) shotRelease(h, grade, 'layup') })
+}
+function dunk(h) {
+  const off = h.side
+  S.shot = { p: h, t0: gt, human: false }; S.shooter = h; S.phase = 'flight'
+  if (S.dbg) { S.dbg.shots[off]++; S.dbg.makes[off]++ }
+  dunkSeq(h, dirOf(off), () => finishMake(h, off, 2, false, true))
+}
+// The ball leaves the shooter's hands: block, foul, make or miss.
+function shotRelease(h, grade, kind) {
+  if (S.phase !== 'live') return
+  const off = h.side, d = dirOf(off), O = statsOf(off), D = statsOf(1 - off), rim = rimPt(d)
+  S.shot = null; S.shooter = h
+  const dd = rimDist(h, off), three = kind === 'jumper' && dd > THREE
+  const defs = side(1 - off), close = nearest(defs, h), nd = dist2(close, h)
+  // your defender's jump, timed to the release, can block it
+  const me = S.ctrl
+  const jumped = off === 1 && human() && me && gt - S.jumpAt < 0.55 && dist2(me, h) < 4.8
+  if (jumped && Math.random() < clamp(0.22 + (S.stats.Defense - 5) * 0.04 - dist2(me, h) * 0.04, 0.06, 0.5)) {
+    pop(W8.pop.block, h.x, h.y, 10); refSignal('two')
+    S.phase = 'flight'
+    const loose = { x: h.x + d * -3, y: clamp(h.y + rand(-5, 5), 4, 46), z: 0 }
+    fly(handOf(h), { ...loose, z: 2 }, 0.4, 1.2, () => liveRebound(off, loose))
+    return
+  }
+  // a computer defender sometimes swats yours
+  if (off === 0 && kind !== 'dunk' && nd < 2.6 && close.jump == null && Math.random() < clamp(0.05 + (S.ostats.Defense - 5) * 0.012, 0.02, 0.14)) {
+    jump(close, 1.05, 0.7); pose(close, 'block', 0.7)
+    pop(W8.pop.block, h.x, h.y, 10); S.phase = 'flight'
+    const loose = { x: h.x - d * 3, y: clamp(h.y + rand(-5, 5), 4, 46), z: 0 }
+    fly(handOf(h), { ...loose, z: 2 }, 0.4, 1.2, () => liveRebound(off, loose))
+    return
+  }
+  let cm = nd < 2 ? 0.62 : nd < 4 ? 0.8 : nd < 6 ? 0.92 : 1.04
+  if (jumped) cm *= 0.78
+  let base = kind === 'layup' ? 0.62 : clamp(0.56 - (dd - 8) * 0.012, 0.28, 0.56)
+  if (dd > 24) base -= (dd - 24) * 0.03
+  const gm = grade === 'perfect' ? 1.4 : grade === 'good' ? 1.0 : 0.55
+  const sk = kind === 'jumper' ? (O.Shooting - 5) * 0.025 : (O.Handling - 5) * 0.02
+  const pr = clamp(base * gm * cm + sk - (D.Defense - 5) * 0.012 + (off === 0 && S.readBoost ? 0.05 : 0), 0.04, 0.95)
+  const foul = nd < 2.2 && Math.random() < 0.16
+  const made = Math.random() < pr
+  const pts = three ? 3 : 2
+  if (S.dbg) { S.dbg.shots[off]++; if (made) S.dbg.makes[off]++ }
+  S.phase = 'flight'
+  if (foul) { pop(W8.pop.foul, h.x, h.y, 9); refSignal('foul'); S.g.fouls[1 - off]++ }
+  if (kind === 'jumper') pose(h, 'release', 0.5)
+  const from = handOf(h)
+  fly(from, made ? rim : { x: rim.x - d * rand(0.3, 0.9), y: rim.y + rand(-0.8, 0.8), z: rim.z + 0.4 }, clamp(0.4 + dd * 0.025, 0.42, 0.95), clamp(dd * 0.12, 0.8, 3.2), () => {
+    if (made) { fly({ ...S.ball }, { x: rim.x, y: 25, z: 0.4 }, 0.35, 0, null); finishMake(h, off, pts, foul, false, three); return }
+    pop(W8.pop.miss, rim.x, 25, 14)
+    if (foul) { later(0.4, () => freeThrows(off, three ? 3 : 2, 0)); return }
+    liveRebound(off)
+  })
+}
+function finishMake(h, off, pts, foul, isDunk, three) {
+  const rim = rimPt(dirOf(off))
+  S.netSnap = Math.max(S.netSnap, 0.7)
+  pop(three ? W8.pop.swish : W8.pop.bucket, rim.x, 25, 13)
+  if (!foul) refSignal(three ? 'three' : 'two')
+  const word = foul ? W8.cele.andOne : isDunk ? W8.cele.dunk : three ? W8.cele.three : null
+  const then = () => (foul ? freeThrows(off, 1, pts) : endTrip(off, pts))
+  const go = () => { if (off === 0 && word) { S.cheerUntil = rt + 1.8; celebrate(word, three ? 'release' : 'layup', then, isDunk) } else later(0.5, then) }
+  if (isDunk) later(0.6, go); else go()
+}
+// A miss: the ball comes off the rim to a spot; both sides crash it, and the clock keeps running.
+function liveRebound(off, at) {
+  const d = dirOf(off)
+  const land = at || { x: d * (RIM - rand(2, 9)), y: 25 + rand(-9, 9), z: 0 }
+  S.phase = 'rebound'; S.land = land; S.contactAt = gt + 0.75; S.jumpAt = -9
+  for (const p of S.players) { p.locked = false; const k = ['PF', 'C'].includes(p.role) ? 0.2 : 0.55; p.tx = land.x + (p.x - land.x) * k + rand(-1.5, 1.5); p.ty = land.y + (p.y - land.y) * k + rand(-1.5, 1.5); p.spd = 12 }
+  coach('rebound')
+  if (!at) fly({ ...S.ball }, { ...land, z: 4.5 }, 0.75, 1.6, null)
+  later(0.75, () => {
+    if (S.phase !== 'rebound') return
+    const cands = S.players.map(p => {
+      const dd = dist2(p, land), st = statsOf(p.side)
+      let sc = st.Rebounding * 0.35 + rand(0, 2.5) - dd * 0.7 + (['PF', 'C'].includes(p.role) ? 1 : 0)
+      if (p === S.ctrl && human() && Math.abs(S.jumpAt - S.contactAt) < 0.4 && dd < 5.5) sc += 3.5
+      return { p, sc }
+    }).sort((a, b) => b.sc - a.sc)
+    const w = cands[0].p
+    w.x = land.x; w.y = land.y; jump(w, 0.8, 0.55); pose(w, 'block', 0.6)
+    S.land = null
+    changePoss(w.side, w, w.side === off ? W8.pop.second : W8.pop.board)
+  })
+}
+// S on defense: reach for the ball. Miss it from close and you might be called for the foul.
+function reach(me) {
+  if (!me || gt < S.stealCd) return
+  S.stealCd = gt + 0.55
+  pose(me, 'bump', 0.3)
+  const h = S.ball.held
+  if (!h || S.passing || dist2(me, h) > 3.4) return
+  const O = statsOf(h.side)
+  if (Math.random() < clamp(0.18 + (S.stats.Defense - O.Handling) * 0.03, 0.06, 0.42)) { changePoss(0, me, W8.pop.steal); return }
+  if (Math.random() < 0.2) callFoul(0, h)
+}
+// A foul off the ball: in the bonus (5 a half) it's two free throws; otherwise they keep it.
+function callFoul(bySide, fouled) {
+  const g = S.g
+  g.fouls[bySide]++
+  pop(W8.pop.foul, fouled.x, fouled.y, 9); refSignal('foul')
+  if (g.fouls[bySide] >= 5) { S.shooter = fouled; S.phase = 'flight'; later(0.6, () => freeThrows(fouled.side, 2, 0)); return }
+  S.shotClock = Math.max(S.shotClock, 20)
+}
+// The stick: arrows on a keyboard, the thumb stick on a phone. Up moves away from the camera.
+function inputVec() {
+  let x = (keys.r - keys.l) + stickV.x, y = (keys.u - keys.d) + stickV.y
+  const L = Math.hypot(x, y); if (L > 1) { x /= L; y /= L }
+  return [x, y]
+}
+function liveStep(dt) {
+  const g = S.g
+  if (!g) return
+  if (S.phase === 'live' || S.phase === 'rebound') { g.clock -= dt; if (rt - (S.lastRep || 0) > 0.25) report() }
+  if (S.phase === 'live' && !S.shot && !S.passing) S.shotClock -= dt
+  // turbo: a burst that drains and refills; Ball handling makes it last
+  const T = S.turbo
+  if (held.d && T.m > 0.02 && ['live', 'rebound'].includes(S.phase)) { T.on = true; T.m = Math.max(0, T.m - dt / (0.9 + S.stats.Handling * 0.06)) }
+  else { T.on = false; T.m = Math.min(1, T.m + dt * 0.33) }
+  if ((S.phase === 'live' || S.phase === 'rebound') && g.clock <= 0) {
+    g.clock = 0; S.phase = 'point'; S.shot = null; ui(W8.buzzer, []); report(); later(1.0, () => endPeriodLive()); return
+  }
+  if (S.phase === 'live' && S.shotClock <= 0) {
+    const h = S.ball.held || roleOf(g.offense, 'PG'); pop(W8.pop.shotClock, h.x, h.y, 8); S.dbg && S.dbg.clock++
+    const t = nearest(side(1 - g.offense), h); changePoss(1 - g.offense, t); return
+  }
+  if (S.phase === 'rebound') { moveHuman(dt); return }
+  if (S.phase !== 'live') return
+  const off = g.offense, d = dirOf(off), h = S.ball.held, rimx = d * RIM
+  // the offense: everyone to a spot, with a cut now and then
+  for (const p of side(off)) {
+    if (p.locked || p.jump || (p === S.ctrl && off === 0 && human())) continue
+    if (!S.cuts[p.role] || gt > S.cuts[p.role].until) S.cuts[p.role] = { dx: rand(-4, 4), dy: rand(-5, 5), until: gt + rand(1.8, 3.2) }
+    if (p === h) continue
+    const s = spot(p.role, d), c = S.cuts[p.role]
+    p.tx = s.x + c.dx * d; p.ty = clamp(s.y + c.dy, 3, 47); p.spd = 10; p.face = d
+  }
+  // the computer's ball handler (and yours, in the test harness)
+  if (h && h.side === off && !(off === 0 && human()) && !S.shot && !S.passing) aiHandler(h, off)
+  // the defense: each man sits between his player and the rim, closer on the ball
+  for (const q of side(1 - off)) {
+    if (q.locked || q.jump || (q === S.ctrl && off === 1 && human())) continue
+    const m = roleOf(off, q.role); if (!m) continue
+    const D = statsOf(1 - off), onBall = m === h
+    const gap = onBall ? 2.4 : 4.4 - (D.Defense - 5) * 0.15
+    const vx = rimx - m.x, vy = 25 - m.y, L = Math.hypot(vx, vy) || 1
+    q.tx = m.x + vx / L * gap; q.ty = m.y + vy / L * gap; q.spd = 10 + D.Defense * 0.25; q.face = -d
+    // the man on the ball reaches for it now and then
+    if (onBall && dist2(q, h) < 2.6 && !S.shot && !S.passing) {
+      const H = statsOf(off).Handling
+      const p = clamp(0.02 + (D.Defense - H) * 0.006, 0.005, 0.05) * (off === 0 && S.turbo.on ? 1.6 : 1) * dt
+      if (Math.random() < p) { S.dbg && S.dbg.steal++; changePoss(1 - off, q, W8.pop.steal); return }
+    }
+  }
+  moveHuman(dt)
+}
+function moveHuman(dt) {
+  if (!human()) return
+  const me = S.ctrl; if (!me || me.locked || me.jump) return
+  const [vx, vy] = inputVec()
+  const base = 10.5 + (S.ball.held === me ? (S.stats.Handling - 5) * 0.2 : (S.stats.Defense - 5) * 0.2)
+  const sp = base * (S.turbo.on ? 1.45 : 1)
+  me.x = clamp(me.x + vx * sp * dt, -HALF + 1, HALF - 1); me.y = clamp(me.y + vy * sp * dt, 2, 48)
+  me.tx = me.x; me.ty = me.y
+  if (vx) me.face = Math.sign(vx)
+  me._moving = !!(vx || vy)
+}
+function aiHandler(h, off) {
+  const d = dirOf(off), rimx = d * RIM, dd = rimDist(h, off), O = statsOf(off)
+  const opp = side(1 - off), nd = Math.min(...opp.map(q => dist2(q, h)))
+  h.spd = 10; h.face = d
+  if (!h.drive) h.drive = { x: rimx - d * rand(9, 17), y: 25 + rand(-11, 11) }
+  h.tx = h.drive.x; h.ty = h.drive.y
+  if (gt < S.aiNext) return
+  S.aiNext = gt + rand(0.45, 0.85)
+  S.dbg && S.dbg.dec++
+  if (dd < 7.5) { Math.random() < 0.25 + O.Handling * 0.02 && dd < 5.5 ? dunk(h) : layup(h, RU.aiGrade(O.Handling, Math.random())); return }
+  if (S.shotClock < 6 || (dd < 22 && nd > 3.5 && Math.random() < 0.38)) { startJumper(h, false); return }
+  const mates = side(off).filter(p => p !== h).map(p => ({ p, open: Math.min(...opp.map(q => dist2(q, p))) })).sort((a, b) => b.open - a.open)
+  if (mates[0].open > 4 && Math.random() < 0.45) { h.drive = null; passTo(h, mates[0].p); return }
+  if (Math.random() < 0.5) h.drive = { x: rimx - d * rand(3, 6), y: 25 + rand(-5, 5) }
+  else h.drive = null
+}
 // ── free throws: the meter for your shooter, the computer's percentage for theirs ──
 function freeThrows(off, n, ptsSoFar) {
   const d = dirOf(off), sh = S.shooter
@@ -413,43 +556,50 @@ function ftShot(made) {
   })
 }
 
-// ── a trip ends ──
+// ── a trip ends: score it, then the other team inbounds, or the period is over (live play, 2026-12-03) ──
 function endTrip(off, pts) {
   const g = S.g
-  S.phase = 'point'; S.ts = 1; S.readAt = Infinity
-  const res = RU.endPossession(g, off, pts)
+  S.phase = 'point'; S.ts = 1; S.shot = null
+  g.score[off] += pts
   if (pts > 0 && off === 0) S.cheerUntil = Math.max(S.cheerUntil, rt + 1.2)
   ui(pts > 0 ? W8.scored(TEAMS[off === 0 ? S.you : S.opp].abbr, pts, g.score[0], g.score[1]) : off === 0 ? W8.theirBall : W8.yourBall, [])
   report()
   const next = () => {
     S.readBoost = false
     if (coachWrap()) { S.afterCoach = next; return }
-    if (res === 'final') { S.phase = 'over'; opts.onGameEnd && opts.onGameEnd({ score: [...g.score], period: g.period }); return }
-    if (res === 'half' || res === 'period') { S.phase = 'between'; S.paused = true; opts.onPeriodEnd && opts.onPeriodEnd({ period: g.period, score: [...g.score], half: res === 'half' }); return }
-    startPossession()
+    if (g.clock <= 0) { endPeriodLive(); return }
+    liveBringUp(1 - off)
   }
   later(1.0, next)
 }
+function endPeriodLive() {
+  const g = S.g, res = RU.periodOver(g)
+  S.phase = res === 'final' ? 'over' : 'between'; S.ball.f = null; S.shot = null
+  for (const p of S.players) { p.jump = null; p.z = 0; p.locked = false; p.pose = 'ready' }
+  report()
+  if (res === 'final') { opts.onGameEnd && opts.onGameEnd({ score: [...g.score], period: g.period }); return }
+  S.paused = true
+  opts.onPeriodEnd && opts.onPeriodEnd({ period: g.period, score: [...g.score], half: res === 'half' })
+}
 function celebrate(word, heroPose, then, dunk = false) { S.cele = { word, heroPose, dunk, t0: rt, dur: reduced ? 1.2 : dunk ? 2.0 : 1.6, then } }
 function askTimeout() {
-  if (S.paused || !S.g || S.g.timeouts <= 0 || !['bringUp', 'callPlay', 'guard'].includes(S.phase)) return
+  if (S.paused || !S.g || S.g.timeouts <= 0) return
+  // your ball in live play, or any dead ball
+  if (!((S.phase === 'live' && S.g.offense === 0 && !S.shot) || S.phase === 'point')) return
+  clearKeys()
   S.paused = true; opts.onTimeout && opts.onTimeout()
 }
 function timeoutTaken(read) {
   S.g.timeouts = Math.max(0, S.g.timeouts - 1); if (read) S.readBoost = true; S.paused = false
   // the call bar comes back with the count updated
-  if (S.phase === 'callPlay' || S.phase === 'guard') { const b = lastUI.buttons.map(x => (x.timeout ? timeoutBtn() : x)); ui(lastUI.text, b) }
-  else if (S.phase === 'bringUp') ui(lastUI.text, [timeoutBtn()])
+  if (S.phase === 'live') ui(lastUI.text, [timeoutBtn()])
   report()
 }
 
 // ───────────────────────── input ─────────────────────────
 function tap() {
   if (S.cele) { S.cele.dur = 0; return }
-  if (S.phase === 'shoot') shootTap()
-  else if (S.phase === 'contest' || S.phase === 'contestLate') contestTap()
-  else if (S.phase === 'rebound') boxTap()
-  else if (S.phase === 'ftMeter') ftTap()
+  if (S.phase === 'ftMeter') ftTap()
 }
 const endBand = () => { const b = S.band; S.band = null; b && b.then && b.then() }
 let filmQ = []
@@ -457,15 +607,30 @@ function showFilm(f) { f.t0 = rt; if (S.film) filmQ.push(f); else S.film = f }
 function endFilm() { const f = S.film; S.film = null; const n = filmQ.shift(); if (n) { n.t0 = rt; S.film = n } f && f.then && f.then() }
 const onDown = e => { if (S.film) { endFilm(); return } if (S.band) { endBand(); return } if (S.paused) return; e.preventDefault && e.preventDefault(); tap() }
 cv.addEventListener('pointerdown', onDown)
+const KEYMAP = { ArrowLeft: 'l', ArrowRight: 'r', ArrowUp: 'u', ArrowDown: 'd' }
 const onKey = e => {
   if ((S.film || S.band) && [' ', 'Enter', 'Escape'].includes(e.key)) { e.preventDefault(); S.film ? endFilm() : endBand(); return }
   if (S.paused || S.phase === 'idle' || (opts.blocked && opts.blocked())) return
   const tg = document.activeElement && document.activeElement.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA') return
   const k = e.key
-  if (k === ' ' || k === 'Enter') { if (tg === 'BUTTON') return; e.preventDefault(); tap(); return }
-  if (['1', '2', '3'].includes(k)) { const f = callFns[+k - 1]; if (f) f(); return }
-  if (k === 't' || k === 'T') askTimeout()
+  if (KEYMAP[k]) { e.preventDefault(); keys[KEYMAP[k]] = 1; return }
+  if (e.repeat) { if (k === ' ' || KEYMAP[k]) e.preventDefault(); return }
+  if (k === 'Enter') { if (tg === 'BUTTON') return; e.preventDefault(); tap(); return }
+  const c = k.toLowerCase()
+  if (c === 'a') { press('a', true); return }
+  if (c === 's') { press('s', true); return }
+  if (c === 'd') { press('d', true); return }
+  if (k === ' ') { if (tg === 'BUTTON') return; e.preventDefault(); press('j', true); return }
+  if (c === 't') askTimeout()
 }
+const onKeyUp = e => {
+  const k = e.key
+  if (KEYMAP[k]) { keys[KEYMAP[k]] = 0; return }
+  const c = k.toLowerCase()
+  if (c === 's') press('s', false)
+  if (c === 'd') press('d', false)
+}
+addEventListener('keyup', onKeyUp)
 addEventListener('keydown', onKey)
 
 // ───────────────────────── 16-bit art ─────────────────────────
@@ -617,16 +782,15 @@ function drawScoreboard() {
   R(x0 + bw / 2 - 18, y0 + 2, 36, 11, '#14161c'); R(x0 + bw / 2 - 18, y0 + 2, 36, 1, '#3a3f4a'); txt(per, x0 + bw / 2 - tw(per) / 2, y0 + 4, '#f2f2f2')
   const a = String(g ? g.score[0] : 0).padStart(3, '0'), b = String(g ? g.score[1] : 0).padStart(3, '0')
   dotTxt(a, x0 + 6, y0 + 17, 3, '#f2f2f2', '#1c1c1f'); dotTxt(b, x0 + bw - 6 - (b.length * 18 - 3), y0 + 17, 3, '#f2f2f2', '#1c1c1f')
-  const frac = S.phase === 'callPlay' || S.phase === 'guard' ? clamp(1 - (S.callEnd - gt) / CALLWIN, 0, 1) * 0.6 : 0
-  const clk = g ? RU.clockText(g, frac) : '8:00'
+  const clk = g ? RU.clockText(g) : '3:00'
   const cw = clk.length * 18 + 5
   R(Math.round(x0 + bw / 2 - cw / 2), y0 + 14, cw, 26, '#0d0f14'); R(Math.round(x0 + bw / 2 - cw / 2), y0 + 14, cw, 1, '#3a3f4a')
   dotTxt(clk, Math.round(x0 + bw / 2 - (clk.length * 18 - 3) / 2), y0 + 17, 3, '#ffb02e', '#221808')
 }
 let shotShown = RU.HOOPS.shotClock
 function drawShotClock() {
-  if (S.phase === 'callPlay' || S.phase === 'guard') shotShown = clamp(Math.ceil(RU.HOOPS.shotClock * (S.callEnd - gt) / CALLWIN - 1e-6), 0, RU.HOOPS.shotClock)
-  else if (S.phase === 'bringUp' || S.phase === 'idle') shotShown = RU.HOOPS.shotClock
+  if (S.phase === 'live' || S.phase === 'rebound') shotShown = clamp(Math.ceil(S.shotClock - 1e-6), 0, RU.HOOPS.shotClock)
+  else if (S.phase === 'idle') shotShown = RU.HOOPS.shotClock
   const t = ':' + String(shotShown).padStart(2, '0'), w = t.length * 18 + 5, x0 = Math.round(W / 2 - w / 2), y0 = H - 26
   R(x0 - 1, y0 - 1, w + 2, 27, '#4a4f5a'); R(x0, y0, w, 25, '#050506'); dotTxt(t, x0 + 4, y0 + 2, 3, '#f2f2f2', '#1c1c1f')
 }
@@ -886,7 +1050,7 @@ function sprite(p, ps, f, air, s = SPR) {
 }
 const RUN = ['run0', 'runA', 'run1', 'runB'], DRUN = ['dribRun0', 'runA', 'dribRun1', 'runB']
 function drawPlayer(p, ox, oy) {
-  const air = p.z > 0.05, moving = Math.hypot(p.tx - p.x, p.ty - p.y) > 0.15
+  const air = p.z > 0.05, moving = (p === S.ctrl && p._moving) || Math.hypot(p.tx - p.x, p.ty - p.y) > 0.15
   let ps = p.pose
   if (ps === 'ready') {
     const onD = S.g && p.side < 2 && p.side !== S.g.offense && !['point', 'ftMeter', 'ftAI', 'ftFlight', 'over', 'between'].includes(S.phase)
@@ -946,7 +1110,7 @@ function render() {
   // shadows
   for (const p of [...S.players, S.ref]) { const [x, y] = P(p.x, p.y); G.globalAlpha = 0.25; R(x - 8, y - 1, 16, 3, '#3a2210'); G.globalAlpha = 1 }
   { const [x, y] = P(S.ball.x, S.ball.y); G.globalAlpha = 0.4; R(x - 3, y - 1, 7, 2, '#3a2210'); G.globalAlpha = 1 }
-  if (S.phase === 'rebound' && S.land && !S.box) { const [x, y] = P(S.land.x, S.land.y); const rem = Math.max(0, S.contactAt - gt); ell(x, y, 7, 2.6, '#ffffff'); const rr = 7 + rem * 44; ell(x, y, rr, rr * 0.4, '#E3B341'); ell(x, y, rr + 1, rr * 0.4 + 0.6, OUTC) }
+  if (S.phase === 'rebound' && S.land) { const [x, y] = P(S.land.x, S.land.y); const rem = Math.max(0, S.contactAt - gt); ell(x, y, 7, 2.6, '#ffffff'); const rr = 7 + rem * 44; ell(x, y, rr, rr * 0.4, '#E3B341'); ell(x, y, rr + 1, rr * 0.4 + 0.6, OUTC) }
   const list = [...S.players, S.ref].map(p => ({ y: p.y, k: 'p', p }))
   list.push({ y: 25.01, k: 'hoop', s: -1 }, { y: 25.01, k: 'hoop', s: 1 }, { y: S.ball.y - 0.05, k: 'ball' })
   list.sort((a, c) => c.y - a.y)
@@ -956,21 +1120,28 @@ function render() {
     else drawBall(S.ball)
   }
   drawHoopFront(-1); drawHoopFront(1)
-  if ((S.phase === 'shoot' || S.phase === 'contest') && S.shooter) {
-    const rem = S.contactAt - gt
-    if (rem < 1.0) { const sh = S.shooter, hh = handOf(sh), [cx, y] = P(hh.x, hh.y, hh.z); ell(cx, y, 6, 6, '#ffffff'); const rr = 6 + Math.max(0, rem) * 28; ell(cx, y, rr, rr, '#E3B341'); ell(cx, y, rr + 1, rr + 1, OUTC) }
+  // the player you control: a gold marker over his head (live play)
+  if (S.ctrl && !AUTO && ['live', 'rebound'].includes(S.phase)) {
+    const c = S.ctrl, [x, y] = P(c.x, c.y, c.z), ty = y - 64
+    R(x - 4, ty - 1, 9, 2, OUTC); R(x - 3, ty, 7, 1, '#E3B341'); R(x - 2, ty + 1, 5, 1, '#E3B341'); R(x - 1, ty + 2, 3, 1, '#E3B341'); R(x, ty + 3, 1, 1, '#E3B341')
   }
-  if (S.phase === 'guard' && gt >= S.readAt && S.aiCall) {
-    const pg = roleOf(1, 'PG'), [x, y] = P(pg.x, pg.y, pg.z), lab = W8.readCue[S.aiCall]
-    const tgt = roleOf(1, SHOOTER[S.aiCall]), [tx] = P(tgt.x, tgt.y), dir = Math.sign(tx - x)
-    const ax = clamp(x, 30, W - 30), ay = Math.max(48, y - 66)
-    R(ax - tw(lab) / 2 - 4, ay - 12, tw(lab) + 8, 24, OUTC); R(ax - tw(lab) / 2 - 3, ay - 11, tw(lab) + 6, 22, '#0B1220'); R(ax - tw(lab) / 2 - 3, ay - 11, tw(lab) + 6, 1, '#E3B341')
-    R(ax - 1, ay, 3, 6, '#E3B341'); if (dir) for (let i = 0; i < 4; i++) R(ax + dir * (2 + i), ay + 1 + (i / 2 | 0), 1, 4 - i, '#E3B341')
-    txt(lab, ax - tw(lab) / 2, ay - 9, '#ffffff', 1, '#000000')
+  // your jump shot: the bar fills to the top of the jump; let go in the green
+  if (S.shot && S.shot.human) {
+    const h = S.shot.p, [x, y] = P(h.x, h.y, h.z), u = clamp((gt - S.shot.t0) / (APEX * 2), 0, 1)
+    const bx = x + 14, by = y - 58, bh = 40, w = shotWindow()
+    const gTop = 0.5 + w.perfect / (APEX * 2), gBot = 0.5 - w.perfect / (APEX * 2), yTop = 0.5 + w.good / (APEX * 2), yBot = 0.5 - w.good / (APEX * 2)
+    R(bx - 1, by - 1, 7, bh + 2, OUTC); R(bx, by, 5, bh, '#3a2a2a')
+    R(bx, by + bh * (1 - yTop), 5, bh * (yTop - yBot), '#8a7a2a'); R(bx, by + bh * (1 - gTop), 5, bh * (gTop - gBot), '#2f7a3a')
+    R(bx - 2, Math.round(by + bh * (1 - u)) - 1, 9, 3, '#ffffff')
   }
   parts.draw(G, (x, y) => { const [a, b] = P(x, y); return { x: a, y: b } }, KZ)
   G.restore()
   drawScoreboard(); drawShotClock()
+  // turbo: a small bar beside the shot clock, no words (live play)
+  if (!AUTO && S.g && ['live', 'rebound'].includes(S.phase)) {
+    const tx = Math.round(W / 2 + 40), ty = H - 18
+    R(tx - 1, ty - 1, 42, 7, OUTC); R(tx, ty, 40, 5, '#2a2f3a'); R(tx, ty, Math.round(40 * S.turbo.m), 5, S.turbo.on ? '#FF6A13' : '#E3B341')
+  }
   if (S.phase === 'ftMeter' && S.meter) {
     const mw = 125, mx = Math.round(W / 2 - mw / 2), my = H - 38
     R(mx - 2, my - 2, mw + 4, 11, OUTC); R(mx, my, mw, 7, '#7a2a2a')
@@ -1040,13 +1211,13 @@ function frame(now) {
   S.netSnap = Math.max(0, S.netSnap - dt * 1.8); S.boardShake = Math.max(0, S.boardShake - dt * 2.4); S.rimBend = Math.max(0, S.rimBend - dt * 2.8)
   if (S.cele) { if (rt - S.cele.t0 >= S.cele.dur) { const t = S.cele.then; S.cele = null; t && t() } }
   else if (!S.paused && !S.band && !S.film && S.phase !== 'idle' && S.phase !== 'between' && S.phase !== 'over') {
-    const g = dt * S.ts * (S.tutorial && !AUTO ? 0.75 : 1) * (AUTO ? 3 : 1); gt += g
+    const g = dt * S.ts * (AUTO ? 6 : 1); gt += g
     const due = timers.filter(t => t.at <= gt); timers = timers.filter(t => t.at > gt); due.forEach(t => t.fn())
-    if (S.g && ['bringUp', 'callPlay', 'guard'].includes(S.phase)) guardSpots(S.g.offense)
+    if (S.g) liveStep(g)
     // the referee trails the play along the far sideline, facing the ball
     if (S.g && S.ref) { const R0 = S.ref; R0.tx = clamp(S.ball.x - dirOf(S.g.offense) * 7, -38, 38); R0.ty = 52; if (Math.abs(S.ball.x - R0.x) > 0.5) R0.face = Math.sign(S.ball.x - R0.x) }
     for (const p of [...S.players, S.ref]) {
-      const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), sp = (p.ref ? 9 : 11) * g
+      const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy), sp = (p.ref ? 9 : p.spd || 11) * g
       if (d > 0.01) { const m = Math.min(1, sp / d); p.x += dx * m; p.y += dy * m }
       if (p.jump) { const u = (gt - p.jump.t0) / p.jump.dur; if (u >= 1) { p.jump = null; p.z = 0; pose(p, 'land', 0.2); dust(p.x, p.y, 5) } else p.z = 4 * p.jump.h * u * (1 - u) * 2.2 }
       // hanging on the rim after a dunk, then the drop
@@ -1090,10 +1261,13 @@ return {
   // The pep band at halftime, in the home school's colours (BK 18:37: "Band for halftime too").
   band: then => { S.band = { caption: W8.band, colors: home().c, floor: 'wood', t0: rt, dur: reduced ? 1.6 : BAND_SECONDS, then } },
   call: i => { const f = callFns[i]; if (f && !S.paused) f() },
+  // the phone's thumb stick (x, y in -1..1, up is +y) and its four buttons
+  stick: (x, y) => { stickV.x = clamp(x, -1, 1); stickV.y = clamp(y, -1, 1) },
+  press: (b, down) => { if (!S.paused) press(b, down); else if (!down) press(b, false) },
   tap: () => { if (!S.paused) tap() },
-  state: () => ({ score: S.g ? [...S.g.score] : [0, 0], period: S.g ? S.g.period : 1, poss: S.g ? S.g.poss : 0, timeouts: S.g ? S.g.timeouts : 0, phase: S.phase, offense: S.g ? S.g.offense : 0 }),
+  state: () => ({ score: S.g ? [...S.g.score] : [0, 0], period: S.g ? S.g.period : 1, clock: S.g ? S.g.clock : 0, timeouts: S.g ? S.g.timeouts : 0, phase: S.phase, offense: S.g ? S.g.offense : 0 }),
   ui: () => lastUI,
-  destroy: () => { dead = true; cancelAnimationFrame(raf); removeEventListener('keydown', onKey); cv.removeEventListener('pointerdown', onDown) },
+  destroy: () => { dead = true; cancelAnimationFrame(raf); removeEventListener('keydown', onKey); removeEventListener('keyup', onKeyUp); cv.removeEventListener('pointerdown', onDown) },
   _S: S,
   _rt: () => rt,
 }

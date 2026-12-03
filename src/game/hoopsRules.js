@@ -23,8 +23,8 @@ export const HOOPS = {
   quarters: 4,
   possPerQuarter: 4,       // per side: 8 trips down the floor a quarter, 32 in regulation
   otPoss: 2,               // per side in an overtime period
-  quarterMinutes: 8,       // the clock on the board (a high school quarter)
-  otMinutes: 4,
+  quarterMinutes: 3,       // live play, real time (BK 2026-12-03: "4 quarters of 3 minutes")
+  otMinutes: 1.5,          // an overtime, real time (PROPOSED)
   shotClock: 35,           // what the shot clock reads when a possession starts (PROPOSED, see BB words)
   timeoutsPerHalf: 2,
   maxSecondChances: 2,     // offensive rebounds that keep one possession alive
@@ -132,7 +132,17 @@ export const aiGuessRight = (strength, roll) => roll < 0.3 + 0.035 * strength
 // quarters, the other team the second and fourth (the alternating-possession arrow); overtime
 // keeps alternating.
 export function newHoopsGame(tipWinner) {
-  return { period: 1, poss: 0, score: [0, 0], tip: tipWinner, offense: tipWinner, timeouts: HOOPS.timeoutsPerHalf, over: false }
+  return { period: 1, poss: 0, score: [0, 0], tip: tipWinner, offense: tipWinner, timeouts: HOOPS.timeoutsPerHalf, over: false,
+    clock: HOOPS.quarterMinutes * 60, fouls: [0, 0] }
+}
+// Live play (2026-12-03): the period's seconds, in real time.
+export const periodSeconds = g => (isOT(g) ? HOOPS.otMinutes : HOOPS.quarterMinutes) * 60
+// The last 24 seconds of the fourth quarter or an overtime, a one-score game: the big moment.
+export const liveBigMoment = g => g.period >= HOOPS.quarters && g.clock <= 24 && Math.abs(g.score[0] - g.score[1]) <= 3
+// The period is over: what comes next.
+export function periodOver(g) {
+  if (g.period >= HOOPS.quarters && g.score[0] !== g.score[1]) { g.over = true; return 'final' }
+  return g.period === 2 ? 'half' : 'period'
 }
 export const isOT = g => g.period > HOOPS.quarters
 export const periodLength = g => (isOT(g) ? HOOPS.otPoss : HOOPS.possPerQuarter) * 2
@@ -141,7 +151,8 @@ export const periodName = g => (isOT(g) ? (g.period === HOOPS.quarters + 1 ? 'OT
 // The board's clock: the period's minutes, one share gone per trip down the floor.
 export function clockText(g, frac = 0) {
   const mins = isOT(g) ? HOOPS.otMinutes : HOOPS.quarterMinutes
-  const left = Math.max(0, mins * 60 * (1 - (g.poss + frac) / periodLength(g)))
+  const left = g.clock != null ? Math.max(0, g.clock) : Math.max(0, mins * 60 * (1 - (g.poss + frac) / periodLength(g)))
+  if (g.clock != null && left < 10 && left > 0) return `:${left.toFixed(1)}`
   const m = Math.floor(left / 60), s = Math.floor(left % 60)
   return `${m}:${String(s).padStart(2, '0')}`
 }
@@ -163,7 +174,8 @@ export function nextPeriod(g) {
   g.period += 1
   g.poss = 0
   g.offense = startingOffense(g)
-  if (g.period === 3) g.timeouts = HOOPS.timeoutsPerHalf
+  if (g.clock != null) g.clock = periodSeconds(g)
+  if (g.period === 3) { g.timeouts = HOOPS.timeoutsPerHalf; if (g.fouls) g.fouls = [0, 0] }
 }
 
 // ── one possession, all computer: the test harness and the balance check ───

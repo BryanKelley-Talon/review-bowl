@@ -21,6 +21,42 @@ import { TEAMS, roster } from './teams.js'
 import { RESULT } from './season.js'
 import { BB, VB, statLabel } from './sport.js'
 
+// The phone's controls (BK 2026-12-03): a thumb stick on the left, A S D and Jump on the right. Hold to keep a
+// button down (S shoots on release, D is turbo while held). Shown on touch screens; the keyboard always works.
+function TouchPad({ court, offense, disabled }) {
+  const stick = useRef(null), knob = useRef(null), id = useRef(null)
+  const L = offense === 0 ? BB.keys.offense : BB.keys.defense
+  const move = e => {
+    const r = stick.current.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2
+    let x = (e.clientX - cx) / (r.width / 2), y = (e.clientY - cy) / (r.height / 2)
+    const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m }
+    if (Math.hypot(x, y) < 0.18) { x = 0; y = 0 }
+    court.current?.stick(x, -y)
+    if (knob.current) knob.current.style.transform = `translate(${x * 28}px, ${y * 28}px)`
+  }
+  const end = () => { id.current = null; court.current?.stick(0, 0); if (knob.current) knob.current.style.transform = '' }
+  const btn = (k, label, cls) => (
+    <button type="button" className={`pad-btn ${cls}`} disabled={disabled} aria-label={label}
+            onPointerDown={e => { e.preventDefault(); e.currentTarget.setPointerCapture?.(e.pointerId); court.current?.press(k, true) }}
+            onPointerUp={() => court.current?.press(k, false)} onPointerCancel={() => court.current?.press(k, false)}>
+      <b>{k === 'j' ? '⤒' : k.toUpperCase()}</b><span>{label}</span>
+    </button>
+  )
+  return (
+    <div className="touch-pad">
+      <div className="pad-stick" ref={stick} role="presentation"
+           onPointerDown={e => { if (disabled) return; id.current = e.pointerId; e.currentTarget.setPointerCapture?.(e.pointerId); move(e) }}
+           onPointerMove={e => { if (id.current === e.pointerId) move(e) }}
+           onPointerUp={end} onPointerCancel={end}>
+        <div className="pad-knob" ref={knob} />
+      </div>
+      <div className="pad-btns">
+        {btn('a', L.a, 'a')}{btn('s', L.s, 's')}{btn('d', L.d, 'd')}{btn('j', L.j, 'j')}
+      </div>
+    </div>
+  )
+}
+
 export default function HoopsMatch({ career, dealer, manifest, opp, oppStrength, playoff, weekLabel, onAnswer, onFinish,
   howtoSeen, onHowtoSeen, girls = false, home = 'you' }) {
   const rules = manifest.rules || {}
@@ -40,7 +76,8 @@ export default function HoopsMatch({ career, dealer, manifest, opp, oppStrength,
   const [flash, setFlash] = useState(null)
   const [boost, setBoost] = useState({})             // break adjustments, the next quarter only
   const [breakResults, setBreakResults] = useState(null)
-  const [board, setBoard] = useState({ score: [0, 0], periodName: 'Q1', clock: '8:00', period: 1 })
+  const [board, setBoard] = useState({ score: [0, 0], periodName: 'Q1', clock: '3:00', period: 1, offense: 0 })
+  const touch = useMemo(() => typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches, [])
   const [steady, setSteady] = useState(false)
   const tally = useRef({ right: 0, total: 0 })
   const finalInfo = useRef(null)
@@ -223,7 +260,7 @@ export default function HoopsMatch({ career, dealer, manifest, opp, oppStrength,
 
       <div className="field-wrap court-wrap">
         <canvas ref={canvasRef} className="field court" width="480" height="270"
-                aria-label="Basketball court. Use the call bar or the keyboard to play." />
+                aria-label="Basketball court. Arrows move, A passes, S shoots, D is turbo, Space jumps." />
         <button type="button" className="fs-btn" onClick={toggleFull} aria-pressed={full}>
           {full ? 'Exit full screen' : 'Full screen'}
         </button>
@@ -264,13 +301,14 @@ export default function HoopsMatch({ career, dealer, manifest, opp, oppStrength,
           <p className="vb-prompt">{ui.text}</p>
           <div className="vb-calls">
             {ui.buttons.map((b, i) => (
-              <button key={b.label + i} type="button" className={b.timeout ? 'btn-ghost' : 'btn-secondary'}
+              <button key={b.label + i} type="button" className="btn-ghost"
                       disabled={b.disabled || !playing} title={b.disabled ? b.why : undefined}
                       onClick={() => court.current.call(i)}>
                 {b.label}{b.key && <span className="vb-key" aria-hidden="true">{b.key}</span>}
               </button>
             ))}
           </div>
+          {touch && <TouchPad court={court} offense={board.offense} disabled={!playing} />}
           <div className="vb-tools">
             <button type="button" className="btn-ghost vb-steady" aria-pressed={steady} onClick={() => setSteady(s => !s)}>
               {steady ? BB.steadyOn : BB.steady}

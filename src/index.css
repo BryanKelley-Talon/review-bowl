@@ -617,3 +617,17 @@ body.rb-full{overscroll-behavior:none}
 .unit-chip.on { border-color: #E3B341; background: #2a3550; color: #fff; }
 .unit-chip:focus-visible { outline: 3px solid #E3B341; outline-offset: 2px; }
 .units-none { margin-top: 10px; }
+
+/* Basketball's phone controls (2026-12-03): thumb stick left, four buttons right; over the court in full screen. */
+.touch-pad { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 6px; touch-action: none; user-select: none; -webkit-user-select: none; }
+.pad-stick { width: 112px; height: 112px; border-radius: 50%; background: rgba(27, 42, 71, .85); border: 2px solid #5b6b8c; position: relative; touch-action: none; }
+.pad-knob { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: #E3B341; border: 2px solid #0B1220; }
+.pad-btns { display: grid; grid-template-columns: repeat(2, 64px); gap: 10px; }
+.pad-btn { width: 64px; height: 64px; border-radius: 50%; border: 2px solid #0B1220; background: #1B2A47; color: #fff; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; font: 700 18px/1 'Barlow Condensed', system-ui, sans-serif; touch-action: none; }
+.pad-btn span { font: 600 10px/1.1 Outfit, system-ui, sans-serif; margin-top: 2px; }
+.pad-btn.s { background: #E3B341; color: #0B1220; }
+.pad-btn.j { background: #FF6A13; color: #0B1220; }
+.pad-btn:disabled { opacity: .45; }
+body.rb-full .bb .touch-pad { position: fixed; left: 0; right: 0; bottom: 6px; z-index: 30; pointer-events: none; padding: 0 14px; }
+body.rb-full .bb .touch-pad > * { pointer-events: auto; opacity: .88; }

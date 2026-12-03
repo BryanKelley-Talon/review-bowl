@@ -264,13 +264,14 @@ export const BB_POSITION_NAME = { PG: 'Point guard', SG: 'Shooting guard', SF: '
 const ORD = ['first', 'second', 'third', 'fourth']
 export const BB = {
   howtoTitle: 'How to play',
+  // Live play (BK 2026-12-03: "three buttons...A, S, D, plus space bar (jump), arrows to move"). PROPOSED.
   howto: [
-    ['Offense:', 'Call the play. A better entry pass opens more of them.'],
-    ['Shoot:', 'Tap as the ring closes on the ball.'],
-    ['Defense:', 'Watch their point guard and guess the play.'],
-    ['Contest:', 'Tap as the ring closes on their shooter. Too early is a foul.'],
-    ['Rebound:', 'Tap as the ring closes under the rim to box out.'],
-    ['Free throws:', 'Tap when the marker hits the middle.'],
+    ['Arrows:', 'Move. With the ball, you move the ball handler. On defense, you move the player with the gold marker.'],
+    ['A:', 'Pass. Point the arrows at a teammate first. On defense, A switches you to the player nearest the ball.'],
+    ['S:', 'Shoot. Hold it, and let go at the top of your jump, when the bar is in the green. On defense, S reaches for a steal.'],
+    ['D:', 'Turbo. Hold it for a burst of speed. The bar refills.'],
+    ['Space:', 'Jump. Near the basket with the ball, you go up for a layup or a dunk. On defense, jump to block a shot or grab a rebound.'],
+    ['Phone:', 'Thumb stick on the left, A S D and Jump on the right.'],
   ],
   howtoNote: 'Questions at the tip-off, timeouts and breaks make your team better.',
   howtoTurn: 'Turn your phone sideways for a bigger court.',
@@ -278,14 +279,20 @@ export const BB = {
 
   // The guided first game: a card at each new moment, the first time it comes up.
   coach: {
-    call: ['Call the play', 'Your point guard brings it up. You pick who gets the ball. A better entry pass opens more plays.'],
-    shoot: ['Shoot', 'Tap as the ring closes. The closer to the middle, the better the shot.'],
-    guard: ['Defense', 'Their point guard brings it up. Watch the ball and guess who gets it.'],
-    contest: ['Contest', 'Tap as the ring closes on their shooter. Tap too early and you foul.'],
-    rebound: ['Rebound', 'A miss. Tap as the ring closes to box out.'],
-    ft: ['Free throws', 'Tap when the marker hits the middle. Your Free throws stat widens the sweet spot.'],
-    wrap: ['Wrap-up', "Call it, shoot it, guard it, box out. That's basketball."],
+    move: ['Move', 'Arrows move your player. Hold D for turbo.'],
+    pass: ['Pass', 'Point the arrows at a teammate and press A. You take over the player who catches it.'],
+    shoot: ['Shoot', 'Hold S and let go at the top of your jump, in the green. Near the basket, Space goes up for a layup or a dunk.'],
+    defend: ['Defense', 'You have the player with the gold marker. Stay between your player and the basket. A switches you to the player nearest the ball.'],
+    steal: ['Steal and block', 'Close to the ball, S reaches for a steal. Reach too often and you foul. Space jumps to block a shot.'],
+    rebound: ['Rebound', 'A miss. Get under it and press Space as the ball comes down.'],
+    ft: ['Free throws', 'Press S when the marker hits the middle. Your Free throws stat widens the sweet spot.'],
+    wrap: ['Wrap-up', "Move it, pass it, shoot it, guard it. That's basketball."],
   },
+  // The four buttons on a phone, by who has the ball.
+  keys: { offense: { a: 'Pass', s: 'Shoot', d: 'Turbo', j: 'Jump' }, defense: { a: 'Switch', s: 'Steal', d: 'Turbo', j: 'Jump' } },
+  liveYou: 'Your ball. Arrows move, A passes, S shoots.',
+  liveThem: 'Their ball. Stay in front. S steals, Space jumps.',
+  buzzer: 'End of the quarter.',
   coachGo: 'Got it',
   coachSkip: 'Skip',
 
@@ -320,7 +327,7 @@ export const BB = {
   // Words drawn on the court in the pixel font (capitals).
   pop: { perfect: 'PERFECT', good: 'GOOD', early: 'EARLY', late: 'LATE', steal: 'STEAL', foul: 'FOUL', reach: 'REACH',
     swish: 'SWISH', bucket: 'BUCKET', miss: 'MISS', board: 'REBOUND', second: 'SECOND CHANCE', ftGood: 'GOOD', ftMiss: 'NO GOOD',
-    shotClock: 'SHOT CLOCK' },
+    shotClock: 'SHOT CLOCK', block: 'BLOCK' },
   cele: { dunk: 'DUNK!', three: 'THREE!', andOne: 'AND ONE!' },
   celeSub: abbr => `${abbr} SCORES`,
   band: 'PEP BAND',
@@ -348,7 +355,7 @@ export const BB = {
   breakNone: label => `${label}: no adjustment`,
   noAdjust: 'No adjustments.',
   nextPeriod: p => (p > 4 ? 'Start overtime' : `Start the ${ORD[p - 1]} quarter`),
-  rulesLine: 'Four quarters. A tie goes to overtime.',
+  rulesLine: 'Four 3-minute quarters. A tie goes to overtime.',
   // The stat strip under the court, short names.
   cells: [['throwing', 'Pass'], ['hands', 'Handle'], ['speed', 'Shoot'], ['blocking', 'Board'], ['toughness', 'FT'], ['defense', 'D']],
   tipButton: 'Tip-off',

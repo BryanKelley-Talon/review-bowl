@@ -687,9 +687,10 @@ eq(+readChance(lv(1), ['deep', 'deep', 'deep'], 'deep').toFixed(2), 0.7, 'capped
   eq([HR.ftCount('shooter', false), HR.ftCount('drive', false), HR.ftCount('post', true)], [3, 2, 1], 'basketball: three for a fouled three, two for a two, one for an and-one')
   // the game: quarters, the arrow, the half, overtime, the clock
   const g = HR.newHoopsGame(1)
-  eq([g.offense, HR.periodLength(g), HR.clockText(g), HR.periodName(g)], [1, 8, '8:00', 'Q1'], 'basketball: the tip winner has the ball, eight trips a quarter, 8:00 on the board')
+  eq([g.offense, HR.clockText(g), HR.periodName(g), g.clock], [1, '3:00', 'Q1', 180], 'basketball: the tip winner has the ball, 3:00 on the board (live play, BK 2026-12-03)')
+  delete g.clock   // the possession model below is the league sim's; it keeps its own clock
   for (let i = 0; i < 4; i++) HR.endPossession(g, g.offense, 0)
-  eq(HR.clockText(g), '4:00', 'basketball: half the trips, half the clock')
+  eq(HR.clockText(g), '1:30', 'basketball (sim): half the trips, half the clock')
   for (let i = 0; i < 3; i++) HR.endPossession(g, g.offense, 0)
   eq(HR.endPossession(g, g.offense, 0), 'period', 'basketball: eight trips end the quarter')
   HR.nextPeriod(g); eq(g.offense, 0, 'basketball: the other team starts the second quarter (the arrow)')
@@ -702,7 +703,7 @@ eq(+readChance(lv(1), ['deep', 'deep', 'deep'], 'deep').toFixed(2), 0.7, 'capped
   for (let i = 0; i < 7; i++) { ok(!HR.isBigMoment(g) || i === 7, 'basketball: no big moment before the last trip'); HR.endPossession(g, g.offense, 0) }
   ok(HR.isBigMoment(g), 'basketball: the last trip of a tie game is a big moment')
   eq(HR.endPossession(g, g.offense, 0), 'period', 'basketball: a tie after four goes to overtime')
-  HR.nextPeriod(g); eq([HR.periodName(g), HR.periodLength(g), HR.clockText(g)], ['OT', 4, '4:00'], 'basketball: overtime is four trips and 4:00')
+  HR.nextPeriod(g); eq([HR.periodName(g), HR.periodLength(g), HR.clockText(g)], ['OT', 4, '1:30'], 'basketball (sim): overtime is four trips and 1:30')
   for (let i = 0; i < 3; i++) HR.endPossession(g, g.offense, 0)
   eq(HR.endPossession(g, 0, 2), 'final', 'basketball: a basket on the last trip of overtime ends it')
   // whole games, all computer: fair at even strength, the content shows up in the result, never a tie
@@ -736,7 +737,7 @@ eq(+readChance(lv(1), ['deep', 'deep', 'deep'], 'deep').toFixed(2), 0.7, 'capped
   for (const t of TEAMS) { const cp = courtPaint(t); ok(contrast(cp.ink, cp.paint) >= 4.5, `${t.name}: baseline lettering reads (${contrast(cp.ink, cp.paint).toFixed(1)}:1)`) }
   // the words: present, and labelled PROPOSED in the source until BK says yes
   for (const [k, w] of Object.entries(BB)) ok(w !== '' && w != null, `basketball word ${k} is there`)
-  for (const k of ['call', 'shoot', 'guard', 'contest', 'rebound', 'ft', 'wrap']) ok(BB.coach[k]?.[1]?.length > 10, `basketball coach card ${k}`)
+  for (const k of ['move', 'pass', 'shoot', 'defend', 'steal', 'rebound', 'ft', 'wrap']) ok(BB.coach[k]?.[1]?.length > 10, `basketball coach card ${k}`)
   eq(Object.keys(BB_STAT), ['throwing', 'hands', 'speed', 'blocking', 'toughness', 'defense'], 'basketball stat names on every key')
   const sportSrc = fs.readFileSync(path.join(ROOT, 'src/game/sport.js'), 'utf8')
   ok(sportSrc.includes('EVERY LINE BELOW IS PROPOSED'), 'basketball words are marked PROPOSED')
@@ -826,6 +827,24 @@ eq(+readChance(lv(1), ['deep', 'deep', 'deep'], 'deep').toFixed(2), 0.7, 'capped
     for (let i = 0; i < 400; i++) for (const g of ['coin', 'xp', 'timeout', 'halftime', 'tipoff', 'qbreak', 'setbreak', 'live', 'press', 'penalty', 'fumble', 'practice']) { const q = D.draw(g); if (q && q.size === 'long') long++ }
     eq(long, 0, `${course}: no in-game question ever carries a full document (4,800 draws)`)
   }
+}
+
+// ── basketball live play (BK 2026-12-03): real-time quarters, the big moment, the period's end ──
+{
+  const HR = await import('../src/game/hoopsRules.js')
+  const g = HR.newHoopsGame(0)
+  eq([g.clock, HR.periodSeconds(g), g.fouls], [180, 180, [0, 0]], 'live: a quarter is 3:00 of real time, no team fouls yet')
+  g.clock = 7.4; eq(HR.clockText(g), ':7.4', 'live: under ten seconds the clock shows tenths')
+  g.period = 4; g.clock = 20; g.score = [40, 38]; ok(HR.liveBigMoment(g), 'live: last 24 seconds of the fourth, a one-score game, is a big moment')
+  g.score = [40, 30]; ok(!HR.liveBigMoment(g), 'live: a blowout is not')
+  eq(HR.periodOver(g), 'final', 'live: the fourth ends a game that is not tied')
+  const t = HR.newHoopsGame(0); t.period = 4; t.score = [10, 10]; eq(HR.periodOver(t), 'period', 'live: a tie after four goes to overtime')
+  HR.nextPeriod(t); eq([HR.periodName(t), t.clock], ['OT', 90], 'live: overtime is 1:30')
+  const h = HR.newHoopsGame(1); h.period = 2; eq(HR.periodOver(h), 'half', 'live: the second quarter ends at the half')
+  h.fouls = [5, 3]; HR.nextPeriod(h); eq([h.period, h.fouls, h.clock], [3, [0, 0], 180], 'live: the third quarter clears team fouls and resets the clock')
+  const src = fs.readFileSync(path.join(ROOT, 'src/game/hoops.js'), 'utf8')
+  for (const k of ["c === 'a'", "c === 's'", "c === 'd'", "k === ' '", 'ArrowLeft']) ok(src.includes(k), `live: the keyboard listens for ${k}`)
+  ok(!/callPlay|guardPlay|contestTap/.test(src), 'live: the old play-calling code is gone')
 }
 
 console.log(`\n${passed} passed, ${failed} failed`)
