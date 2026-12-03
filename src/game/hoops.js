@@ -29,7 +29,7 @@ import { BAND_SECONDS, RUNTHROUGH_SECONDS, drawBand, drawRunThrough } from './cu
 import { HAIR, LITE, OUTC, Particles, SKIN, lum, rgb, rng, shade, tw, txt as ptxt, txtG as ptxtG } from './pixel.js'
 import { cheerColor } from './campus.js'
 import * as RU from './hoopsRules.js'
-import { ANCHOR, HEADS, SHOE, SHOUT_ROW, stamp } from './hoopsStamps.js'
+import { ANCHOR, BALL, BALL_PAL, BODIES, BODY_NUM, HEADS, SHOE, SHOUT_ROW, stamp } from './hoopsStamps.js'
 
 // The league's kits in the court's shape: jersey + trim (court.js's rule).
 function trimOf(k) { return k.helmet && k.helmet !== k.jersey ? k.helmet : k.pants && k.pants !== k.jersey ? k.pants : '#F2F2F2' }
@@ -716,8 +716,9 @@ const DEF = { hip: [-1, -24], sh: [1, -40], head: [3, -47], kB: [-6, -12], fB: [
 const POSES = {
   ready: READY,
   ready2: P0(READY, { hip: [0, -27.7], sh: [1, -43.6], head: [2, -50.6], eB: [-5, -36.6], hB: [-5.5, -28.6], eF: [6, -36.6], hF: [6.5, -28.6] }),
-  dribbleUp: { hip: [0, -27], sh: [2, -43], head: [3, -50], kB: [-3, -14], fB: [-5, 0], kF: [4, -14], fF: [5, 0], eB: [-5, -36], hB: [-7, -30], eF: [8, -36], hF: [11, -29] },
-  dribbleDown: { hip: [0, -27], sh: [2, -43], head: [3, -50], kB: [-3, -14], fB: [-5, 0], kF: [4, -14], fF: [5, 0], eB: [-5, -36], hB: [-7, -30], eF: [8, -33], hF: [11, -23] },
+  // the dribble's hand sits where the hand-pixeled frame draws it (hoopsStamps.js BODIES, 2026-12-03)
+  dribbleUp: P0(READY, { eF: [9, -36], hF: [12, -29] }),
+  dribbleDown: P0(READY, { eF: [9, -35], hF: [12, -24] }),
   run0: RUN0, run1: RUN1, runA: RUNA,
   runB: P0(RUNA, { kB: [5, -19], fB: [2, -10], kF: [-1, -15], fF: [-2, 0], eB: [3, -39], hB: [4, -32], eF: [2, -39], hF: [1, -31] }),
   dribRun0: P0(RUN0, { eF: [9, -36], hF: [12, -29] }),
@@ -753,6 +754,20 @@ function paintSprite(ctx, p, poseName, f, air, s, ox, oy) {
   const hair = p.hair, hairl = shade(hair, 0.35), haird = shade(hair, -0.3)
   const j = POSES[poseName] || POSES.ready
   const X = v => ox + f * v * s, Y = v => oy + v * s
+  // Option B (BK 2026-12-03): a pose with a hand-pixeled body draws it as one stamp, recoloured per player; the head
+  // and the number go on top. Poses not yet drawn (and the referee and coaches) fall through to the drawn skeleton.
+  const drawn = !ref && !coachP && BODIES[poseName]
+  if (drawn) {
+    const skS = warmShade(sk)
+    stamp(ctx, drawn, { o: '#2a1c14', J, j: Jd, K: Jl, T, s: sk, S: skS, L: skl, w: '#f6f6f8', W: '#cfd3da', n: '#f8f8fa', N: '#b9bac4', t: J, g: '#26262c' }, X(0), Y(0), s, f, ANCHOR.body)
+    const hd = j.head, st = p.hairStyle || 'short'
+    const shoutB = s > 2 && ['dunkSlam', 'hang', 'hero'].includes(poseName)
+    const mapB = shoutB ? HEADS[st].map((row, r) => (r === SHOUT_ROW ? row.replace('m', 'e') : row)) : HEADS[st] || HEADS.short
+    stamp(ctx, mapB, { o: '#2a1c14', O: '#2a1c14', h: hair, H: hairl, d: haird, s: sk, S: skS, L: skl, e: '#141414', m: shade(sk, -0.42) }, X(hd[0]), Y(hd[1]), s, f, ANCHOR.head)
+    if (p.band) { ctx.fillStyle = T; ctx.fillRect(Math.round(X(hd[0]) - 4 * s), Math.round(Y(hd[1]) - 2 * s), Math.ceil(9 * s), Math.ceil(s)) }
+    if (p.num != null) jerseyNumber(ctx, p, J, T, dark, X(BODY_NUM[0]), Y(BODY_NUM[1]), s)
+    return
+  }
   const fr = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h))) }
   const seg = (a, b, t, c) => { const x0 = X(a[0]), y0 = Y(a[1]), x1 = X(b[0]), y1 = Y(b[1]); const n = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0))) + 1; const tt = Math.max(1, t * s); ctx.fillStyle = c
     for (let i = 0; i <= n; i++) { const u = i / n; ctx.fillRect(Math.round(x0 + (x1 - x0) * u - tt / 2), Math.round(y0 + (y1 - y0) * u - tt / 2), Math.round(tt), Math.round(tt)) } }
@@ -828,26 +843,28 @@ function paintSprite(ctx, p, poseName, f, air, s, ox, oy) {
   stamp(ctx, map, { o: '#2a1c14', O: '#2a1c14', h: hair, H: hairl, d: haird, s: sk, S: skd, L: skl, e: '#141414', m: shade(sk, -0.42) }, X(hd[0]), Y(hd[1]), s, f, ANCHOR.head)
   if (p.band) { ctx.fillStyle = T; ctx.fillRect(Math.round(X(hd[0]) - 4 * s), Math.round(Y(hd[1]) - 2 * s), Math.ceil(9 * s), Math.ceil(s)) }
   if (!armsUp) arm(j.eF, j.hF, false)
-  // the number: block numerals at the game's own pixel size, trim colour, a contrast outline (BK 19:33)
-  if (!ref && !coachP && p.num != null) {
-    const m = lp(H0, S0, 0.55), n = String(p.num), px = Math.max(1, Math.round(s * 0.8))
-    const glyphs = [...n].map(c => JERSEY[c]), wN = glyphs.reduce((w, g) => w + g[0].length, 0) + (glyphs.length - 1), hN = 6
-    const nx = Math.round(X(m[0] + 0.5) - wN * px / 2), ny = Math.round(Y(m[1]) - hN * px / 2)
-    // the trim colour when it reads on the jersey, otherwise white or black; no outline in play,
-    // a thin one only in the close-up (BK 20:10: "clean up the numbers")
-    const ink = contrast(T, J) >= 3 ? T : contrast('#f4f4f4', J) >= contrast('#141414', J) ? '#f4f4f4' : '#141414'
-    const edge = lum(ink) > 0.45 ? shade(J, dark ? -0.6 : -0.55) : '#f4f4f4', o = Math.max(1, Math.round(px / 2))
-    for (const [pass, col] of (s > 2 ? [[0, edge], [1, ink]] : [[1, ink]])) {
-      ctx.fillStyle = col; let cx = nx
-      for (const g of glyphs) {
-        for (let yy = 0; yy < hN; yy++) for (let xx = 0; xx < g[yy].length; xx++) if (g[yy][xx] === '#') {
-          if (pass === 0) ctx.fillRect(cx + xx * px - o, ny + yy * px - o, px + 2 * o, px + 2 * o); else ctx.fillRect(cx + xx * px, ny + yy * px, px, px)
-        }
-        cx += (g[0].length + 1) * px
+  if (!ref && !coachP && p.num != null) jerseyNumber(ctx, p, J, T, dark, X(lp(H0, S0, 0.55)[0] + 0.5), Y(lp(H0, S0, 0.55)[1]), s)
+}
+// The number: block numerals at the game's own pixel size, centred at (cx, cy) on the canvas. The trim colour when
+// it reads on the jersey, otherwise white or black; no outline in play, a thin one only in the close-up (BK 10/31 20:10).
+function jerseyNumber(ctx, p, J, T, dark, cx0, cy0, s) {
+  const n = String(p.num), px = Math.max(1, Math.round(s * 0.8))
+  const glyphs = [...n].map(c => JERSEY[c]), wN = glyphs.reduce((w, g) => w + g[0].length, 0) + (glyphs.length - 1), hN = 6
+  const nx = Math.round(cx0 - wN * px / 2), ny = Math.round(cy0 - hN * px / 2)
+  const ink = contrast(T, J) >= 3 ? T : contrast('#f4f4f4', J) >= contrast('#141414', J) ? '#f4f4f4' : '#141414'
+  const edge = lum(ink) > 0.45 ? shade(J, dark ? -0.6 : -0.55) : '#f4f4f4', o = Math.max(1, Math.round(px / 2))
+  for (const [pass, col] of (s > 2 ? [[0, edge], [1, ink]] : [[1, ink]])) {
+    ctx.fillStyle = col; let cx = nx
+    for (const g of glyphs) {
+      for (let yy = 0; yy < hN; yy++) for (let xx = 0; xx < g[yy].length; xx++) if (g[yy][xx] === '#') {
+        if (pass === 0) ctx.fillRect(cx + xx * px - o, ny + yy * px - o, px + 2 * o, px + 2 * o); else ctx.fillRect(cx + xx * px, ny + yy * px, px, px)
       }
+      cx += (g[0].length + 1) * px
     }
   }
 }
+// Skin shadow on the hand-pixeled bodies: warm and soft, so lighter skin never reads as two tones (BK 2026-12-03 11:25).
+const warmShade = h => { const [r, g, b] = rgb(h); return '#' + [r * 0.88, g * 0.8, b * 0.76].map(v => Math.round(v).toString(16).padStart(2, '0')).join('') }
 function outline(c, col, th) { const x = c.getContext('2d'); const d = x.getImageData(0, 0, c.width, c.height); const a = d.data, w = c.width, h = c.height
   const src = new Uint8Array(w * h); for (let i = 0; i < w * h; i++) src[i] = a[i * 4 + 3] > 40 ? 1 : 0; const [r, g, b] = rgb(col)
   for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) { const i = y * w + xx; if (src[i]) continue; let hit = false
@@ -882,7 +899,9 @@ function drawPlayer(p, ox, oy) {
 function drawBall(b) {
   const [x, y] = P(b.x, b.y, b.z), cy = y - 3
   if (!reduced && b.trail) { b.trail.forEach((t, i) => { G.globalAlpha = 0.12 + i * 0.08; R(t[0] - 2, t[1] - 2, 4, 4, '#f08a3a') }); G.globalAlpha = 1 }
-  disc(x, cy, 4, OUTC); disc(x, cy, 3, '#E07A2E'); R(x - 2, cy - 2, 2, 2, '#F6A85C'); R(x - 3, cy, 7, 1, '#5a2a10'); R(x, cy - 3, 1, 7, '#5a2a10')
+  // hand-pixeled, spinning while it is dribbled or in the air; still when it is held (BK 2026-12-03)
+  const spin = !reduced && (b.f || b.dribble) ? Math.floor(rt * 12) & 3 : 1
+  stamp(G, BALL[spin], BALL_PAL, x, cy, 1, 1, [4, 4])
 }
 // The benches and the coaches along the far sideline, and the scorer's table between them.
 function makeBench() {
