@@ -88,6 +88,19 @@ export function makeDealer(pool, course, rules = {}, random = Math.random) {
     return live[live.length - 1]
   }
 
+  // One culture question from its own shuffled deck (the Locker Room's, and the picker's fallback).
+  function drawCulture() {
+    const all = pool.culture || []
+    if (!all.length) return null
+    let deck = decks._culture || []
+    if (!deck.length) {
+      deck = all.map(q => q.id)
+      for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]] }
+    }
+    const id = deck.pop(); decks._culture = deck
+    return all.find(q => q.id === id)
+  }
+
   return {
     emptyLanes: LANES.filter(l => !(pool.lanes[l] || []).length),
     size: LANES.reduce((n, l) => n + (pool.lanes[l] || []).length, 0),
@@ -128,17 +141,11 @@ export function makeDealer(pool, course, rules = {}, random = Math.random) {
         const id = deck.pop(); decks._comeback = deck
         return all.find(q => q.id === id)
       }
-      if (g.culture) {
-        const all = pool.culture || []
-        if (!all.length) return null
-        let deck = decks._culture || []
-        if (!deck.length) {
-          deck = all.map(q => q.id)
-          for (let i = deck.length - 1; i > 0; i--) { const j = Math.floor(random() * (i + 1)); [deck[i], deck[j]] = [deck[j], deck[i]] }
-        }
-        const id = deck.pop(); decks._culture = deck
-        return all.find(q => q.id === id)
-      }
+      // The unit picker (2026-12-03): the fewer course questions a student picked, the more culture they see.
+      // A full pool (30+ questions) is unchanged; an empty one is all culture.
+      const size = LANES.reduce((n, l) => n + (pool.lanes[l] || []).length, 0)
+      const mixIn = !g.culture && !opts.lane && !opts.playoff && (pool.culture || []).length && size < 30 && random() < (30 - size) / 30
+      if (g.culture || mixIn) return drawCulture()
       const scoring = !!(g.scoring || opts.playoff)
       const base = course.weights || {}
       const tryLanes = opts.lane ? [opts.lane] : g.only
@@ -154,6 +161,8 @@ export function makeDealer(pool, course, rules = {}, random = Math.random) {
         const lane = pickLane(weights, scoring, size) || pickLane(Object.fromEntries(LANES.map(l => [l, 1])), scoring, size)
         if (lane) return fromDeck(lane, scoring, size)
       }
+      // Nothing in the course pool fits (no units picked): a culture question, never an empty gate.
+      if (!g.culture && (pool.culture || []).length) return drawCulture()
       return null
     },
   }

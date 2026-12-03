@@ -608,3 +608,12 @@ body.rb-full{overscroll-behavior:none}
 /* Basketball (2026-10-31): the scoreboard sits top right on the court, as in BK's Bulls vs Blazers
    frame, so the full-screen button moves to the bottom left, clear of it and of the shot clock. */
 .bb .fs-btn{right:auto;top:auto;left:8px;bottom:8px}
+
+/* The unit picker (2026-12-03): chips a student turns on one by one, or All. Meaning never by colour alone: a check mark. */
+.units-panel { margin: 14px 0; }
+.unit-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.unit-chip { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 2px solid #5b6b8c; background: #1B2A47; color: #e8ecf4;
+  font: 600 15px/1.2 Outfit, system-ui, sans-serif; cursor: pointer; }
+.unit-chip.on { border-color: #E3B341; background: #2a3550; color: #fff; }
+.unit-chip:focus-visible { outline: 3px solid #E3B341; outline-offset: 2px; }
+.units-none { margin-top: 10px; }

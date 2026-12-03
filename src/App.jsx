@@ -29,6 +29,7 @@ import {
 } from './game/season.js'
 import { roster, TEAMS } from './game/teams.js'
 import { careerFromFile, decodeSaveFile, encodeSaveFile, fileFromCareer } from './save/saveCode.js'
+import { UNITS_ALL, UNIT_WORDS, courseUnits, manifestForUnits, toggleUnit, unitOn } from './content/units.js'
 import { clearAutosave, markTipSeen, readAutosave, tipSeen, writeAutosave } from './save/persist.js'
 import { SAVE_WORDS as SW } from './save/words.js'
 
@@ -443,6 +444,8 @@ function Hub({ career, code, setCareer, manifest, door, onPlay, onAnswer, onQuit
                    onAnswer={onAnswer} onStart={() => setCareer(startNextSeason(career))} />
       )}
 
+      <UnitsPanel career={career} setCareer={setCareer} manifest={manifest} />
+
       <div className="cols">
         <TeamPanel career={career} manifest={manifest} pool={door?.pool} />
         <div>
@@ -453,6 +456,34 @@ function Hub({ career, code, setCareer, manifest, door, onPlay, onAnswer, onQuit
         </div>
       </div>
     </div>
+  )
+}
+
+// The unit picker (BK 2026-10-03; 2026-12-03 "pick individual units one by one or all"). School culture is always on.
+function UnitsPanel({ career, setCareer, manifest }) {
+  const units = courseUnits(manifest, career.course)
+  const mask = career.units ?? UNITS_ALL
+  const all = units.every(u => unitOn(mask, u.n))
+  const none = units.every(u => !unitOn(mask, u.n))
+  return (
+    <section className="panel units-panel" aria-labelledby="units-h">
+      <h3 className="h3" id="units-h">{UNIT_WORDS.head}</h3>
+      <p className="sub">{UNIT_WORDS.sub}</p>
+      <div className="unit-chips">
+        <button type="button" className={`unit-chip${all ? ' on' : ''}`} aria-pressed={all}
+                onClick={() => setCareer(c => ({ ...c, units: UNITS_ALL }))}>{UNIT_WORDS.all}</button>
+        {units.map(u => {
+          const on = unitOn(mask, u.n)
+          return (
+            <button key={u.n} type="button" className={`unit-chip${on ? ' on' : ''}`} aria-pressed={on}
+                    onClick={() => setCareer(c => ({ ...c, units: toggleUnit(c.units ?? UNITS_ALL, u.n) }))}>
+              {on ? '✓ ' : ''}{UNIT_WORDS.unit(u.label)}
+            </button>
+          )
+        })}
+      </div>
+      {none && <p className="sub units-none">{UNIT_WORDS.none}</p>}
+    </section>
   )
 }
 
@@ -597,14 +628,17 @@ export default function App() {
 
   // The door's pool: loaded once per course, the dealer built from it.
   const course = career?.course || pendingCourse
+  const units = career?.units ?? UNITS_ALL
   useEffect(() => {
     if (!manifest || !course) return
     let live = true
-    loadDoor(manifest, course).then(d => {
-      if (live) setDoor({ ...d, dealer: makeDealer(d.pool, manifest.courses[course], manifest.rules) })
+    // The pool follows the unit picker; culture is always in it.
+    const m = manifestForUnits(manifest, course, units)
+    loadDoor(m, course).then(d => {
+      if (live) setDoor({ ...d, dealer: makeDealer(d.pool, m.courses[course], m.rules) })
     })
     return () => { live = false }
-  }, [manifest, course])
+  }, [manifest, course, units])
 
   // Every answer, anywhere: build the lane's form, and say what moved.
   // asLane: the lane this answer BUILDS, when that is not the lane it came from —

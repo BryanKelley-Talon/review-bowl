@@ -782,6 +782,36 @@ eq(+readChance(lv(1), ['deep', 'deep', 'deep'], 'deep').toFixed(2), 0.7, 'capped
   ok(bad === S.CODE_SHAPE_ERROR, 'a code of the wrong length gets the plain message')
 }
 
+// ── the unit picker (2026-12-03): units one by one or all, culture always on ──
+{
+  const U = await import('../src/content/units.js')
+  eq(U.unitsOfPack({ unit: '10.1–10.2' }), [1, 2], 'a range pack belongs to both units')
+  eq(U.unitsOfPack({ unit: 'year-round' }), [], 'a year-round pack belongs to no unit')
+  eq(U.courseUnits(manifest, 'global10r').map(u => u.label), ['10.1', '10.2', '10.4'], 'Global offers the units it has content for')
+  eq(U.courseUnits(manifest, 'us11r').map(u => u.label), ['11.1', '11.2'], 'US offers the units it has content for')
+  ok(U.manifestForUnits(manifest, 'us11r', U.UNITS_ALL) === manifest, 'all units: the manifest is untouched')
+  const culturePacks = Object.fromEntries([...(manifest.culture.packs || []), ...(manifest.culture.podium ? [manifest.culture.podium] : [])]
+    .filter(p => p.file).map(p => [p.file, pub(p.file)]))
+  for (const course of Object.keys(manifest.courses)) {
+    const enabledFiles = m => m.courses[course].packs.filter(p => p.enabled !== false).map(p => p.file)
+    const packsAll = { ...packsOf(course), ...culturePacks }
+    const only = (m) => Object.fromEntries(Object.entries(packsAll).filter(([f]) => !m.courses[course].packs.some(p => p.file === f) || enabledFiles(m).includes(f)))
+    const mNone = U.manifestForUnits(manifest, course, 0)
+    eq(enabledFiles(mNone), [], `${course}: no units picked, no course pack plays (year-round ones too)`)
+    const poolNone = buildPool(mNone, course, only(mNone), crops)
+    ok(poolNone.culture.length > 0, `${course}: culture is still in the pool with no units picked`)
+    const d = makeDealer(poolNone, mNone.courses[course], mNone.rules)
+    let culture = 0, total = 0
+    for (const gate of ['coin', 'halftime', 'extra', 'timeout', 'training', 'facility']) { const q = d.draw(gate); total++; if (q && q.culture) culture++ }
+    eq(culture, total, `${course}: with no units picked, every gate asks a culture question (${culture}/${total})`)
+    const first = U.courseUnits(manifest, course).slice(-1)[0].n   // the newest unit: fewest packs
+    const mOne = U.manifestForUnits(manifest, course, 1 << (first - 1))
+    ok(enabledFiles(mOne).length > 0 && enabledFiles(mOne).length < manifest.courses[course].packs.length, `${course}: one unit picked plays only its packs and the year-round ones`)
+    ok(mOne.courses[course].packs.filter(p => p.enabled !== false).every(p => U.unitsOfPack(p).length === 0 || U.unitsOfPack(p).includes(first)), `${course}: every pack in play belongs to the picked unit or is year-round`)
+  }
+  ok(U.toggleUnit(U.UNITS_ALL, 2) === U.UNITS_ALL - 2 && U.unitOn(U.toggleUnit(U.UNITS_ALL, 2), 1) && !U.unitOn(U.toggleUnit(U.UNITS_ALL, 2), 2), 'a toggle turns one unit off and leaves the rest')
+}
+
 console.log(`\n${passed} passed, ${failed} failed`)
 process.exit(failed ? 1 : 0)
 
