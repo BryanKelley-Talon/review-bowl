@@ -30,6 +30,10 @@ const GATES = {
   // Basketball's own stoppages (2026-10-31, engine pass; labels PROPOSED with the BB words).
   tipoff:   { label: 'Tip-off', size: 'short', prefer: HAMMER },
   qbreak:   { label: 'Quarter break', size: 'short', prefer: HAMMER },
+  // basketball's flow questions (BK 2026-12-03 13:2x): before your free throws, and at a scoring run
+  freethrow: { label: 'Free throws', size: 'short', prefer: HAMMER },
+  stoprun:  { label: 'Stop the run', size: 'short', prefer: HAMMER },
+  heatup:   { label: 'Heating up', size: 'short', prefer: HAMMER },
   press:    { label: 'Press conference', size: 'short', prefer: { context: 2, reading: 2 } },
   // A flag is a quick look at the officials, not a reading passage: vocabulary and
   // identification shapes only (BK, 2026-09-22: "shorter, vocab matching type or ID type").

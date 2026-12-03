@@ -101,13 +101,17 @@ const S = { phase: 'idle', ts: 1, paused: false, g: null, trip: 0, you: opts.you
   homeYou: opts.home !== 'them', girls: !!opts.girls, stats: {}, ostats: {}, oppStrength: 5, steady: !!opts.steady, readBoost: false,
   players: [], ball: { x: 0, y: 25, z: 0, f: null, held: null, dribble: false, trail: [] }, pops: [], cele: null, band: null, film: null,
   q: 3, play: null, guess: null, aiCall: null, readAt: Infinity, callEnd: 0, contactAt: 0, win: null, grade: null, contest: null, box: null,
-  shooter: null, chances: 0, ctrl: null, shot: null, shotClock: 35, passing: false, cuts: {}, aiNext: 0, stealCd: 0, jumpAt: -9, land: null, turbo: { m: 1, on: false }, bench: null, netSnap: 0, boardShake: 0, rimBend: 0, ref: null, meter: null, ft: null, tutorial: null, bigAsked: -1, cheerUntil: 0, kits: null, shake: 0 }
+  shooter: null, chances: 0, tripBoost: { pending: false, active: false }, run: { side: -1, count: 0 }, gameT: 0, lastRunQ: -999, ftBoost: false, ctrl: null, shot: null, shotClock: 35, passing: false, cuts: {}, aiNext: 0, stealCd: 0, jumpAt: -9, land: null, turbo: { m: 1, on: false }, bench: null, netSnap: 0, boardShake: 0, rimBend: 0, ref: null, meter: null, ft: null, tutorial: null, bigAsked: -1, cheerUntil: 0, kits: null, shake: 0 }
 let gt = 0, rt = 0, timers = []
 const after = (t, fn) => timers.push({ at: gt + t, fn })
 // A possession's own timers: anything left over from a trip that has ended does nothing.
 const later = (t, fn) => { const trip = S.trip; after(t, () => { if (S.trip === trip) fn() }) }
 
-function setStats(v, oppStrength) { S.stats = RU.bbStats(v); S.oppStrength = clamp(oppStrength ?? 5, 1, 10); S.ostats = RU.oppStats(S.oppStrength) }
+function setStats(v, oppStrength) { S.statsBase = RU.bbStats(v); applyBoost(); S.oppStrength = clamp(oppStrength ?? 5, 1, 10); S.ostats = RU.oppStats(S.oppStrength) }
+// A right answer at a run question: every stat +1 for your next trip down the floor (BK 2026-12-03 13:2x).
+function applyBoost() { const b = S.statsBase || {}; S.stats = S.tripBoost && S.tripBoost.active ? Object.fromEntries(Object.entries(b).map(([k, v]) => [k, clamp(v + 1, 1, 10)])) : { ...b } }
+function boostOn() { if (S.tripBoost.pending) { S.tripBoost = { pending: false, active: true }; applyBoost() } }
+function boostOff() { if (S.tripBoost.active) { S.tripBoost = { pending: false, active: false }; applyBoost() } }
 const home = () => TEAMS[S.homeYou ? S.you : S.opp]
 const away = () => TEAMS[S.homeYou ? S.opp : S.you]
 // Side 0 is the student's team. It attacks the right-hand basket in the first half, the left after.
@@ -219,6 +223,7 @@ function liveBringUp(off) {
   S.shotClock = RU.HOOPS.shotClock
   S.cuts = {}; S.aiNext = gt + rand(0.9, 1.6)
   S.ctrl = off === 0 ? pg : roleOf(0, 'PG')
+  if (off === 0) boostOn(); else boostOff()
   S.phase = 'live'
   liveUI(); report()
   if (off === 0) { coach('move'); coach('pass'); coach('shoot') } else { coach('defend'); coach('steal') }
@@ -227,6 +232,7 @@ function liveBringUp(off) {
 function changePoss(newOff, holder, word) {
   const g = S.g, was = g.offense
   g.offense = newOff; S.shotClock = RU.HOOPS.shotClock; S.shot = null; S.passing = false
+  if (was === 0 && newOff === 1) boostOff()
   S.ball.f = null; S.ball.held = holder; S.ball.dribble = true
   for (const p of S.players) p.locked = false
   if (word) pop(word, holder.x, holder.y, 8)
@@ -446,7 +452,7 @@ function inputVec() {
 function liveStep(dt) {
   const g = S.g
   if (!g) return
-  if (S.phase === 'live' || S.phase === 'rebound') { g.clock -= dt; if (rt - (S.lastRep || 0) > 0.25) report() }
+  if (S.phase === 'live' || S.phase === 'rebound') { g.clock -= dt; S.gameT += dt; if (rt - (S.lastRep || 0) > 0.25) report() }
   if (S.phase === 'live' && !S.shot && !S.passing) S.shotClock -= dt
   // turbo: a burst that drains and refills; Ball handling makes it last
   const T = S.turbo
@@ -527,6 +533,9 @@ function freeThrows(off, n, ptsSoFar) {
   for (const p of S.players) { if (p === sh) continue; if (li < 4) { const [x, y] = lane[li++]; p.x = p.tx = d * x; p.y = p.ty = y } else { p.x = p.tx = d * (RIM - 22); p.y = p.ty = 12 + li * 6; li++ } p.face = d }
   S.ball.f = null; S.ball.held = sh; S.ball.dribble = false
   coach('ft')
+  S.ftBoost = false
+  // your trip to the line opens with one question: right widens the sweet spot for these shots (BK 13:2x)
+  if (off === 0 && opts.beforeFreeThrows) { S.paused = true; opts.beforeFreeThrows(ok => { S.ftBoost = !!ok; S.paused = false; later(0.5, nextFt) }); return }
   later(0.5, nextFt)
 }
 function nextFt() {
@@ -534,7 +543,7 @@ function nextFt() {
   if (F.i >= F.n) { const pts = F.pts; S.ft = null; endTrip(F.off, pts); return }
   F.i++
   if (F.off === 0) {
-    S.phase = 'ftMeter'; S.ts = 1; S.meter = { t0: gt, green: RU.ftGreen(S.stats.FreeThrows, S.steady) }; pose(S.shooter, 'shootLoad', 30)
+    S.phase = 'ftMeter'; S.ts = 1; S.meter = { t0: gt, green: RU.ftGreen(S.stats.FreeThrows, S.steady) * (S.ftBoost ? 1.5 : 1) }; pose(S.shooter, 'shootLoad', 30)
     ui(W8.ftCall(F.i, F.n), [])
     if (AUTO) later(0.6 + Math.random() * 0.5, ftTap)
   } else {
@@ -561,6 +570,8 @@ function endTrip(off, pts) {
   const g = S.g
   S.phase = 'point'; S.ts = 1; S.shot = null
   g.score[off] += pts
+  if (off === 0) boostOff()                       // your boosted trip is over
+  if (pts > 0) S.run = S.run.side === off ? { side: off, count: S.run.count + 1 } : { side: off, count: 1 }
   if (pts > 0 && off === 0) S.cheerUntil = Math.max(S.cheerUntil, rt + 1.2)
   ui(pts > 0 ? W8.scored(TEAMS[off === 0 ? S.you : S.opp].abbr, pts, g.score[0], g.score[1]) : off === 0 ? W8.theirBall : W8.yourBall, [])
   report()
@@ -568,6 +579,13 @@ function endTrip(off, pts) {
     S.readBoost = false
     if (coachWrap()) { S.afterCoach = next; return }
     if (g.clock <= 0) { endPeriodLive(); return }
+    // the run questions: their third straight score, or your second (at most one every 75 seconds of game clock)
+    const R = S.run, kind = R.side === 1 && R.count >= 3 ? 'stop' : R.side === 0 && R.count >= 2 ? 'heat' : null
+    if (kind && opts.onMomentum && S.gameT - S.lastRunQ >= 75) {
+      S.lastRunQ = S.gameT; S.run = { side: R.side, count: 0 }; S.paused = true
+      opts.onMomentum(kind, ok => { if (ok) S.tripBoost = { pending: true, active: false }; S.paused = false; liveBringUp(1 - off) })
+      return
+    }
     liveBringUp(1 - off)
   }
   later(1.0, next)

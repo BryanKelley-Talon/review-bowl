@@ -104,6 +104,8 @@ export default function HoopsMatch({ career, dealer, manifest, opp, oppStrength,
       onCoach: k => setCoach(k),
       onTimeout: () => h.current.timeout(),
       beforePossession: (info, go) => setBig({ ...info, go }),
+      beforeFreeThrows: go => h.current.freeThrows(go),
+      onMomentum: (kind, go) => h.current.momentum(kind, go),
       onScore: x => setBoard(x),
       onPeriodEnd: info => h.current.periodEnd(info),
       onGameEnd: info => h.current.gameEnd(info),
@@ -158,6 +160,16 @@ export default function HoopsMatch({ career, dealer, manifest, opp, oppStrength,
     ask('timeout', BB.timeoutStake, correct => {
       setToast(correct ? BB.timeoutRight : BB.timeoutWrong)
       court.current.timeoutTaken(!!correct)
+    })
+  }
+  // Before your trip to the line, and at a scoring run (BK 2026-12-03 13:2x).
+  h.current.freeThrows = go => {
+    ask('freethrow', BB.ftStake, correct => { setToast(correct ? BB.ftRight : BB.ftWrong); go(!!correct) })
+  }
+  h.current.momentum = (kind, go) => {
+    const stop = kind === 'stop'
+    ask(stop ? 'stoprun' : 'heatup', stop ? BB.stopRunStake : BB.heatUpStake, correct => {
+      setToast(correct ? (stop ? BB.stopRunRight : BB.heatUpRight) : (stop ? BB.stopRunWrong : BB.heatUpWrong)); go(!!correct)
     })
   }
   // A break: one question between quarters; at halftime the band, the Locker Room, then the rest.
