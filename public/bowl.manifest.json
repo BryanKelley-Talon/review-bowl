@@ -34,7 +34,20 @@
       1,
       2
     ],
-    "backup_level": 1
+    "backup_level": 1,
+    "_hold_note": "Questions held out of every pool by id, with the reason (Josh 2026-12-03, BK 12:02: \"make sure there are no doc based questions that dont have a doc w them..too hard to answer\"). An item comes back when its author sends a version that shows its document or stands on its own; take its line out of hold_ids.",
+    "hold_ids": [
+      {
+        "id": "ctx-03",
+        "file": "content/context-statements-us11r-11.1.json",
+        "reason": "names John Josselyn's 1674 account but doesn't show it"
+      },
+      {
+        "id": "sq-purpose-audience",
+        "file": "content/scenario-questions-gs10r-founding-set1.json",
+        "reason": "points at the Town Crier's announcement and the Minister's report from Nation Builder, which Review Bowl never shows"
+      }
+    ]
   },
   "lanes": {
     "_note": "Each content lane builds ONE team stat. That is the stat layer (FULL-SPEC §2.2): a team that knows the material throws tighter and breaks more tackles. Labels are what a student reads.",

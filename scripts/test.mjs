@@ -53,14 +53,14 @@ for (const course of Object.keys(manifest.courses)) {
 const us = pools.us11r, gl = pools.global10r
 eq(gl.lanes.sources.length, 40, 'Global: all 40 of Will\'s Part I items are in the pool (10.1 15, 10.2 10, 10.4 15 added 2026-11-30)')
 eq(us.lanes.sources.length, 21, 'US: all 21 Part I items — the Lancaster pair is in on BK\'s override')
-eq(us.held.length, 0, 'US: nothing held back any more')
-eq(us.lanes.context.length, 3, 'US: 3 context statements')
+eq(us.held.map(h => h.id), ['ctx-03'], 'US: only ctx-03 held back (names a document it does not show, BK 2026-12-03)')
+eq(us.lanes.context.length, 2, 'US: 2 context statements (ctx-03 held, 2026-12-03)')
 eq(us.lanes.vocab.length, 8, 'US: 8 content vocab')
 eq(us.lanes.reading.length, 9, 'US: 9 task words')
 eq(us.lanes.skills.length, 50, 'US: 6 skill lines + 4 principles + 19 foundation pairs + 21 short CLE and civic items (Sam, 09-27)')
 // v3 §6: Global had no vocabulary or skills content of its own until Will's scenario set was wired.
 eq(gl.lanes.vocab.length, 15, 'Global: 8 region pairs + 7 Enlightenment terms')
-eq(gl.lanes.skills.length, 25, 'Global: 5 skill moves + 20 short Enduring Issue items (Will, 09-27)')
+eq(gl.lanes.skills.length, 24, 'Global: 4 skill moves + 20 short Enduring Issue items (sq-purpose-audience held, 2026-12-03)')
 ok(gl.lanes.vocab.filter(q => q.id.startsWith('sq-')).every(q => q.hints.length === 2), 'Global: the scenario terms carry their hints')
 ok(gl.lanes.skills.every(q => q.options.length === 4), 'Global: skill moves render as four-option questions')
 eq(us.lanes.sources.filter(q => q.answerVerified === false).map(q => q.id).sort(),
@@ -73,7 +73,7 @@ ok(us.lanes.sources.every(q => q.stimulus.images.length > 0), 'US: every Part I 
 // ── BK's 10:13 launch: everything short of the rule is filled (Sam and Will, 09-27) ──
 for (const course of Object.keys(manifest.courses)) {
   const on = buildPool(manifest, course, packsOf(course), crops)
-  eq(on.held.length, 0, `${course}: with the rule on, nothing is held back`)
+  eq(on.held.filter(h => !(manifest.rules.hold_ids || []).some(x => x.id === h.id)).length, 0, `${course}: with the rule on, nothing is held back but the by-id holds`)
   ok(on.lanes.sources.every(q => q.size === 'long'), `${course}: every Part I document question is still long`)
 }
 ok(buildPool(manifest, 'us11r', packsOf('us11r'), crops).lanes.skills.some(q => q.id === 'cp-07' && q.size === 'short' && q.stimulus?.citation), 'cp-07: a one-line quote keeps its source line and stays short')
@@ -810,6 +810,22 @@ eq(+readChance(lv(1), ['deep', 'deep', 'deep'], 'deep').toFixed(2), 0.7, 'capped
     ok(mOne.courses[course].packs.filter(p => p.enabled !== false).every(p => U.unitsOfPack(p).length === 0 || U.unitsOfPack(p).includes(first)), `${course}: every pack in play belongs to the picked unit or is year-round`)
   }
   ok(U.toggleUnit(U.UNITS_ALL, 2) === U.UNITS_ALL - 2 && U.unitOn(U.toggleUnit(U.UNITS_ALL, 2), 1) && !U.unitOn(U.toggleUnit(U.UNITS_ALL, 2), 2), 'a toggle turns one unit off and leaves the rest')
+}
+
+// ── no document question without its document (BK 2026-12-03 12:02) ──
+{
+  const NAMES = /\b(documents?\s*\d|this document|the document|passage|excerpt|this source|the source|the speaker|the author|cartoon|the map|the chart|the graph|the table|photograph|the image|the poster|according to|shown above|the speech|the letter|the article|the account|the report|announcement)\b/i
+  for (const course of Object.keys(manifest.courses)) {
+    const pool = buildPool(manifest, course, packsOf(course), crops)
+    const shown = q => !!(q.stimulus && ((q.stimulus.text && String(q.stimulus.text).trim()) || (q.stimulus.images || []).length))
+    const bad = Object.values(pool.lanes).flat().filter(q => NAMES.test(q.prompt) && !shown(q) && !/Civic Literacy Essay|enduring issues? for the same document|show it in the documents/i.test(q.prompt))
+    eq(bad.map(q => q.id), [], `${course}: no question points at a document it doesn't show`)
+    ok(['ctx-03', 'sq-purpose-audience'].every(id => !Object.values(pool.lanes).flat().some(q => q.id === id)), `${course}: the two held items stay out`)
+    const D = makeDealer(pool, manifest.courses[course], manifest.rules)
+    let long = 0
+    for (let i = 0; i < 400; i++) for (const g of ['coin', 'xp', 'timeout', 'halftime', 'tipoff', 'qbreak', 'setbreak', 'live', 'press', 'penalty', 'fumble', 'practice']) { const q = D.draw(g); if (q && q.size === 'long') long++ }
+    eq(long, 0, `${course}: no in-game question ever carries a full document (4,800 draws)`)
+  }
 }
 
 console.log(`\n${passed} passed, ${failed} failed`)

@@ -279,6 +279,9 @@ export function buildPool(manifest, courseId, packsByFile, crops) {
       // reason line. With require_hints_and_reason on, a question short of that is held back,
       // named in the content report, and comes back the day its author's words land.
       const rules = manifest.rules || {}
+      // A document question that doesn't show its document is held by id (BK 2026-12-03 12:02).
+      const hold = (rules.hold_ids || []).find(h => h.id === q.id && (!h.file || h.file === meta.file))
+      if (hold) { held.push({ id: q.id, file: meta.file, reason: hold.reason }); continue }
       if (rules.require_hints_and_reason && (q.hints.length < 2 || !q.rationale)) {
         held.push({ id: q.id, file: meta.file,
                     reason: [q.hints.length < 2 && 'needs two hints', !q.rationale && 'needs a reason line'].filter(Boolean).join(' and ') })
