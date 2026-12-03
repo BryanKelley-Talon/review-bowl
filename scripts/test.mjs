@@ -52,8 +52,8 @@ for (const course of Object.keys(manifest.courses)) {
 }
 const us = pools.us11r, gl = pools.global10r
 eq(gl.lanes.sources.length, 40, 'Global: all 40 of Will\'s Part I items are in the pool (10.1 15, 10.2 10, 10.4 15 added 2026-11-30)')
-eq(us.lanes.sources.length, 21, 'US: all 21 Part I items — the Lancaster pair is in on BK\'s override')
-eq(us.held.map(h => h.id), ['ctx-03', '0125-07', '0124-06', '0625-09', '0124-07'], 'US: ctx-03 held (unseen document); the 11.3A Part I items wait on their crop blessings (Jackson left out by BK)')
+eq(us.lanes.sources.length, 24, 'US: all 21 unit 1 Part I items (Lancaster pair on BK\'s override) + 3 for 11.3A (crops blessed, Sam 12/3 13:10)')
+eq(us.held.map(h => h.id), ['ctx-03', '0625-09'], 'US: ctx-03 left out (BK 13:08) and Jackson left out (BK 12:53); nothing else held')
 eq(us.lanes.context.length, 10, 'US: 2 context statements for 11.1 (ctx-03 held) + 8 for 11.3A (Danny 12/3 12:57)')
 eq(us.lanes.vocab.length, 24, 'US: 8 content vocab for 11.1 + 16 for 11.3A')
 eq(us.lanes.reading.length, 9, 'US: 9 task words')
@@ -821,7 +821,7 @@ eq(+readChance(lv(1), ['deep', 'deep', 'deep'], 'deep').toFixed(2), 0.7, 'capped
     const shown = q => !!(q.stimulus && ((q.stimulus.text && String(q.stimulus.text).trim()) || (q.stimulus.images || []).length))
     const bad = Object.values(pool.lanes).flat().filter(q => NAMES.test(q.prompt) && !shown(q) && !/Civic Literacy Essay|enduring issues? for the same document|show it in the documents|^A document says|uses a document well/i.test(q.prompt))   // the document's words are in the question itself (Danny 12/3)
     eq(bad.map(q => q.id), [], `${course}: no question points at a document it doesn't show`)
-    eq(pool.held.filter(h => ['ctx-103-09', 'ctx-104-12'].includes(h.id)).length, course === 'global10r' ? 2 : 0, `${course}: Danny's two excluded 10.3/10.4 items are held`)
+    eq(pool.held.filter(h => ['ctx-103-09', 'ctx-104-12'].includes(h.id)).length, 0, `${course}: Will stripped Danny's two excluded items from the files (13:11); none left to hold`)
     ok(['ctx-03', 'sq-purpose-audience', 'ctx-103-09', 'ctx-104-12'].every(id => !Object.values(pool.lanes).flat().some(q => q.id === id)), `${course}: the two held items stay out`)
     const D = makeDealer(pool, manifest.courses[course], manifest.rules)
     let long = 0

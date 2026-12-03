@@ -148,23 +148,6 @@
       "licence": "original"
     },
     {
-      "id": "ctx-103-09",
-      "stem": "Which statement best gives the historical context for the 1858 cartoon of Father Thames and the filthy river?",
-      "options": {
-        "1": "London had shrunk as people left the city, so its sewers had stopped working altogether",
-        "2": "London had grown faster than its sewers, and dirty water was spreading disease",
-        "3": "A new law had made every factory dump its waste into the river on purpose that year",
-        "4": "The river had finally been cleaned, and the cartoonist was thanking the city for it"
-      },
-      "correct": "2",
-      "hints": [
-        "Think about what happens when a city gets much bigger very fast.",
-        "Sewers and clean water did not keep up, and cholera spread."
-      ],
-      "rationale": "London's population exploded, but its sewers and water supply did not keep up. Dirty water spread diseases like cholera.",
-      "licence": "original"
-    },
-    {
       "id": "ctx-103-10",
       "stem": "Which statement best gives the historical context for Parliament passing the Factory Act of 1833?",
       "options": {

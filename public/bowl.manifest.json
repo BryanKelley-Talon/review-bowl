@@ -40,12 +40,12 @@
       {
         "id": "ctx-03",
         "file": "content/context-statements-us11r-11.1.json",
-        "reason": "names John Josselyn's 1674 account but doesn't show it"
+        "reason": "names John Josselyn's 1674 account but doesn't show it; BK 12/3 13:08 \"leave it out\" (Sam 13:10)"
       },
       {
         "id": "sq-purpose-audience",
         "file": "content/scenario-questions-gs10r-founding-set1.json",
-        "reason": "points at the Town Crier's announcement and the Minister's report from Nation Builder, which Review Bowl never shows"
+        "reason": "points at the Town Crier's announcement and the Minister's report from Nation Builder, which Review Bowl never shows; dropped by BK 12/3 13:06"
       },
       {
         "id": "ctx-103-09",
@@ -175,7 +175,7 @@
           "lane": "context",
           "unit": "10.3",
           "enabled": true,
-          "from": "Will, 2026-12-03; Danny CLEARED 12:48 (105-103-2-0, one cold reader), md5 046bf398; BK 12:47 'remove the two flagged items and send on'."
+          "from": "Will, 2026-12-03; Danny CLEARED 12:48 (105-103-2-0, one cold reader), md5 046bf398; BK 12:47 'remove the two flagged items and send on'. Replaced 2026-12-03 with Will's stripped version (BK 13:06 \"drop, strip, ok\"; Danny compared item by item 13:11), md5 3f74455c."
         },
         {
           "file": "content/vocab-gs10r-10.3-content.json",
@@ -189,14 +189,14 @@
           "lane": "skills",
           "unit": "10.3",
           "enabled": true,
-          "from": "Will, 2026-12-03; Danny CLEARED 12:48 (105-103-2-0, one cold reader), md5 89def732; BK 12:47 'remove the two flagged items and send on'."
+          "from": "Will, 2026-12-03; Danny CLEARED 12:48 (105-103-2-0, one cold reader), md5 89def732; BK 12:47 'remove the two flagged items and send on'. Replaced 2026-12-03 with Will's stripped version (BK 13:06 \"drop, strip, ok\"; Danny compared item by item 13:11), md5 395bb13f."
         },
         {
           "file": "content/context-gs10r-10.4.json",
           "lane": "context",
           "unit": "10.4",
           "enabled": true,
-          "from": "Will, 2026-12-03; Danny CLEARED 12:48 (105-103-2-0, one cold reader), md5 bfcddcd8; BK 12:47 'remove the two flagged items and send on'."
+          "from": "Will, 2026-12-03; Danny CLEARED 12:48 (105-103-2-0, one cold reader), md5 bfcddcd8; BK 12:47 'remove the two flagged items and send on'. Replaced 2026-12-03 with Will's stripped version (BK 13:06 \"drop, strip, ok\"; Danny compared item by item 13:11), md5 7e99042e."
         },
         {
           "file": "content/vocab-gs10r-10.4-content.json",

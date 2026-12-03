@@ -197,23 +197,6 @@
       ],
       "rationale": "China lost wars to Britain and France. The winners forced treaties on China that gave them rights China did not get in return.",
       "licence": "original"
-    },
-    {
-      "id": "ctx-104-12",
-      "stem": "Which statement best gives the historical context for the change shown on a map of Africa between 1878 and 1914?",
-      "options": {
-        "1": "African kingdoms united and pushed European countries out of the whole continent",
-        "2": "European countries took almost all of Africa, leaving only Ethiopia and Liberia free",
-        "3": "European countries kept only trading posts on the coast and left the rest alone",
-        "4": "Europe and Africa agreed to share rule, with equal numbers of leaders in each colony"
-      },
-      "correct": "2",
-      "hints": [
-        "Compare how much of the map was claimed in 1878 and in 1914.",
-        "Only two African countries were not claimed by Europeans."
-      ],
-      "rationale": "In 1878 Europeans held little beyond the coast. By 1914 they had claimed nearly everything except Ethiopia and Liberia.",
-      "licence": "original"
     }
   ]
 }
