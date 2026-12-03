@@ -364,7 +364,7 @@ for (let i = 0; i < 300; i++) {
   x.levels = { throwing: 1 + i % 4, hands: 1 + (i + 1) % 4, speed: 1 + (i + 2) % 4, blocking: 1 + (i + 3) % 4, toughness: 1 + i % 4 }
   x.practiceDone = i % 3 === 0
   const code = encodeSaveCode(x)
-  ok(/^([0-9A-Z]{4}-){9}[0-9A-Z]{3}$/.test(code), `code shape ${code}`)   // version 3: one code, both sports, 39 characters (2026-10-04)
+  ok(/^([0-9A-Z]{4}-){6}[0-9A-Z]{3}$/.test(code), `code shape ${code}`)   // version 4: one sport started, 27 characters (2026-12-03)
   eq(decodeSaveCode(code.toLowerCase().replace(/1/g, 'l')), x, `round trip #${i}`)
 }
 const good = encodeSaveCode(newCareer('us11r', 2, 5))
@@ -459,7 +459,7 @@ eq([old.sport, old.team, old.season, old.week, old.cash, old.security, old.seed,
    ['football', 3, 2, 4, 12, 20, 41, 1, 13, 4], 'a pre-volleyball code loads as the same football career')
 eq(old.injury, null, 'a version-2 code loads with nobody hurt')
 const reold = encodeSaveCode(old)
-ok(reold.replace(/-/g, '').length === 39, 'its next code is a version-3 code (39 characters)')
+ok(reold.replace(/-/g, '').length === 27, 'its next code is a version-4 code (27 characters, one sport)')
 eq(decodeSaveCode(reold), old, 'and that code loads the very same career')
 for (let i = 0; i < 64; i++) {
   const x = newCareer(i % 2 ? 'us11r' : 'global10r', i % N_TEAMS, i, 'volleyball')
@@ -476,7 +476,7 @@ ok(encodeSaveCode(newCareer('us11r', 0, 5, 'volleyball')) !== encodeSaveCode(new
   const vb = { ...newCareer('us11r', 7, 21, 'volleyball'), form: { ...fb.form, vocab: 12 }, week: 3, results: [1, 2, 1, 0, 0, 0, 0, 0], phase: 'practice' }
   const file2 = S.fileFromCareer(vb, file1)
   const code = S.encodeSaveFile(file2)
-  ok(code.replace(/-/g, '').length === S.CODE_LENGTH && S.CODE_LENGTH === 39, 'one code: 39 characters')
+  ok(code.replace(/-/g, '').length === 41 && S.CODE_LENGTH === 55, 'one code: 41 characters for two sports, 55 at most')
   const back = S.decodeSaveFile(code)
   eq(back.seasons.football.week, 5, 'the football season comes back')
   eq(back.seasons.volleyball.week, 3, 'and the volleyball season, from the same code')
@@ -740,8 +740,8 @@ eq(+readChance(lv(1), ['deep', 'deep', 'deep'], 'deep').toFixed(2), 0.7, 'capped
   eq(Object.keys(BB_STAT), ['throwing', 'hands', 'speed', 'blocking', 'toughness', 'defense'], 'basketball stat names on every key')
   const sportSrc = fs.readFileSync(path.join(ROOT, 'src/game/sport.js'), 'utf8')
   ok(sportSrc.includes('EVERY LINE BELOW IS PROPOSED'), 'basketball words are marked PROPOSED')
-  // not on the sport pick, and not in a student's build, until the save code and the words are ready
-  eq(PICK, ['football', 'volleyball'], 'basketball is not on the sport pick yet (save code version 4 comes first)')
+  // on the sport pick now that save code version 4 carries it (2026-12-03); its words are still PROPOSED
+  eq(PICK, ['football', 'volleyball', 'basketball'], 'basketball is on the sport pick, after football and volleyball')
   const mainSrc = fs.readFileSync(path.join(ROOT, 'src/main.jsx'), 'utf8')
   ok(/import\.meta\.env\.DEV && location\.hash\.startsWith\('#hoops'\)/.test(mainSrc), 'the hoops lab loads only in the dev build')
   // the dealer has the two new stoppages, on both doors
@@ -751,5 +751,37 @@ eq(+readChance(lv(1), ['deep', 'deep', 'deep'], 'deep').toFixed(2), 0.7, 'capped
   }
 }
 
+// ── save code v4 (2026-12-03): three sports, girls' basketball, the unit picker ──
+{
+  const S = await import('../src/save/saveCode.js')
+  const bb = { ...newCareer('global10r', 5, 9, 'basketball', true), units: 0b00000001011 }
+  const back = decodeSaveCode(encodeSaveCode(bb))
+  eq(back, bb, 'a girls\' basketball career with three units picked comes back exactly')
+  ok(back.girls === true && back.units === 0b1011, 'girls and units survive the code')
+  const none = { ...newCareer('us11r', 1, 3, 'football'), units: 0 }
+  eq(decodeSaveCode(encodeSaveCode(none)).units, 0, 'no units picked (culture only) survives the code')
+  // all three sports on one file
+  let f = S.fileFromCareer(newCareer('us11r', 2, 7, 'football'))
+  f = S.fileFromCareer({ ...newCareer('us11r', 3, 7, 'volleyball'), form: f.form }, f)
+  f = S.fileFromCareer({ ...newCareer('us11r', 4, 7, 'basketball', false), form: f.form }, f)
+  const c3 = S.encodeSaveFile(f)
+  ok(c3.replace(/-/g, '').length === 55, 'three sports: 55 characters')
+  const f3 = S.decodeSaveFile(c3)
+  ok(f3.seasons.football.team === 2 && f3.seasons.volleyball.team === 3 && f3.seasons.basketball.team === 4, 'all three seasons come back')
+  ok(f3.lastSport === 'basketball', 'the last sport played comes back')
+  const fb2 = S.fileFromCareer({ ...newCareer('global10r', 0, 1, 'basketball', true) })
+  const f2 = S.fileFromCareer({ ...newCareer('global10r', 6, 1, 'football') }, fb2)
+  ok(S.encodeSaveFile(f2).replace(/-/g, '').length === 41, 'football + basketball: 41 characters')
+  ok(S.decodeSaveFile(S.encodeSaveFile(f2)).seasons.basketball.girls === true, 'girls stays with basketball when football is added')
+  // a version-3 code still loads, all units on, no basketball
+  const v3 = S.decodeSaveFile('AC88-SR01-JJBV-DP29-2V8T-CD1')
+  ok(v3.units === S.UNITS_ALL && v3.seasons.basketball === null, 'a version-2 code loads with every unit on and no basketball')
+  let bad = null; try { S.decodeSaveFile(c3.slice(0, -1) + (c3.endsWith('0') ? '1' : '0')) } catch (e) { bad = e.message }
+  ok(bad && /typo/.test(bad), 'a typo in a v4 code says typo')
+  bad = null; try { S.decodeSaveFile('ABCD-EFGH') } catch (e) { bad = e.message }
+  ok(bad === S.CODE_SHAPE_ERROR, 'a code of the wrong length gets the plain message')
+}
+
 console.log(`\n${passed} passed, ${failed} failed`)
 process.exit(failed ? 1 : 0)
+

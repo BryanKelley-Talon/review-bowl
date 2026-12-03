@@ -31,12 +31,12 @@ export default function Offseason({ career, setCareer, camp, dealer, manifest, o
     setRep(null)
     setCampDone(n => n + 1)
     setCareer(c => ({ ...c, form: applyAnswer(c.form, 'skills', true, 0, {}) }))
-    setNote(sport === 'volleyball' ? SHARED_VB.campLine : 'Camp rep done: Toughness form +2.')
+    setNote(sport === 'volleyball' ? SHARED_VB.campLine : sport === 'basketball' ? `Camp rep done: ${terms(sport).campBuilds} form +2.` : 'Camp rep done: Toughness form +2.')
   }
 
   const sign = a => {
     const q = dealer.draw('agency', { lane: LANE_OF[a.stat] })
-    const p = player(career.seed, career.team, POSITION_OF[a.stat], career.season + 1, a.level)
+    const p = player(career.seed, career.team, POSITION_OF[a.stat], career.season + 1, a.level, sport === 'basketball' && !!career.girls)
     setGate({ a, p, q })
   }
   const signed = ({ correct, hintsUsed, q }) => {
@@ -80,7 +80,7 @@ export default function Offseason({ career, setCareer, camp, dealer, manifest, o
         <p className="sub">Signing costs cash <b>and</b> a right answer from that player's lane. Miss it and the agent walks — you keep your money. Cash: <b>{money(career.cash)}</b>.</p>
         <div className="grid">
           {agents.map(a => {
-            const p = player(career.seed, career.team, POSITION_OF[a.stat], career.season + 1, a.level)
+            const p = player(career.seed, career.team, POSITION_OF[a.stat], career.season + 1, a.level, sport === 'basketball' && !!career.girls)
             const have = career.levels[a.stat] || 2
             const status = decided[a.stat]
             const worse = a.level <= have

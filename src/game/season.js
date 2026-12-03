@@ -131,9 +131,11 @@ export function levelsFor(seed, team, salt = 0) {
 }
 export const MAX_LEVEL = 4
 
-export function newCareer(course, team, seed = Math.floor(Math.random() * 64), sport = 'football') {
+export function newCareer(course, team, seed = Math.floor(Math.random() * 64), sport = 'football', girls = false) {
   return {
     course, team, seed, sport,
+    girls: sport === 'basketball' ? !!girls : false,   // basketball's boys'/girls' season (BK 2026-10-31)
+    units: 2047,                               // every unit on (saveCode UNITS_ALL); Unit 0 culture is always on
     // A season opens in Practice Week, so the first thing a student meets is the
     // defensive film study rather than a cold kickoff.
     season: 1, phase: 'practice', week: 0,

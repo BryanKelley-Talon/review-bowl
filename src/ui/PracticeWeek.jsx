@@ -65,9 +65,9 @@ export default function PracticeWeek({ career, setCareer, dealer, manifest, oppo
   const v = values(r)
   // Volleyball (2026-10-03): the same week, in the sport's own words (sport.js, BK 15:31).
   const sport = sportOf(career)
-  const T = terms(sport)
-  const players = useMemo(() => roster(career.seed, career.team, career.season, career.levels, sport),
-    [career.seed, career.team, career.season, career.levels, sport])
+  const T = terms(sport, career.girls)
+  const players = useMemo(() => roster(career.seed, career.team, career.season, career.levels, sport, career.girls),
+    [career.seed, career.team, career.season, career.levels, sport, career.girls])
   const statLabel = s => sportStatLabel(sport, manifest, s, LANE_OF)
   const laneLabel = s => manifest.lanes[LANE_OF[s]]?.label || s
 

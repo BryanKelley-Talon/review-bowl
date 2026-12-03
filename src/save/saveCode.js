@@ -18,6 +18,18 @@
  *     player levels 5×2 · titles 2 · practice-done 1
  * A sport with `started` 0 has no season yet; its other bits are 0.
  *
+ * VERSION 4 (2026-12-03) · THREE SPORTS AND THE UNIT PICKER. Basketball joins (BK 2026-10-31; "go on 1, 2, 4" 2026-12-03),
+ * with a boys'/girls' bit, and the units a student picked (BK 2026-10-03 01:59; culture always on, 2026-12-03). A code
+ * now carries only the sports that have started, so most codes get SHORTER: 27 characters for one sport, 41 for two,
+ * 55 for all three.
+ *   shared (54 bits): version 3 · course 1 · seed 6 · form 6×4 · injury 4 · units 11 (one bit per unit, x.1–x.11; all on
+ *     by default; Unit 0 culture is never stored, it is always on) · last sport 2 · started 3 (football, volleyball,
+ *     basketball)
+ *   then, for each started sport in that order (69 bits; basketball 70): team 4 · season 4 · phase 3 · week 4 · results 16 ·
+ *     playoff round 2 · champion 1 · cash 5 · job security 5 · facilities 6×2 · player levels 5×2 · titles 2 ·
+ *     practice-done 1 · (basketball only) girls 1
+ * VERSION 3 (39 characters, 2026-10-04 to 2026-12-03) still loads, all units on.
+ *
  * VERSION 2 (23 characters, shipped 2026-09-29 to 2026-10-03) still loads: it holds one career, which becomes that
  * sport's season in a version-3 file. The next code the game writes is a version-3 code.
  *
@@ -28,11 +40,15 @@ import { TEAMS } from '../game/teams.js';
 import { injuryFromBits, injuryToBits } from '../game/injury.js';
 
 const ALPHABET = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
-const VERSION = 3;
+const VERSION = 4;
 
 export const COURSES = ['global10r', 'us11r'];
 export const PHASES = ['regular', 'practice', 'playoffs', 'seasonEnd', 'jobs', 'offseason'];
-export const SPORTS = ['football', 'volleyball'];
+export const SPORTS = ['football', 'volleyball', 'basketball'];
+const SPORTS_V3 = ['football', 'volleyball'];
+// Units: one bit per unit number after the dot (10.1 → bit 0 … 10.11 → bit 10). All on is the default.
+export const UNIT_BITS = 11;
+export const UNITS_ALL = (1 << UNIT_BITS) - 1;
 const LANES = ['sources', 'context', 'vocab', 'reading', 'skills', 'defense'];
 const STATS = ['throwing', 'hands', 'speed', 'blocking', 'toughness'];
 const FACILITIES = [...STATS, 'defense'];
@@ -55,21 +71,39 @@ const SPORT_FIELDS = [
   ...STATS.map(s => [`lvl_${s}`, 2]),
   ['titles', 2], ['practiceDone', 1],
 ];
-const FIELDS = [
+const FIELDS_V3 = [
   ['version', 3], ['course', 1], ['seed', 6],
   ...LANES.map(l => [`form_${l}`, 4]),
   ['injury', 4], ['reserved', 6], ['lastSport', 1],
-  ...SPORTS.flatMap(sp => SPORT_FIELDS.map(([n, w]) => [`${sp}_${n}`, w])),
+  ...SPORTS_V3.flatMap(sp => SPORT_FIELDS.map(([n, w]) => [`${sp}_${n}`, w])),
 ];
+// Version 4: the shared block, then one block per started sport.
+const SHARED_V4 = [
+  ['version', 3], ['course', 1], ['seed', 6],
+  ...LANES.map(l => [`form_${l}`, 4]),
+  ['injury', 4], ['units', UNIT_BITS], ['lastSport', 2], ...SPORTS.map(sp => [`${sp}_started`, 1]),
+];
+const blockV4 = sp => [...SPORT_FIELDS.filter(([n]) => n !== 'started'), ...(sp === 'basketball' ? [['girls', 1]] : [])]
+  .map(([n, w]) => [`${sp}_${n}`, w]);
+const fieldsV4 = started => [...SHARED_V4, ...SPORTS.filter(sp => started[sp]).flatMap(blockV4)];
+const bitsOf = fields => fields.reduce((n, [, w]) => n + w, 0);
+const charsFor = started => Math.ceil(bitsOf(fieldsV4(started)) / 5);
+// Every length a v4 code can have (one, two or three sports).
+export const V4_LENGTHS = [...new Set([
+  { football: 1 }, { volleyball: 1 }, { basketball: 1 },
+  { football: 1, volleyball: 1 }, { football: 1, basketball: 1 }, { volleyball: 1, basketball: 1 },
+  { football: 1, volleyball: 1, basketball: 1 },
+].map(st => charsFor(st) + 2))].sort((a, b) => a - b);
 
-const DATA_CHARS = 37;
+const DATA_CHARS_V3 = 37;
 const DATA_CHARS_V2 = 21;
 const CHECK_CHARS = 2;
-export const CODE_LENGTH = DATA_CHARS + CHECK_CHARS;
+// The length of a full three-sport code (the longest a student will see).
+export const CODE_LENGTH = charsFor({ football: 1, volleyball: 1, basketball: 1 }) + CHECK_CHARS;
 
 // Which career fields belong to one sport (the rest are shared by the file).
 export const SPORT_KEYS = ['team', 'season', 'phase', 'week', 'results', 'playoffRound', 'champ', 'cash', 'security',
-  'facilities', 'levels', 'titles', 'practiceDone'];
+  'facilities', 'levels', 'titles', 'practiceDone', 'girls'];
 
 
 function checksum(dataChars) {
@@ -80,6 +114,9 @@ function checksum(dataChars) {
   const check = sum % 1021;
   return ALPHABET[check >> 5] + ALPHABET[check & 31];
 }
+
+// PROPOSED wording (BK 2026-12-03): codes no longer have one length, so the message no longer names one.
+export const CODE_SHAPE_ERROR = 'That doesn’t look like a Review Bowl code. Check it against the code in your Google Doc.';
 
 const clampInt = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(Number(v) || 0)));
 
@@ -124,15 +161,17 @@ const resultsFromBits = b => { const r = []; for (let i = 7; i >= 0; i--) r.push
 // A season is the per-sport part of a career (SPORT_KEYS), or null when that sport hasn't started.
 
 export function fileFromCareer(career, file = null) {
-  const sport = career.sport === 'volleyball' ? 'volleyball' : 'football';
+  const sport = SPORTS.includes(career.sport) ? career.sport : 'football';
   const season = Object.fromEntries(SPORT_KEYS.map(k => [k, career[k]]));
+  season.girls = sport === 'basketball' ? !!career.girls : false;
   return {
     course: career.course,
     seed: career.seed,
     form: { ...career.form },
+    units: Number.isInteger(career.units) ? career.units : (file?.units ?? UNITS_ALL),
     injury: sport === 'football' ? (career.injury || null) : (file?.injury || null),
     lastSport: sport,
-    seasons: { football: null, volleyball: null, ...(file?.seasons || {}), [sport]: season },
+    seasons: { football: null, volleyball: null, basketball: null, ...(file?.seasons || {}), [sport]: season },
   };
 }
 
@@ -142,24 +181,26 @@ export function careerFromFile(file, sport = file.lastSport) {
   if (!season) return null;
   return {
     ...season, course: file.course, seed: file.seed, form: { ...file.form }, sport,
+    units: file.units ?? UNITS_ALL, girls: sport === 'basketball' ? !!season.girls : false,
     injury: sport === 'football' ? (file.injury || null) : null,
   };
 }
 
 export function encodeSaveFile(file) {
+  const started = Object.fromEntries(SPORTS.map(sp => [sp, file.seasons?.[sp] ? 1 : 0]));
   const values = {
     version: VERSION,
     course: COURSES.indexOf(file.course),
     seed: clampInt(file.seed, 0, 63),
     injury: injuryToBits(file.injury),
-    reserved: 0,
-    lastSport: file.lastSport === 'volleyball' ? 1 : 0,
+    units: clampInt(file.units ?? UNITS_ALL, 0, UNITS_ALL),
+    lastSport: Math.max(0, SPORTS.indexOf(file.lastSport)),
   };
   for (const l of LANES) values[`form_${l}`] = clampInt(file.form?.[l], 0, 15);
   for (const sp of SPORTS) {
+    values[`${sp}_started`] = started[sp];
     const s = file.seasons?.[sp];
     if (!s) continue;
-    values[`${sp}_started`] = 1;
     values[`${sp}_team`] = s.team;
     values[`${sp}_season`] = clampInt(s.season, 1, 16) - 1;
     values[`${sp}_phase`] = PHASES.indexOf(s.phase);
@@ -171,10 +212,11 @@ export function encodeSaveFile(file) {
     values[`${sp}_security`] = clampInt(s.security, 0, 31);
     values[`${sp}_titles`] = clampInt(s.titles, 0, 3);
     values[`${sp}_practiceDone`] = s.practiceDone ? 1 : 0;
+    if (sp === 'basketball') values[`${sp}_girls`] = s.girls ? 1 : 0;
     for (const f of FACILITIES) values[`${sp}_fac_${f}`] = clampInt(s.facilities?.[f], 0, 2);
     for (const st of STATS) values[`${sp}_lvl_${st}`] = clampInt((s.levels?.[st] ?? 2) - 1, 0, 3);
   }
-  return pack(FIELDS, values, DATA_CHARS);
+  return pack(fieldsV4(started), values, charsFor(started));
 }
 
 // One career (the sport it belongs to) → a code that also keeps the other sport from `file`.
@@ -195,9 +237,11 @@ export function decodeSaveFile(input) {
   if (code.length === 22)
     throw new Error('That code is from an earlier version of Review Bowl, before practice weeks. Start a new career.');
   const v2 = code.length === DATA_CHARS_V2 + CHECK_CHARS;
-  if ((!v2 && code.length !== CODE_LENGTH) || [...code].some(c => !ALPHABET.includes(c)))
-    throw new Error(`That doesn’t look like a Review Bowl code. Codes have ${CODE_LENGTH} letters and numbers.`);
-  const nData = v2 ? DATA_CHARS_V2 : DATA_CHARS;
+  const v3 = code.length === DATA_CHARS_V3 + CHECK_CHARS;
+  const v4 = V4_LENGTHS.includes(code.length);
+  if ((!v2 && !v3 && !v4) || [...code].some(c => !ALPHABET.includes(c)))
+    throw new Error(CODE_SHAPE_ERROR);
+  const nData = code.length - CHECK_CHARS;
   const data = code.slice(0, nData);
   if (checksum(data) !== code.slice(nData))
     throw new Error('That code has a typo somewhere. Check each character against your worksheet.');
@@ -221,10 +265,11 @@ export function decodeSaveFile(input) {
     return fileFromCareer(career);
   }
 
-  const v = unpack(FIELDS, data);
-  if (v.version !== VERSION) throw new Error('That code is from a different version of Review Bowl.');
+  if (v4) return decodeV4(data, badTeam);
+  const v = unpack(FIELDS_V3, data);
+  if (v.version !== 3) throw new Error('That code is from a different version of Review Bowl.');
   const seasons = {};
-  for (const sp of SPORTS) {
+  for (const sp of SPORTS_V3) {
     if (!v[`${sp}_started`]) { seasons[sp] = null; continue; }
     if (v[`${sp}_team`] >= TEAMS.length || v[`${sp}_phase`] >= PHASES.length) throw badTeam();
     seasons[sp] = {
@@ -233,16 +278,50 @@ export function decodeSaveFile(input) {
       cash: v[`${sp}_cash`], security: v[`${sp}_security`],
       facilities: Object.fromEntries(FACILITIES.map(f => [f, v[`${sp}_fac_${f}`]])),
       levels: Object.fromEntries(STATS.map(s => [s, v[`${sp}_lvl_${s}`] + 1])),
-      titles: v[`${sp}_titles`], practiceDone: !!v[`${sp}_practiceDone`],
+      titles: v[`${sp}_titles`], practiceDone: !!v[`${sp}_practiceDone`], girls: false,
     };
   }
   if (!seasons.football && !seasons.volleyball) throw badTeam();
+  seasons.basketball = null;
   const lastSport = v.lastSport ? 'volleyball' : 'football';
   return {
     course: COURSES[v.course], seed: v.seed,
     form: Object.fromEntries(LANES.map(l => [l, v[`form_${l}`]])),
+    units: UNITS_ALL,
     injury: injuryFromBits(v.injury),
     lastSport: seasons[lastSport] ? lastSport : (seasons.football ? 'football' : 'volleyball'),
+    seasons,
+  };
+}
+
+function decodeV4(data, badTeam) {
+  // Read the shared block first: it says which sports follow.
+  const head = unpack(SHARED_V4, data.slice(0, Math.ceil(bitsOf(SHARED_V4) / 5)).padEnd(Math.ceil(bitsOf(SHARED_V4) / 5), '0'));
+  if (head.version !== VERSION) throw new Error('That code is from a different version of Review Bowl.');
+  const started = Object.fromEntries(SPORTS.map(sp => [sp, head[`${sp}_started`]]));
+  if (charsFor(started) !== data.length) throw new Error('That code has a typo somewhere. Check each character against your worksheet.');
+  const v = unpack(fieldsV4(started), data);
+  const seasons = {};
+  for (const sp of SPORTS) {
+    if (!started[sp]) { seasons[sp] = null; continue; }
+    if (v[`${sp}_team`] >= TEAMS.length || v[`${sp}_phase`] >= PHASES.length) throw badTeam();
+    seasons[sp] = {
+      team: v[`${sp}_team`], season: v[`${sp}_season`] + 1, phase: PHASES[v[`${sp}_phase`]], week: v[`${sp}_week`],
+      results: resultsFromBits(v[`${sp}_results`]), playoffRound: v[`${sp}_playoffRound`], champ: !!v[`${sp}_champ`],
+      cash: v[`${sp}_cash`], security: v[`${sp}_security`],
+      facilities: Object.fromEntries(FACILITIES.map(f => [f, v[`${sp}_fac_${f}`]])),
+      levels: Object.fromEntries(STATS.map(s => [s, v[`${sp}_lvl_${s}`] + 1])),
+      titles: v[`${sp}_titles`], practiceDone: !!v[`${sp}_practiceDone`], girls: sp === 'basketball' ? !!v[`${sp}_girls`] : false,
+    };
+  }
+  if (!SPORTS.some(sp => seasons[sp])) throw badTeam();
+  const last = SPORTS[v.lastSport] || 'football';
+  return {
+    course: COURSES[v.course], seed: v.seed,
+    form: Object.fromEntries(LANES.map(l => [l, v[`form_${l}`]])),
+    units: v.units,
+    injury: injuryFromBits(v.injury),
+    lastSport: seasons[last] ? last : SPORTS.find(sp => seasons[sp]),
     seasons,
   };
 }

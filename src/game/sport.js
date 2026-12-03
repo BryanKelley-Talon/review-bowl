@@ -15,8 +15,8 @@
 // went to BK as one list for one yes; nothing ships until he says it.
 // ============================================================
 
-export const SPORTS = ['football', 'volleyball']
-export const sportOf = career => (career && career.sport === 'volleyball' ? 'volleyball' : 'football')
+export const SPORTS = ['football', 'volleyball', 'basketball']
+export const sportOf = career => (career && SPORTS.includes(career.sport) ? career.sport : 'football')
 
 // Volleyball stat names, by the football key they sit on. Lane → stat is the concept's
 // mapping (BK played it 10/3): sources→Setting, context→Passing, vocab→Hitting,
@@ -44,6 +44,28 @@ export function explainVolley(stat, v) {
     case 'defense': return `Your dig window is about ${(0.09 + v * 0.013).toFixed(2)} seconds.`
     default: return ''
   }
+}
+
+// Basketball's plain-English stat lines. PROPOSED (2026-12-03).
+export function explainHoops(stat, v) {
+  switch (stat) {
+    case 'throwing': return `A better entry pass opens more plays: ${v >= 7 ? 'all three' : v >= 4 ? 'two of three' : 'one'} most trips.`
+    case 'hands': return 'Better handles mean fewer steals and turnovers.'
+    case 'speed': return 'A better shooter gets a wider ring to time the shot.'
+    case 'blocking': return 'Better rebounders win more misses at both ends.'
+    case 'toughness': return "The free-throw meter's sweet spot gets wider."
+    case 'defense': return 'A better defense gets a wider ring to contest their shot.'
+    default: return ''
+  }
+}
+// The boys'/girls' pick and the How it works page, basketball. PROPOSED (2026-12-03).
+export const BB_SHARED = {
+  genderHead: "Boys' or girls' basketball?",
+  genderSub: 'Same league, same questions. Your career stays with the team you pick.',
+  boys: "Boys' basketball",
+  girls: "Girls' basketball",
+  aboutQuestions: "During games, the questions are quick: a term, a skill, a principle or an issue. They come when the play stops: the tip-off, a timeout, the end of each quarter, halftime and the press conference. On the last trip of a close game, one is offered too, and that one is optional. Between games and in the off-season, the questions get bigger: a document to read, and a bigger payoff, like a player's level, a new facility, or a free agent's signature. A possession never stops for a question.",
+  homeAway: 'Home and away change every week. The gym takes the home team\'s colors.',
 }
 
 // ── the words, per sport ─────────────────────────────────────────────────────
@@ -83,8 +105,36 @@ export const TERMS = {
     trainedNote: (name, lvl, label) => `${name} put in the work — level ${lvl}. ${label} goes up with her.`,
     campBuilds: 'Serving',
   },
+  basketball: {
+    name: 'Basketball',
+    pronoun: { his: 'his', him: 'him', he: 'he' },
+    field: 'floor',
+    gameNight: 'game night',
+    defenseUnit: 'defense',
+    gameWord: 'game',
+    // PROPOSED, every line below (BK 2026-12-03 word list).
+    takeTheField: 'Take the floor',
+    skipTakeField: 'Skip for now — take the floor',
+    practiceIntro: 'Bumps and bruises heal, the film goes on, and somebody gets better. None of this is required — you can walk out to the floor right now and nothing you already have is lost.',
+    filmHead: 'Defensive film study',
+    filmBody: want => `Your defense is the one part of the team that doesn't get better on game night — it gets better this week. ${want} questions, and what you get right is what your Defense is worth in the next game. It matters most on their best looks at the basket.`,
+    rosterBody: 'Every player has a level, and his level is what he is worth to the stat he plays for.',
+    rosterPrice: ' A right answer from his lane is the whole price.',
+    trainedNote: (name, lvl, label) => `${name} put in the work — level ${lvl}. ${label} goes up with him.`,
+    campBuilds: 'Free throws',
+  },
 }
-export const terms = sport => TERMS[sport] || TERMS.football
+const TERMS_BB_GIRLS = {
+  pronoun: { his: 'her', him: 'her', he: 'she' },
+  rosterBody: 'Every player has a level, and her level is what she is worth to the stat she plays for.',
+  rosterPrice: ' A right answer from her lane is the whole price.',
+  trainedNote: (name, lvl, label) => `${name} put in the work — level ${lvl}. ${label} goes up with her.`,
+}
+// Girls' basketball reads her/she; boys' reads his/he (BK 2026-10-31: boys' and girls' both offered).
+export const terms = (sport, girls) => {
+  const t = TERMS[sport] || TERMS.football
+  return sport === 'basketball' && girls ? { ...t, ...TERMS_BB_GIRLS } : t
+}
 
 // ── volleyball game day: every line a student reads on the court ─────────────
 // APPROVED: HOWTO (BK 01:16), COACH and the receive prompt (BK 15:24). The rest: PROPOSED.
@@ -173,7 +223,8 @@ export const VB = {
 export const SHARED_VB = {
   sportHead: 'Which sport?',
   sportSub: 'Same league, same questions, same save code. Your career stays with the sport you pick.',
-  sportBlurb: { football: 'Eight-week season. Throw, run, and win the content.', volleyball: "Girls' season. Best of 3 sets, to 15." },
+  sportBlurb: { football: 'Eight-week season. Throw, run, and win the content.', volleyball: "Girls' season. Best of 3 sets, to 15.",
+    basketball: "Boys' or girls' season. Four quarters, home and away." },   // basketball: PROPOSED (2026-12-03)
   tagline: "You won't win the game unless you win the content.",
   continueLabel: (team, sport, season) => `Continue · ${team} ${sport.toLowerCase()}, season ${season}`,
   aboutPlaying: [

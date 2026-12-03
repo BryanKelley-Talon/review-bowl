@@ -16,7 +16,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import DisclaimerBadge from './shared/DisclaimerBadge.jsx'
 import Match from './game/Match.jsx'
 import VolleyMatch from './game/VolleyMatch.jsx'
-import { SHARED_VB, TERMS, explainVolley, sportOf, statLabel as sportStatLabel } from './game/sport.js'
+import HoopsMatch from './game/HoopsMatch.jsx'
+import { BB, BB_SHARED, SHARED_VB, SPORTS, TERMS, explainHoops, explainVolley, sportOf, statLabel as sportStatLabel } from './game/sport.js'
 import Offseason from './ui/Offseason.jsx'
 import PracticeWeek from './ui/PracticeWeek.jsx'
 import { loadDoor } from './content/pool.js'
@@ -154,11 +155,29 @@ function SportPick({ onPick, onBack, file }) {
       <h2 className="h2">{SHARED_VB.sportHead}</h2>
       <p className="sub">{SHARED_VB.sportSub}</p>
       <div className="grid doors">
-        {['football', 'volleyball'].map(id => (
+        {SPORTS.map(id => (
           <button key={id} type="button" className="card door" onClick={() => onPick(id)}>
             <div className="card-name">{TERMS[id].name}</div>
             <div className="card-blurb">{SHARED_VB.sportBlurb[id]}</div>
             {file && <div className={`sport-progress${file.seasons?.[id] ? '' : ' none'}`}>{progress(id)}</div>}
+          </button>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+// Basketball's boys'/girls' pick (BK 2026-10-31 18:32: "Boys and girls option"). Asked once, when the season starts.
+function GenderPick({ onPick, onBack }) {
+  return (
+    <div className="wrap">
+      <button type="button" className="back" onClick={onBack}>← Back</button>
+      <h2 className="h2">{BB_SHARED.genderHead}</h2>
+      <p className="sub">{BB_SHARED.genderSub}</p>
+      <div className="grid doors">
+        {[[false, BB_SHARED.boys], [true, BB_SHARED.girls]].map(([g, label]) => (
+          <button key={label} type="button" className="card door" onClick={() => onPick(g)}>
+            <div className="card-name">{label}</div>
           </button>
         ))}
       </div>
@@ -241,8 +260,8 @@ function CodeEntry({ manifest, onLoad, onBack }) {
 function TeamPanel({ career, manifest, pool }) {
   const r = ratings(career)
   const sport = sportOf(career)
-  const players = roster(career.seed, career.team, career.season, career.levels, sport)
-  const why = (s, val) => sport === 'volleyball' ? explainVolley(s, val) : explain(s, val)
+  const players = roster(career.seed, career.team, career.season, career.levels, sport, career.girls)
+  const why = (s, val) => sport === 'volleyball' ? explainVolley(s, val) : sport === 'basketball' ? explainHoops(s, val) : explain(s, val)
   return (
     <section className="panel">
       <h3 className="h3">Your team's stats</h3>
@@ -462,6 +481,21 @@ function Postgame({ career, code, last, onDone, coach }) {
 }
 
 function About({ manifest, door, onBack, sport }) {
+  if (sport === 'basketball') return (
+    <div className="wrap narrow about">
+      <button type="button" className="back" onClick={onBack}>← Back</button>
+      <h2 className="h2">How it works</h2>
+      <h3 className="h3">Playing</h3>
+      <ul>{BB.howto.map(([a, b]) => <li key={a}><b>{a}</b> {b}</li>)}</ul>
+      <p>{BB_SHARED.homeAway}</p>
+      <h3 className="h3">Where the questions come in</h3>
+      <p>{BB_SHARED.aboutQuestions}</p>
+      <p>Every answer builds one of your team's five stats. Know the material and your team gets better on the floor. Regular season: two hints per question. Playoffs: no hints.</p>
+      <h3 className="h3">Saving</h3>
+      <p>After every game you get a save code. It holds your whole career and nothing about you. This computer also keeps a copy, but school computers can erase it — the code is the real save.</p>
+      <p className="sub small">No accounts, no logins, nothing sent anywhere. Players and numbers are made up.</p>
+    </div>
+  )
   if (sport === 'volleyball') return (
     <div className="wrap narrow about">
       <button type="button" className="back" onClick={onBack}>← Back</button>
@@ -527,6 +561,7 @@ export default function App() {
   const [door, setDoor] = useState(null)
   const [pendingCourse, setPendingCourse] = useState(null)
   const [pendingSport, setPendingSport] = useState('football')
+  const [pendingGirls, setPendingGirls] = useState(false)
   const [howtoSeen, setHowtoSeen] = useState(false)    // this page visit only; nothing stored
   const [game, setGame] = useState(null)
   const [last, setLast] = useState(null)
@@ -548,6 +583,7 @@ export default function App() {
     const f = fileRef.current
     if (f && f.seasons?.[sp]) { setCareer(careerFromFile(f, sp)); setScreen('hub'); return }
     setPendingSport(sp)
+    if (sp === 'basketball') { setScreen('gender'); return }
     if (f) { setPendingCourse(f.course); setScreen('team'); return }
     setScreen('door')
   }
@@ -610,22 +646,36 @@ export default function App() {
            onAbout={() => setScreen('about')} />
   )
   else if (screen === 'sport') body = <SportPick file={file} onBack={() => setScreen(career ? 'hub' : 'title')} onPick={pickSport} />
-  else if (screen === 'door') body = <DoorPick manifest={manifest} onBack={() => setScreen('sport')}
+  else if (screen === 'gender') body = <GenderPick onBack={() => setScreen('sport')}
+                                                   onPick={g => { setPendingGirls(g); const f = fileRef.current
+                                                     if (f) { setPendingCourse(f.course); setScreen('team') } else setScreen('door') }} />
+  else if (screen === 'door') body = <DoorPick manifest={manifest} onBack={() => setScreen(pendingSport === 'basketball' ? 'gender' : 'sport')}
                                                onPick={id => { setPendingCourse(id); setScreen('team') }} />
   else if (screen === 'team') body = <TeamPick onBack={() => setScreen(fileRef.current ? 'sport' : 'door')}
                                                onPick={i => {
                                                  const f = fileRef.current
                                                  if (f) {   // a second sport on the same file: same course, same seed, the knowledge carries
-                                                   setCareer({ ...newCareer(f.course, i, f.seed, pendingSport), form: { ...f.form } })
+                                                   setCareer({ ...newCareer(f.course, i, f.seed, pendingSport, pendingGirls), form: { ...f.form }, units: f.units ?? 2047 })
                                                  } else {
                                                    clearAutosave()
-                                                   setCareer(newCareer(pendingCourse, i, undefined, pendingSport))
+                                                   setCareer(newCareer(pendingCourse, i, undefined, pendingSport, pendingGirls))
                                                  }
                                                  setScreen('hub')
                                                }} />
   else if (screen === 'code') body = <CodeEntry manifest={manifest} onBack={() => setScreen('title')}
                                                 onLoad={f => { setFile(f); setRestored(true); setScreen('sport') }} />
   else if (screen === 'about') body = <About manifest={manifest} door={door} sport={career ? sportOf(career) : 'football'} onBack={() => setScreen(career ? 'hub' : 'title')} />
+  else if (screen === 'match' && game && door && sportOf(career) === 'basketball') body = (
+    <div className="wrap wide">
+      {/* Home and away alternate week to week (BK 2026-12-03 "Alternate weekly"); the gym takes the home team's colours.
+          Playoff games are at home. */}
+      <HoopsMatch key={game.key} career={career} dealer={door.dealer} manifest={manifest} opp={game.opp}
+             oppStrength={game.strength} playoff={game.playoff} weekLabel={game.label} girls={!!career.girls}
+             home={game.playoff || career.week % 2 === 0 ? 'you' : 'them'}
+             howtoSeen={howtoSeen} onHowtoSeen={() => setHowtoSeen(true)}
+             onAnswer={onAnswer} onFinish={finishGame} />
+    </div>
+  )
   else if (screen === 'match' && game && door && sportOf(career) === 'volleyball') body = (
     <div className="wrap wide">
       <VolleyMatch key={game.key} career={career} dealer={door.dealer} manifest={manifest} opp={game.opp}
