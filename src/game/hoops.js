@@ -620,11 +620,15 @@ const onKey = e => {
   if (c === 'a') { press('a', true); return }
   if (c === 's') { press('s', true); return }
   if (c === 'd') { press('d', true); return }
-  if (k === ' ') { if (tg === 'BUTTON') return; e.preventDefault(); press('j', true); return }
+  // Space is Jump. A button left focused by a click (Full screen, Timeout, Steady) must not eat it (BK 2026-12-03 13:20:
+  // "spacebar wont dunk, it toggles full screen on and off"): blur it and jump.
+  if (k === ' ') { e.preventDefault(); if (tg === 'BUTTON' && document.activeElement.blur) document.activeElement.blur(); press('j', true); return }
   if (c === 't') askTimeout()
 }
 const onKeyUp = e => {
   const k = e.key
+  // a focused button clicks on Space's key-up; in play, Space belongs to the game
+  if (k === ' ' && S.g && !S.paused && !(opts.blocked && opts.blocked())) e.preventDefault()
   if (KEYMAP[k]) { keys[KEYMAP[k]] = 0; return }
   const c = k.toLowerCase()
   if (c === 's') press('s', false)

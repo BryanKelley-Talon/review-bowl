@@ -229,6 +229,7 @@ export default function HoopsMatch({ career, dealer, manifest, opp, oppStrength,
   }, [full, pageFull])
   const toggleFull = e => {
     e.stopPropagation()
+    e.currentTarget.blur()   // so Space goes back to the game, not this button (BK 13:20)
     if (full) {
       setPageFull(false)
       if (fsElement()) { try { const out = (document.exitFullscreen || document.webkitExitFullscreen).call(document); if (out && out.catch) out.catch(() => {}) } catch { /* out */ } }
@@ -303,14 +304,14 @@ export default function HoopsMatch({ career, dealer, manifest, opp, oppStrength,
             {ui.buttons.map((b, i) => (
               <button key={b.label + i} type="button" className="btn-ghost"
                       disabled={b.disabled || !playing} title={b.disabled ? b.why : undefined}
-                      onClick={() => court.current.call(i)}>
+                      onClick={e => { e.currentTarget.blur(); court.current.call(i) }}>
                 {b.label}{b.key && <span className="vb-key" aria-hidden="true">{b.key}</span>}
               </button>
             ))}
           </div>
           {touch && <TouchPad court={court} offense={board.offense} disabled={!playing} />}
           <div className="vb-tools">
-            <button type="button" className="btn-ghost vb-steady" aria-pressed={steady} onClick={() => setSteady(s => !s)}>
+            <button type="button" className="btn-ghost vb-steady" aria-pressed={steady} onClick={e => { e.currentTarget.blur(); setSteady(s => !s) }}>
               {steady ? BB.steadyOn : BB.steady}
             </button>
             <button type="button" className="btn-ghost vb-help" aria-label={BB.howtoTitle} title={BB.howtoTitle} onClick={openHelp}>?</button>
