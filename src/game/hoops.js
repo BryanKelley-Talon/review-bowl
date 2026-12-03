@@ -29,7 +29,7 @@ import { BAND_SECONDS, RUNTHROUGH_SECONDS, drawBand, drawRunThrough } from './cu
 import { HAIR, LITE, OUTC, Particles, SKIN, lum, rgb, rng, shade, tw, txt as ptxt, txtG as ptxtG } from './pixel.js'
 import { cheerColor } from './campus.js'
 import * as RU from './hoopsRules.js'
-import { ANCHOR, BALL, BALL_PAL, BODIES, BODY_NUM, HEADS, SHOE, SHOUT_ROW, stamp } from './hoopsStamps.js'
+import { ANCHOR, BALL, BALL_PAL, BODIES, BODIES_COACH, BODIES_REF, HEADS, SHOE, SHOUT_ROW, stamp } from './hoopsStamps.js'
 
 // The league's kits in the court's shape: jersey + trim (court.js's rule).
 function trimOf(k) { return k.helmet && k.helmet !== k.jersey ? k.helmet : k.pants && k.pants !== k.jersey ? k.pants : '#F2F2F2' }
@@ -756,16 +756,19 @@ function paintSprite(ctx, p, poseName, f, air, s, ox, oy) {
   const X = v => ox + f * v * s, Y = v => oy + v * s
   // Option B (BK 2026-12-03): a pose with a hand-pixeled body draws it as one stamp, recoloured per player; the head
   // and the number go on top. Poses not yet drawn (and the referee and coaches) fall through to the drawn skeleton.
-  const drawn = !ref && !coachP && BODIES[poseName]
+  const drawn = (ref ? BODIES_REF : coachP ? BODIES_COACH : BODIES)[poseName]
   if (drawn) {
     const skS = warmShade(sk)
-    stamp(ctx, drawn, { o: '#2a1c14', J, j: Jd, K: Jl, T, s: sk, S: skS, L: skl, w: '#f6f6f8', W: '#cfd3da', n: '#f8f8fa', N: '#b9bac4', t: J, g: '#26262c' }, X(0), Y(0), s, f, ANCHOR.body)
-    const hd = j.head, st = p.hairStyle || 'short'
+    const pal = { o: '#2a1c14', J, j: Jd, K: Jl, T, s: sk, S: skS, L: skl, w: '#f6f6f8', W: '#cfd3da', n: '#f8f8fa', N: '#b9bac4', t: J, g: '#26262c' }
+    if (ref) Object.assign(pal, { j: '#d6d8dc', K: '#ffffff', P: '#1d1d22', p: '#0f0f12', n: '#18181c', N: '#0c0c0e', t: '#18181c' })
+    if (coachP) Object.assign(pal, { P: shade(J, -0.15), p: shade(J, -0.4), w: '#e8e8e8', Y: p.tie || '#a3202a', n: '#18181c', N: '#0c0c0e', t: '#18181c' })
+    stamp(ctx, drawn.rows, pal, X(0), Y(0), s, f, drawn.a)
+    const hd = j.head, st = ref || coachP ? 'short' : p.hairStyle || 'short'
     const shoutB = s > 2 && ['dunkSlam', 'hang', 'hero'].includes(poseName)
     const mapB = shoutB ? HEADS[st].map((row, r) => (r === SHOUT_ROW ? row.replace('m', 'e') : row)) : HEADS[st] || HEADS.short
     stamp(ctx, mapB, { o: '#2a1c14', O: '#2a1c14', h: hair, H: hairl, d: haird, s: sk, S: skS, L: skl, e: '#141414', m: shade(sk, -0.42) }, X(hd[0]), Y(hd[1]), s, f, ANCHOR.head)
     if (p.band) { ctx.fillStyle = T; ctx.fillRect(Math.round(X(hd[0]) - 4 * s), Math.round(Y(hd[1]) - 2 * s), Math.ceil(9 * s), Math.ceil(s)) }
-    if (p.num != null) jerseyNumber(ctx, p, J, T, dark, X(BODY_NUM[0]), Y(BODY_NUM[1]), s)
+    if (!ref && !coachP && p.num != null) jerseyNumber(ctx, p, J, T, dark, X(drawn.n[0]), Y(drawn.n[1]), s)
     return
   }
   const fr = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(Math.round(x), Math.round(y), Math.max(1, Math.round(w)), Math.max(1, Math.round(h))) }
