@@ -1,0 +1,121 @@
+{
+ "_source": "Sam (us11r-curriculum) 2026-11-30, from overview_words_u113b.py md5 2451ba6e6ebb759fd613da56319e1705 (overview v3, blessed BK 11/23 11:01, Danny CLEAR 12:25) and words_u113b_A.py (the 21 key terms). Key terms = the casefile's terms then NAMES. NO calendar key and no card_line: P46, BK 2026-11-30 14:14 ('yes your lean'); the dated v3 stays Classroom-only.",
+ "question": "Was the Civil War inevitable?",
+ "wynk": [
+  "In 1820 the country was split evenly: 11 free states and 11 slave states. When Missouri asked to join as a slave state, Congress made a deal, the Missouri Compromise, and drew a line across the West at 36°30′.",
+  "For the next forty years, every new piece of land reopened the same fight: would it be slave or free? In 1832 South Carolina claimed a state could cancel a federal law. Abolitionists demanded an end to slavery, and the House refused even to read their petitions. The land won from Mexico brought the Compromise of 1850, and a harsher Fugitive Slave Act put the fight on Northern streets.",
+  "Then the deals broke. The Kansas-Nebraska Act (1854) erased the Missouri line, and Kansas bled. In 1857 the Supreme Court ruled in Dred Scott that Black Americans could not be citizens and that Congress could not ban slavery in the territories. In 1859 John Brown raided Harpers Ferry.",
+  "In 1860 Abraham Lincoln won the presidency without a single electoral vote from the South. South Carolina seceded, and by the time he took office in March 1861, seven states had left. In April, Confederate guns fired on Fort Sumter.",
+  "The war lasted four years and killed more than 600,000 Americans. In 1863 Lincoln issued the Emancipation Proclamation, and at Gettysburg he said the nation would have \"a new birth of freedom.\" In 1865 the Union won, and the Thirteenth Amendment ended slavery in the United States."
+ ],
+ "terms": [
+  {
+   "term": "sectionalism",
+   "def": "loyalty to your own part of the country (North, South or West) over the country as a whole"
+  },
+  {
+   "term": "free state and slave state",
+   "def": "a free state banned slavery; a slave state allowed it"
+  },
+  {
+   "term": "Missouri Compromise",
+   "def": "the 1820 deal that let Missouri in as a slave state and Maine as a free state, and banned slavery in the rest of the Louisiana Territory north of 36°30′"
+  },
+  {
+   "term": "the 36°30′ line",
+   "def": "the line of latitude along Missouri's southern border; in the Louisiana Territory, slavery was banned north of it, except in Missouri"
+  },
+  {
+   "term": "states' rights",
+   "def": "the idea that states hold powers the federal government can't take away"
+  },
+  {
+   "term": "tariff",
+   "def": "a tax on goods brought in from other countries"
+  },
+  {
+   "term": "nullification",
+   "def": "the idea that a state can declare a federal law void inside its borders"
+  },
+  {
+   "term": "Force Bill",
+   "def": "the 1833 law that let President Jackson use the army and navy to collect the tariff in South Carolina"
+  },
+  {
+   "term": "abolitionist",
+   "def": "a person who worked to end slavery"
+  },
+  {
+   "term": "immediate emancipation",
+   "def": "freeing all enslaved people right away, not slowly over time"
+  },
+  {
+   "term": "Underground Railroad",
+   "def": "a secret network of people and safe houses that helped enslaved people escape to freedom"
+  },
+  {
+   "term": "gag rule",
+   "def": "a House rule (1836–1844) that set aside every petition about slavery without reading or debating it"
+  },
+  {
+   "term": "Wilmot Proviso",
+   "def": "an 1846 plan to ban slavery in any land won from Mexico; it passed the House but never the Senate"
+  },
+  {
+   "term": "Compromise of 1850",
+   "def": "five laws: California came in free, Utah and New Mexico would decide on slavery themselves, the slave trade (not slavery) ended in Washington, D.C., and a tougher Fugitive Slave Act passed"
+  },
+  {
+   "term": "popular sovereignty",
+   "def": "letting the people who live in a territory vote on whether to allow slavery"
+  },
+  {
+   "term": "Fugitive Slave Act",
+   "def": "the 1850 law that required people in every state to help return people who escaped slavery, and denied the accused a jury trial"
+  },
+  {
+   "term": "Kansas-Nebraska Act",
+   "def": "the 1854 law that let settlers in Kansas and Nebraska vote on slavery, ending the Missouri Compromise line"
+  },
+  {
+   "term": "Bleeding Kansas",
+   "def": "the fighting of the 1850s as proslavery and antislavery settlers battled over Kansas"
+  },
+  {
+   "term": "Republican Party",
+   "def": "the party formed in 1854 to keep slavery out of the new territories"
+  },
+  {
+   "term": "Dred Scott decision",
+   "def": "the 1857 Supreme Court ruling that Black Americans were not citizens and that Congress could not ban slavery in the territories"
+  },
+  {
+   "term": "secession",
+   "def": "a state leaving the Union"
+  },
+  {
+   "term": "Uncle Tom's Cabin (1852)",
+   "def": "Harriet Beecher Stowe's novel about slavery; it sold about 300,000 copies in its first year and turned many Northern readers against slavery"
+  },
+  {
+   "term": "John Brown's raid (1859)",
+   "def": "Brown's armed attack on the federal arsenal at Harpers Ferry, Virginia, meant to start an uprising of enslaved people"
+  },
+  {
+   "term": "Fort Sumter (1861)",
+   "def": "the federal fort in Charleston harbor, South Carolina, where the war began on April 12, 1861"
+  },
+  {
+   "term": "Emancipation Proclamation (1863)",
+   "def": "Lincoln's order, effective January 1, 1863, declaring enslaved people free in the states fighting the Union"
+  },
+  {
+   "term": "Gettysburg Address (1863)",
+   "def": "Lincoln's short speech in November 1863 at the soldiers' cemetery at Gettysburg, Pennsylvania"
+  },
+  {
+   "term": "Thirteenth Amendment (1865)",
+   "def": "the amendment that ended slavery in the United States, ratified in December 1865"
+  }
+ ]
+}

@@ -55,7 +55,7 @@ eq(gl.lanes.sources.length, 40, 'Global: all 40 of Will\'s Part I items are in t
 eq(us.lanes.sources.length, 24, 'US: all 21 unit 1 Part I items (Lancaster pair on BK\'s override) + 3 for 11.3A (crops blessed, Sam 12/3 13:10)')
 eq(us.held.map(h => h.id), ['ctx-03', '0625-09'], 'US: ctx-03 left out (BK 13:08) and Jackson left out (BK 12:53); nothing else held')
 eq(us.lanes.context.length, 10, 'US: 2 context statements for 11.1 (ctx-03 held) + 8 for 11.3A (Danny 12/3 12:57)')
-eq(us.lanes.vocab.length, 24, 'US: 8 content vocab for 11.1 + 16 for 11.3A')
+eq(us.lanes.vocab.length, 51, 'US: 8 content vocab for 11.1 + 16 for 11.3A + 27 for 11.3B (overview terms, no hints; BK 2026-12-09 "B")')
 eq(us.lanes.reading.length, 9, 'US: 9 task words')
 eq(us.lanes.skills.length, 54, 'US: 6 skill lines + 4 principles + 19 foundation pairs + 21 short CLE and civic items + 4 11.3A situation pairs')
 // v3 §6: Global had no vocabulary or skills content of its own until Will's scenario set was wired.
