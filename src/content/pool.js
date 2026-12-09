@@ -216,6 +216,13 @@ export function readPack(pack, meta, crops) {
   const held = []
   if (Array.isArray(pack.left) && Array.isArray(pack.right)) {
     questions.push(...fromMatching(pack, meta))
+  } else if (Array.isArray(pack.terms) && !Array.isArray(pack.items)) {
+    // A unit overview's key terms (Sam's Arena overview shape: terms [{term, def}]), served as the
+    // author wrote it, byte for byte; only `term` and `def` are read (BK 2026-12-09 10:38, "B").
+    const terms = pack.terms.filter(t => t && t.term && (t.definition || t.def))
+      .map(t => ({ term: t.term, definition: t.definition || t.def, hints: t.hints }))
+    for (const t of pack.terms) if (!(t && t.term && (t.definition || t.def))) held.push({ id: '?', file: meta.file, reason: 'term without a definition' })
+    if (terms.length) questions.push(...fromVocab(pack, meta, terms))
   } else if (Array.isArray(pack.items)) {
     const vocab = pack.items.filter(it => it && it.term && it.definition)
     if (vocab.length) questions.push(...fromVocab(pack, meta, vocab))
@@ -282,7 +289,11 @@ export function buildPool(manifest, courseId, packsByFile, crops) {
       // A document question that doesn't show its document is held by id (BK 2026-12-03 12:02).
       const hold = (rules.hold_ids || []).find(h => h.id === q.id && (!h.file || h.file === meta.file))
       if (hold) { held.push({ id: q.id, file: meta.file, reason: hold.reason }); continue }
-      if (rules.require_hints_and_reason && (q.hints.length < 2 || !q.rationale)) {
+      // The one exception (BK 2026-12-09 10:38, "B"): a pack the manifest marks `hintless` plays its
+      // vocabulary with no hints at all. Vocab lane only; it still needs its reason line, and an
+      // item with one hint is still held. No hint button shows on these (Question.jsx: no hints, no button).
+      const hintless = meta.hintless === true && q.lane === 'vocab' && q.format === 'vocab' && q.hints.length === 0
+      if (rules.require_hints_and_reason && ((q.hints.length < 2 && !hintless) || !q.rationale)) {
         held.push({ id: q.id, file: meta.file,
                     reason: [q.hints.length < 2 && 'needs two hints', !q.rationale && 'needs a reason line'].filter(Boolean).join(' and ') })
         continue

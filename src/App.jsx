@@ -433,7 +433,7 @@ function Hub({ career, code, setCareer, manifest, door, onPlay, onAnswer, onQuit
           <div className="eyebrow">{next.label}</div>
           <h3 className="h3">{team.name} vs {TEAMS[next.opp].name}</h3>
           {b && career.playoffRound === 2 && <p className="sub">{TEAMS[b.otherWinner].name} won the other semifinal.</p>}
-          <p className="sub">{next.playoff ? 'Playoffs run cold: no hints, and every question can decide it.' : 'Regular season: two hints on every question.'}</p>
+          <p className="sub">{next.playoff ? 'Playoffs run cold: no hints, and every question can decide it.' : 'Regular season: two hints on most questions.'}</p>
           <button type="button" className="btn-primary" onClick={() => onPlay(next)}>Play</button>
         </section>
       )}
@@ -521,7 +521,7 @@ function About({ manifest, door, onBack, sport }) {
       <p>{BB_SHARED.homeAway}</p>
       <h3 className="h3">Where the questions come in</h3>
       <p>{BB_SHARED.aboutQuestions}</p>
-      <p>Every answer builds one of your team's five stats. Know the material and your team gets better on the floor. Regular season: two hints per question. Playoffs: no hints.</p>
+      <p>Every answer builds one of your team's five stats. Know the material and your team gets better on the floor. Regular season: two hints on most questions. Playoffs: no hints.</p>
       <h3 className="h3">Saving</h3>
       <p>After every game you get a save code. It holds your whole career and nothing about you. This computer also keeps a copy, but school computers can erase it — the code is the real save.</p>
       <p className="sub small">No accounts, no logins, nothing sent anywhere. Players and numbers are made up.</p>
@@ -536,7 +536,7 @@ function About({ manifest, door, onBack, sport }) {
       <h3 className="h3">Where the questions come in</h3>
       {/* BK approved this paragraph 2026-10-03 15:31, word for word. */}
       <p>{SHARED_VB.aboutQuestions}</p>
-      <p>Every answer builds one of your team's five stats. Know the material and your team gets better on the field. Regular season: two hints per question. Playoffs: no hints.</p>
+      <p>Every answer builds one of your team's five stats. Know the material and your team gets better on the field. Regular season: two hints on most questions. Playoffs: no hints.</p>
       <h3 className="h3">Saving</h3>
       <p>After every game you get a save code. It holds your whole career and nothing about you. This computer also keeps a copy, but school computers can erase it — the code is the real save.</p>
       <p className="sub small">No accounts, no logins, nothing sent anywhere. Players and numbers are made up.</p>
@@ -557,7 +557,7 @@ function About({ manifest, door, onBack, sport }) {
       <h3 className="h3">Where the questions come in</h3>
       {/* BK approved this paragraph 2026-09-27 10:13 ("3. yes"), word for word. */}
       <p>During games, the questions are quick: a term, a skill, a principle or an issue. They come when the football stops: the coin toss, every extra point, a timeout, halftime and the press conference. Sometimes a big 3rd down or red-zone snap offers one too, and that one is optional. Between games and in the off-season, the questions get bigger: a document to read, and a bigger payoff, like a player's level, a new facility, or a free agent's signature. <b>A wrong extra-point answer never costs the touchdown.</b> The six are already on the board.</p>
-      <p>Every answer builds one of your team's five stats. Know the material and your team gets better on the field. Regular season: two hints per question. Playoffs: no hints.</p>
+      <p>Every answer builds one of your team's five stats. Know the material and your team gets better on the field. Regular season: two hints on most questions. Playoffs: no hints.</p>
       <h3 className="h3">Saving</h3>
       <p>After every game you get a save code. It holds your whole career and nothing about you. This computer also keeps a copy, but school computers can erase it — the code is the real save.</p>
       {door && (

@@ -215,7 +215,7 @@ export const VB = {
   noAdjust: 'No adjustments.',
   nextSet: n => `Set ${n}`,
   firstTo: 'Best of 3 sets, to 15. Win by 2.',
-  matchIntroHints: 'Two hints are available on every question this regular season.',
+  matchIntroHints: 'Two hints are available on most questions this regular season.',
   matchIntroCold: 'Playoffs run cold: no hints on any question today.',
 }
 

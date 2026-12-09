@@ -81,9 +81,31 @@ ok(buildPool(manifest, 'us11r', packsOf('us11r'), crops).lanes.skills.some(q => 
 // ── the hold-back rule (BK, 2026-09-27, "A") ──────────────────────────────────
 for (const course of Object.keys(manifest.courses)) {
   const held = buildPool({ ...manifest, rules: { ...manifest.rules, require_hints_and_reason: true } }, course, packsOf(course), crops)
-  for (const q of Object.values(held.lanes).flat()) ok(q.hints.length === 2 && !!q.rationale, `${q.id}: with the rule on, every question that plays has two hints and a reason`)
-  ok(held.held.filter(h => /needs/.test(h.reason)).length > 0 || Object.values(pools[course].lanes).flat().every(q => q.hints.length === 2 && q.rationale), `${course}: anything short of the rule is named in the report`)
+  // The one exception (BK 2026-12-09 10:38, "B"): vocab from a pack the manifest marks `hintless` plays with no hints, never with one.
+  const hintlessOk = q => q.lane === 'vocab' && q.format === 'vocab' && q.hints.length === 0 &&
+    manifest.courses[course].packs.some(p => p.file === q.file && p.hintless === true)
+  for (const q of Object.values(held.lanes).flat()) ok((q.hints.length === 2 || hintlessOk(q)) && !!q.rationale, `${q.id}: with the rule on, every question that plays has two hints and a reason (or is hint-less vocab by BK's ruling)`)
+  ok(held.held.filter(h => /needs/.test(h.reason)).length > 0 || Object.values(pools[course].lanes).flat().every(q => (q.hints.length === 2 || hintlessOk(q)) && q.rationale), `${course}: anything short of the rule is named in the report`)
   console.log(`rule  ${course}  plays ${Object.values(held.lanes).flat().length}  held ${held.held.length}`)
+}
+
+// ── hint-less vocabulary (BK 2026-12-09 10:38, "B": overview terms word for word, no hints) ──
+{
+  const synth = { terms: [{ term: 'alpha', def: 'the first one' }, { term: 'beta', def: 'the second one' },
+                          { term: 'gamma', def: 'the third one' }, { term: 'delta', def: 'the fourth one' }] }
+  const mk = extra => ({ ...manifest, rules: { ...manifest.rules, require_hints_and_reason: true, hold_ids: [] },
+    courses: { t: { packs: [{ file: 'x.json', lane: 'vocab', unit: '11.9', enabled: true, ...extra }] } } })
+  eq(buildPool(mk({}), 't', { 'x.json': synth }, {}).lanes.vocab.length, 0, 'hint-less vocab is held unless its pack is marked hintless')
+  const on = buildPool(mk({ hintless: true }), 't', { 'x.json': synth }, {})
+  eq(on.lanes.vocab.length, 4, 'a pack marked hintless plays its terms with no hints')
+  ok(on.lanes.vocab.every(q => q.hints.length === 0 && q.rationale && q.format === 'vocab'), 'hint-less vocab still carries its reason line')
+  eq(on.lanes.vocab.map(q => q.stimulus.text).sort(), synth.terms.map(t => t.def).sort(), 'an overview term plays its definition word for word')
+  eq(buildPool(mk({ hintless: true, lane: 'context' }), 't', { 'x.json': synth }, {}).lanes.context.length, 0, 'hintless is honoured in the vocab lane only')
+  const oneHint = { terms: synth.terms.map((t, i) => i === 0 ? { ...t, hints: ['only one'] } : t) }
+  eq(buildPool(mk({ hintless: true }), 't', { 'x.json': oneHint }, {}).lanes.vocab.length, 3, 'a term with one hint is still held, hintless or not')
+  const words = ['src/App.jsx', 'src/game/Match.jsx', 'src/game/sport.js'].map(f => fs.readFileSync(path.join(ROOT, f), 'utf8')).join('\n')
+  ok(!/every question this regular season|two hints per question|two hints on every question/.test(words), 'no screen promises two hints on every question (BK 2026-12-09)')
+  eq((words.match(/two hints on most questions|Two hints are available on most questions/g) || []).length, 6, 'the six lines say most questions (BK 2026-12-09)')
 }
 
 // ── the Locker Room (BK, 2026-09-27) ──────────────────────────────────────────

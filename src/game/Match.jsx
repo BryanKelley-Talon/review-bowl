@@ -675,7 +675,7 @@ export default function Match({ career, dealer, manifest, opp, oppStrength, play
         <div className="panel center">
           <div className="eyebrow">{weekLabel}</div>
           <h2 className="h2">{you.name} vs {them.name}</h2>
-          <p className="sub">{playoff ? 'Playoffs run cold: no hints on any question today.' : 'Two hints are available on every question this regular season.'}</p>
+          <p className="sub">{playoff ? 'Playoffs run cold: no hints on any question today.' : 'Two hints are available on most questions this regular season.'}</p>
           <button type="button" className="btn-primary" onClick={start}>Coin toss</button>
         </div>
       )}
