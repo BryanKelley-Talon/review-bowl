@@ -132,16 +132,6 @@
    "override": null,
    "alt_note": null,
    "manifest": "_crop_manifest_unit03-reviewbowl-113A-2026-12-03.json (Sam 12/3 13:10; BK 12:53; Danny viewed 12:57)"
-  },
-  "unit03-0124-mc07.png": {
-   "status": "served",
-   "file": "stimulus/unit03-0124-mc07.webp",
-   "alt": "Map titled 'Republic of Texas Boundary Dispute with Mexico, 1836.' A key labelled 'REPUBLIC OF TEXAS Boundary Dispute 1836' shades light gray for 'Accepted territory of Texas,' darker gray for 'Area in dispute; claimed by Texas and Mexico,' and a heavy dashed line for the disputed boundary. The small light-gray accepted area sits in eastern Texas between the Red River and the Gulf. A much larger disputed area stretches west and north, bounded by a dashed line following the Rio Grande and running up past the Arkansas River. Callouts mark 'Texas-Mexico boundary as claimed by Texas' (the far western line), 'Texas-Mexico boundary as claimed by Mexico' (the eastern line), and 'Boundary of Adams-Onís Treaty of 1819.' Surrounding labels: United States, Unorganized Territory, Oregon Country, Iowa, AR, LA, Mexico, Gulf of Mexico. Compass rose and a 200 mi / 200 km scale. The whole point is visible at a glance: the area Texas claimed dwarfs the area anyone agreed it held.",
-   "citation": "Source: maps.com (adapted)",
-   "served_by": "per-crop blessing",
-   "override": null,
-   "alt_note": null,
-   "manifest": "_crop_manifest_unit03-reviewbowl-113A-2026-12-03.json (Sam 12/3 13:10; BK 12:53; Danny viewed 12:57)"
   }
  }
 }

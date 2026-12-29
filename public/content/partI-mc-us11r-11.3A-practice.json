@@ -5,8 +5,8 @@
   "_activity": "Part I Stimulus-Based MC, safe set for Skills Review Bowl",
   "_built": "2026-12-03 by Sam (us11r-curriculum)",
   "_licence": "Released NYSED items word for word, the ones printed as TEST PRACTICE in Casefile A; none is on the 11.3A Part I test. Hints and reasons by Sam, BK yes 2026-12-03.",
-  "_note": "0625-09 (Jackson, Document 5): crop unit03-0625-mc09-jackson-annual-1830.png blessed by BK in chat 2026-12-03 12:48. The 28 Part I test items wait until make-ups are done (Mon 12/7, P38).",
-  "item_count": 4,
+  "_note": "0625-09 (Jackson, Document 5): crop unit03-0625-mc09-jackson-annual-1830.png blessed by BK in chat 2026-12-03 12:48. The 28 Part I test items wait until make-ups are done (Mon 12/7, P38). 0124-07 (maps.com map) pulled 2026-12-28 on BK's yes: licence.",
+  "item_count": 3,
   "items": [
     {
       "item_id": "0125-07",
@@ -85,32 +85,6 @@
         "unit03-0625-mc09-jackson-annual-1830.png"
       ],
       "citation": "Source: President Andrew Jackson, Second Annual Message to Congress, December 6, 1830"
-    },
-    {
-      "item_id": "0124-07",
-      "administration": "January 2024",
-      "unit": "11.3",
-      "course_unit": "11.3A",
-      "type": "MC",
-      "stem": "This map could best be used to study the concept of",
-      "options": {
-        "1": "the War of 1812",
-        "2": "the Monroe Doctrine",
-        "3": "Manifest Destiny",
-        "4": "Social Darwinism"
-      },
-      "correct": "3",
-      "answer_source": "ushg-12024-sk.pdf",
-      "answer_verified": true,
-      "hints": [
-        "Read the map's title first. What are Texas and Mexico both claiming?",
-        "A fight over land as the country grows west matches one concept on the list."
-      ],
-      "rationale": "The map shows land both Texas and Mexico claimed, an expansion fight, so it fits Manifest Destiny. The others are a war, a warning to Europe and a late-1800s theory.",
-      "stimulus_refs": [
-        "unit03-0124-mc07.png"
-      ],
-      "citation": "Source: maps.com (adapted)"
     }
   ]
 }

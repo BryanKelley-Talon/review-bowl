@@ -323,7 +323,7 @@
           "lane": "sources",
           "unit": "11.3A",
           "enabled": true,
-          "from": "Sam, 2026-12-03; BK blessed 12:53; Danny CLEARED 12:57 (32-31-1-0, one cold reader), md5 d5aca58c. P38: push held until BK says the 11.3A make-ups are done (Mon 12/7)."
+          "from": "Sam, 2026-12-03; BK blessed 12:53; Danny CLEARED 12:57 (32-31-1-0, one cold reader), md5 d5aca58c. 2026-12-28: 0124-07 and its maps.com map pulled (BK 16:03 and 19:12), md5 17855573. P38: push held until BK says the 11.3A make-ups are done (Mon 12/7)."
         },
         {
           "file": "content/context-statements-us11r-11.3A.json",

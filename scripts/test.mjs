@@ -52,7 +52,8 @@ for (const course of Object.keys(manifest.courses)) {
 }
 const us = pools.us11r, gl = pools.global10r
 eq(gl.lanes.sources.length, 40, 'Global: all 40 of Will\'s Part I items are in the pool (10.1 15, 10.2 10, 10.4 15 added 2026-11-30)')
-eq(us.lanes.sources.length, 24, 'US: all 21 unit 1 Part I items (Lancaster pair on BK\'s override) + 3 for 11.3A (crops blessed, Sam 12/3 13:10)')
+eq(us.lanes.sources.length, 23, 'US: all 21 unit 1 Part I items (Lancaster pair on BK\'s override) + 2 for 11.3A (0124-07, the maps.com map, pulled 12/28 on BK\'s yes)')
+ok(!fs.existsSync(new URL('../public/content/stimulus/unit03-0124-mc07.webp', import.meta.url)), 'the maps.com map is off the site')
 eq(us.held.map(h => h.id), ['ctx-03', '0625-09'], 'US: ctx-03 left out (BK 13:08) and Jackson left out (BK 12:53); nothing else held')
 eq(us.lanes.context.length, 10, 'US: 2 context statements for 11.1 (ctx-03 held) + 8 for 11.3A (Danny 12/3 12:57)')
 eq(us.lanes.vocab.length, 51, 'US: 8 content vocab for 11.1 + 16 for 11.3A + 27 for 11.3B (overview terms, no hints; BK 2026-12-09 "B")')
