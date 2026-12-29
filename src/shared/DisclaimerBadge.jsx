@@ -19,7 +19,7 @@ import './DisclaimerBadge.css'
 
 export const DISCLAIMER_BADGE = 'Skills Review · Educational Tool'
 export const DISCLAIMER_TEXT =
-  'Made by a teacher at CPP. This is a Skills Review resource for Global History and Geography 10R and ' +
+  'Made by a New York teacher. This is a Skills Review resource for Global History and Geography 10R and ' +
   'US History and Government 11R. It’s for review on your own time, or when a teacher uses it in class. ' +
   'It’s never permission to skip work in another class. If someone asks what this is, this is it.'
 
